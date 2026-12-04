@@ -469,3 +469,22 @@ a {
     text-align: center;
   }
 }
+
+/* ---------- TEXTE DESCRIPTIF (référencement) ---------- */
+.home-intro {
+  max-width: 640px;
+  margin: 14px auto 0;
+  font: 400 15px/1.5 var(--font);
+  color: rgba(0, 0, 0, 0.62);
+  text-align: center;
+}
+
+.logo-desc {
+  margin: 8px 0 0;
+  max-width: 220px;
+  font: 400 12px/1.4 var(--font);
+  color: rgba(0, 0, 0, 0.55);
+  text-align: center;
+}
+
+.logo-card.is-soon { cursor: default; }

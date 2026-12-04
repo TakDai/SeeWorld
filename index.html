@@ -3,37 +3,232 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SEEWORLD</title>
-  <meta name="description" content="SEEWORLD : vitrine et écosystème de projets et plateformes numériques.">
-  <link rel="canonical" href="https://seeworld.fr">
+  <title>SEEWORLD — Projets FPV, bots Discord, logiciels &amp; plateformes web</title>
+  <meta name="description" content="SEEWORLD réunit des projets indépendants : catalogue de moteurs FPV Multi-Motors, diagnostic drone Fix-My-Drone, hébergement de bots Discord OpenBots, messagerie Komeon et logiciels open source.">
+  <link rel="canonical" href="https://seeworld.fr/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
-  <meta property="og:title" content="SEEWORLD">
-  <meta property="og:description" content="Vitrine et écosystème de projets et plateformes numériques.">
-  <meta property="og:url" content="https://seeworld.fr">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta name="author" content="SEEWORLD">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="SEEWORLD">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://seeworld.fr/assets/logo-seeworld.svg">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="SEEWORLD — Écosystème & Plateformes Numériques">
-  <meta name="twitter:description" content="SEEWORLD : vitrine et écosystème de projets et plateformes numériques.">
-  <meta name="twitter:image" content="https://seeworld.fr/assets/logo-seeworld.svg">
-  <meta name="robots" content="index, follow">
+  <meta property="og:url" content="https://seeworld.fr/">
+  <meta property="og:title" content="SEEWORLD — Projets FPV, bots Discord, logiciels &amp; plateformes web">
+  <meta property="og:description" content="Tous les projets SEEWORLD : Multi-Motors, Fix-My-Drone, OpenBots, Komeon, Les Tourangeaux, CursorHunter, Diligence, SteamPlus et plus.">
+  <meta property="og:image" content="https://seeworld.fr/assets/og-seeworld.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SEEWORLD — écosystème de projets numériques">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEEWORLD — Projets FPV, bots Discord, logiciels &amp; plateformes web">
+  <meta name="twitter:description" content="Tous les projets SEEWORLD : Multi-Motors, Fix-My-Drone, OpenBots, Komeon, Les Tourangeaux, CursorHunter et plus.">
+  <meta name="twitter:image" content="https://seeworld.fr/assets/og-seeworld.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "SEEWORLD",
-    "url": "https://seeworld.fr",
-    "logo": "https://seeworld.fr/assets/logo-seeworld.svg",
-    "description": "Vitrine et écosystème de projets et plateformes numériques.",
-    "sameAs": [
-      "https://multi-motors.fr",
-      "https://lestourangeaux.fr",
-      "https://komeon.fr",
-      "https://openbots.fr",
-      "https://fixmydrone.fr",
-      "https://live.tom-bigot.fr",
-      "https://cursorhunter.tom-bigot.fr",
-      "https://tom-bigot.fr"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://seeworld.fr/#org",
+        "name": "SEEWORLD",
+        "url": "https://seeworld.fr/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://seeworld.fr/assets/apple-touch-icon.png",
+          "width": 180,
+          "height": 180
+        },
+        "description": "Écosystème de projets numériques indépendants : drones FPV, bots Discord, messagerie, logiciels audio et plateformes web.",
+        "sameAs": [
+          "https://github.com/TakDai",
+          "https://multi-motors.fr",
+          "https://lestourangeaux.fr",
+          "https://komeon.fr",
+          "https://openbots.fr",
+          "https://fixmydrone.fr",
+          "https://tom-bigot.fr"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://seeworld.fr/#website",
+        "url": "https://seeworld.fr/",
+        "name": "SEEWORLD",
+        "inLanguage": "fr-FR",
+        "publisher": {
+          "@id": "https://seeworld.fr/#org"
+        }
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://seeworld.fr/#webpage",
+        "url": "https://seeworld.fr/",
+        "name": "Projets SEEWORLD",
+        "isPartOf": {
+          "@id": "https://seeworld.fr/#website"
+        },
+        "about": {
+          "@id": "https://seeworld.fr/#org"
+        },
+        "inLanguage": "fr-FR",
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://seeworld.fr/assets/og-seeworld.png"
+        },
+        "mainEntity": {
+          "@type": "ItemList",
+          "name": "Projets SEEWORLD",
+          "numberOfItems": 14,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "WebSite",
+                "name": "Multi-Motors",
+                "description": "Catalogue des moteurs brushless pour drones FPV, mis à jour chaque jour.",
+                "url": "https://multi-motors.fr"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "WebSite",
+                "name": "Les Tourangeaux",
+                "description": "Communauté et association tourangelle : événements, Discord et boutique.",
+                "url": "https://lestourangeaux.fr"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "OpenBots",
+                "description": "Hébergement managé de bots Discord avec panel d'administration web.",
+                "url": "https://openbots.fr",
+                "applicationCategory": "UtilitiesApplication"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Inskin",
+                "description": "Application Android NFC/RFID : lecture, écriture, émulation et implants.",
+                "url": "https://github.com/TakDai/Inskin",
+                "applicationCategory": "UtilitiesApplication"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Komeon",
+                "description": "Messagerie communautaire, salons vocaux et vidéo en temps réel.",
+                "url": "https://komeon.fr",
+                "applicationCategory": "UtilitiesApplication"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Superviseur",
+                "description": "Supervision de parc informatique à distance via tunnels SSH chiffrés.",
+                "url": "https://github.com/TakDai/Superviseur",
+                "applicationCategory": "UtilitiesApplication"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "item": {
+                "@type": "WebSite",
+                "name": "Fix-My-Drone",
+                "description": "Forum, diagnostic de pannes et base de connaissances drones FPV.",
+                "url": "https://fixmydrone.fr"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 8,
+              "item": {
+                "@type": "WebSite",
+                "name": "Pensée Nocturne",
+                "description": "Créations, podcasts et réflexions nocturnes.",
+                "url": "https://xn--penses-nocturnes-eqb.fr"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 9,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "TDP — Tête de Piaf",
+                "description": "Production vidéo et captation aérienne en drone FPV.",
+                "url": "https://github.com/TakDai/Tete-De-Piaf"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 10,
+              "item": {
+                "@type": "WebSite",
+                "name": "127IL",
+                "description": "Direct en ligne, régie de flux et streaming.",
+                "url": "https://live.tom-bigot.fr"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 11,
+              "item": {
+                "@type": "VideoGame",
+                "name": "CursorHunter",
+                "description": "Jeu multijoueur en ligne : arène de curseurs en temps réel.",
+                "url": "https://cursorhunter.tom-bigot.fr"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 12,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Diligence",
+                "description": "Console de mixage logicielle basse latence et matrice audio.",
+                "url": "https://github.com/TakDai/Diligence",
+                "applicationCategory": "UtilitiesApplication"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 13,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "SteamPlus",
+                "description": "Gestion, statistiques et optimisation de compte Steam.",
+                "url": "https://github.com/TakDai/SteamPlus",
+                "applicationCategory": "UtilitiesApplication"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 14,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "RadioDeDjo",
+                "description": "Webradio et diffusion audio en continu."
+              }
+            }
+          ]
+        }
+      }
     ]
   }
   </script>
@@ -59,6 +254,7 @@
     
     <header class="home-head">
       <h1 class="big-title">SEEWORLD</h1>
+      <p class="home-intro">Écosystème de projets indépendants : drones FPV, bots Discord, messagerie temps réel, logiciels audio et plateformes web.</p>
     </header>
 
     <!-- Vitrine des logos cliquables -->
@@ -71,6 +267,7 @@
           <img src="assets/logos/multi-motors.png" alt="Multi-Motors">
         </div>
         <h2 class="logo-name">Multi-Motors</h2>
+        <p class="logo-desc">Catalogue des moteurs brushless pour drones FPV, mis à jour chaque jour.</p>
       </a>
 
       <!-- 02. Les Tourangeaux -->
@@ -80,6 +277,7 @@
           <img src="assets/logos/lestourangeaux.svg" alt="Les Tourangeaux">
         </div>
         <h2 class="logo-name">Les Tourangeaux</h2>
+        <p class="logo-desc">Communauté et association tourangelle : événements, Discord et boutique.</p>
       </a>
 
       <!-- 03. OpenBots -->
@@ -89,6 +287,7 @@
           <img src="assets/logos/openbots.png" alt="OpenBots">
         </div>
         <h2 class="logo-name">OpenBots</h2>
+        <p class="logo-desc">Hébergement managé de bots Discord avec panel d'administration web.</p>
       </a>
 
       <!-- 04. Inskin -->
@@ -98,6 +297,7 @@
           <img src="assets/logos/inskin.png" alt="Inskin">
         </div>
         <h2 class="logo-name">Inskin</h2>
+        <p class="logo-desc">Application Android NFC/RFID : lecture, écriture, émulation et implants.</p>
       </a>
 
       <!-- 05. Komeon -->
@@ -107,6 +307,7 @@
           <img src="assets/logos/komeon.png" alt="Komeon">
         </div>
         <h2 class="logo-name">Komeon</h2>
+        <p class="logo-desc">Messagerie communautaire, salons vocaux et vidéo en temps réel.</p>
       </a>
 
       <!-- 06. Superviseur -->
@@ -116,6 +317,7 @@
           <img src="assets/logos/superviseur.svg" alt="Superviseur">
         </div>
         <h2 class="logo-name">Superviseur</h2>
+        <p class="logo-desc">Supervision de parc informatique à distance via tunnels SSH chiffrés.</p>
       </a>
 
       <!-- 07. Fix-My-Drone -->
@@ -125,15 +327,17 @@
           <img src="assets/logos/fix-my-drone.svg?v=3" alt="Fix-My-Drone">
         </div>
         <h2 class="logo-name">Fix-My-Drone</h2>
+        <p class="logo-desc">Forum, diagnostic de pannes et base de connaissances drones FPV.</p>
       </a>
 
       <!-- 08. Pensée Nocturne -->
-      <a class="logo-card" href="https://pensées-nocturnes.fr" target="_blank" rel="noopener" role="listitem" title="Pensée Nocturne : créations et réflexions">
+      <a class="logo-card" href="https://xn--penses-nocturnes-eqb.fr" target="_blank" rel="noopener" role="listitem" title="Pensée Nocturne : créations et réflexions">
         <span class="logo-ext">↗</span>
         <div class="logo-img">
           <img src="assets/logos/pensee-nocturne.svg?v=2" alt="Pensée Nocturne">
         </div>
         <h2 class="logo-name">Pensée Nocturne</h2>
+        <p class="logo-desc">Créations, podcasts et réflexions nocturnes.</p>
       </a>
 
       <!-- 09. TDP -->
@@ -143,6 +347,7 @@
           <img src="assets/logos/tdp.png" alt="TDP">
         </div>
         <h2 class="logo-name">TDP</h2>
+        <p class="logo-desc">Production vidéo et captation aérienne en drone FPV.</p>
       </a>
 
       <!-- 10. 127IL -->
@@ -152,6 +357,7 @@
           <img src="assets/logos/127il.svg" alt="127IL">
         </div>
         <h2 class="logo-name">127IL</h2>
+        <p class="logo-desc">Direct en ligne, régie de flux et streaming.</p>
       </a>
 
       <!-- 11. CursorHunter -->
@@ -161,6 +367,7 @@
           <img src="assets/logos/cursorhunter.svg" alt="CursorHunter">
         </div>
         <h2 class="logo-name">CursorHunter</h2>
+        <p class="logo-desc">Jeu multijoueur en ligne : arène de curseurs en temps réel.</p>
       </a>
 
       <!-- 12. Diligence -->
@@ -170,6 +377,7 @@
           <img src="assets/logos/diligence.svg" alt="Diligence">
         </div>
         <h2 class="logo-name">Diligence</h2>
+        <p class="logo-desc">Console de mixage logicielle basse latence et matrice audio.</p>
       </a>
 
       <!-- 13. SteamPlus -->
@@ -179,15 +387,17 @@
           <img src="assets/logos/steamplus.svg" alt="SteamPlus">
         </div>
         <h2 class="logo-name">SteamPlus</h2>
+        <p class="logo-desc">Gestion, statistiques et optimisation de compte Steam.</p>
       </a>
 
       <!-- 14. RadioDeDjo -->
-      <a class="logo-card" href="#" role="listitem" title="RadioDeDjo : webradio & diffusion audio">
+      <div class="logo-card is-soon" role="listitem" title="RadioDeDjo : webradio & diffusion audio">
         <div class="logo-img">
           <img src="assets/logos/radiodedjo.svg" alt="RadioDeDjo">
         </div>
         <h2 class="logo-name">RadioDeDjo</h2>
-      </a>
+        <p class="logo-desc">Webradio et diffusion audio en continu.</p>
+      </div>
 
     </div>
 
