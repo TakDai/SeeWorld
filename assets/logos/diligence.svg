@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Diligence : Console de mixage 3 faders inspirée de l'icône officielle -->
+  <rect x="6" y="6" width="52" height="52" rx="6" stroke="#000000" stroke-width="3.6" />
+  <!-- Pistes verticales des 3 faders -->
+  <line x1="19" y1="15" x2="19" y2="49" stroke="#000000" stroke-width="3" stroke-linecap="round" />
+  <line x1="32" y1="15" x2="32" y2="49" stroke="#000000" stroke-width="3" stroke-linecap="round" />
+  <line x1="45" y1="15" x2="45" y2="49" stroke="#000000" stroke-width="3" stroke-linecap="round" />
+  <!-- Curseurs de faders (positions fidèles à l'icône officielle) -->
+  <rect x="13.5" y="27" width="11" height="6.5" rx="1.5" fill="#000000" />
+  <rect x="26.5" y="18" width="11" height="6.5" rx="1.5" fill="#000000" />
+  <rect x="39.5" y="34" width="11" height="6.5" rx="1.5" fill="#000000" />
+</svg>

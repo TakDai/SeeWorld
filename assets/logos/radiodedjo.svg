@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- RadioDeDjo : Antenne d'émission & ondes radio concentriques -->
+  <!-- Point d'émission central -->
+  <circle cx="32" cy="26" r="4.5" fill="#000000" />
+  <!-- Mât / pied d'antenne -->
+  <path d="M 32 30.5 L 32 54" stroke="#000000" stroke-width="3.6" stroke-linecap="round" />
+  <path d="M 22 54 L 42 54" stroke="#000000" stroke-width="3.6" stroke-linecap="round" />
+  <!-- Ondes intérieures -->
+  <path d="M 23 18 A 12.5 12.5 0 0 0 23 34" stroke="#000000" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M 41 18 A 12.5 12.5 0 0 1 41 34" stroke="#000000" stroke-width="3.2" stroke-linecap="round" />
+  <!-- Ondes extérieures -->
+  <path d="M 15.5 11.5 A 22 22 0 0 0 15.5 40.5" stroke="#000000" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M 48.5 11.5 A 22 22 0 0 1 48.5 40.5" stroke="#000000" stroke-width="3.2" stroke-linecap="round" />
+</svg>
