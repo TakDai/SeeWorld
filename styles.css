@@ -470,15 +470,10 @@ a {
   }
 }
 
-/* ---------- TEXTE DESCRIPTIF (référencement) ---------- */
-.home-intro {
-  max-width: 640px;
-  margin: 14px auto 0;
-  font: 400 15px/1.5 var(--font);
-  color: rgba(0, 0, 0, 0.62);
-  text-align: center;
-}
+/* Texte réservé aux lecteurs d'écran et aux moteurs de recherche (aucun rendu visuel) */
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
+/* Descriptions courtes sous chaque logo (référencement) */
 .logo-desc {
   margin: 8px 0 0;
   max-width: 220px;

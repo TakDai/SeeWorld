@@ -3,62 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SEEWORLD — Projets FPV, bots Discord, logiciels &amp; plateformes web</title>
-  <meta name="description" content="SEEWORLD réunit des projets indépendants : catalogue de moteurs FPV Multi-Motors, diagnostic drone Fix-My-Drone, hébergement de bots Discord OpenBots, messagerie Komeon et logiciels open source.">
+  <title>SEEWORLD — les projets de Tom Bigot : Multi-Motors, OpenBots, Komeon, FixMyDrone</title>
+  <meta name="description" content="SEEWORLD réunit les projets de Tom Bigot : catalogue de moteurs FPV Multi-Motors, dépannage FixMyDrone, bots Discord OpenBots, messagerie Komeon, Les Tourangeaux et plus.">
   <link rel="canonical" href="https://seeworld.fr/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <meta name="author" content="SEEWORLD">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="SEEWORLD — les projets de Tom Bigot">
+  <meta property="og:description" content="Multi-Motors, OpenBots, Komeon, FixMyDrone, Les Tourangeaux… tous les projets du groupe SEEWORLD.">
   <meta property="og:site_name" content="SEEWORLD">
-  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://seeworld.fr/">
-  <meta property="og:title" content="SEEWORLD — Projets FPV, bots Discord, logiciels &amp; plateformes web">
-  <meta property="og:description" content="Tous les projets SEEWORLD : Multi-Motors, Fix-My-Drone, OpenBots, Komeon, Les Tourangeaux, CursorHunter, Diligence, SteamPlus et plus.">
+  <meta property="og:type" content="website">
+  <!-- Les réseaux sociaux n'affichent pas les images SVG : aperçu en PNG 1200×630 -->
   <meta property="og:image" content="https://seeworld.fr/assets/og-seeworld.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="SEEWORLD — écosystème de projets numériques">
+  <meta property="og:image:alt" content="Logo SEEWORLD : un œil dont la pupille est la Terre">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SEEWORLD — Projets FPV, bots Discord, logiciels &amp; plateformes web">
-  <meta name="twitter:description" content="Tous les projets SEEWORLD : Multi-Motors, Fix-My-Drone, OpenBots, Komeon, Les Tourangeaux, CursorHunter et plus.">
+  <meta name="twitter:title" content="SEEWORLD — les projets de Tom Bigot">
+  <meta name="twitter:description" content="SEEWORLD : vitrine et écosystème de projets et plateformes numériques.">
   <meta name="twitter:image" content="https://seeworld.fr/assets/og-seeworld.png">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": "https://seeworld.fr/#site",
+        "url": "https://seeworld.fr/",
+        "name": "SEEWORLD",
+        "inLanguage": "fr-FR",
+        "publisher": { "@id": "https://seeworld.fr/#org" }
+      },
+      {
         "@type": "Organization",
         "@id": "https://seeworld.fr/#org",
         "name": "SEEWORLD",
+        "slogan": "Regarder le monde",
         "url": "https://seeworld.fr/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://seeworld.fr/assets/apple-touch-icon.png",
-          "width": 180,
-          "height": 180
-        },
-        "description": "Écosystème de projets numériques indépendants : drones FPV, bots Discord, messagerie, logiciels audio et plateformes web.",
+        "logo": "https://seeworld.fr/assets/og-seeworld.png",
+        "description": "Groupe qui réunit les projets de Tom Bigot : plateformes web, drones FPV, bots Discord et communautés.",
+        "founder": { "@type": "Person", "name": "Tom Bigot", "url": "https://tom-bigot.fr/" },
         "sameAs": [
-          "https://github.com/TakDai",
           "https://multi-motors.fr",
           "https://lestourangeaux.fr",
           "https://komeon.fr",
           "https://openbots.fr",
           "https://fixmydrone.fr",
-          "https://tom-bigot.fr"
+          "https://live.tom-bigot.fr",
+          "https://cursorhunter.tom-bigot.fr",
+          "https://tom-bigot.fr",
+          "https://github.com/TakDai"
         ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://seeworld.fr/#website",
-        "url": "https://seeworld.fr/",
-        "name": "SEEWORLD",
-        "inLanguage": "fr-FR",
-        "publisher": {
-          "@id": "https://seeworld.fr/#org"
-        }
       },
       {
         "@type": "CollectionPage",
@@ -66,7 +63,7 @@
         "url": "https://seeworld.fr/",
         "name": "Projets SEEWORLD",
         "isPartOf": {
-          "@id": "https://seeworld.fr/#website"
+          "@id": "https://seeworld.fr/#site"
         },
         "about": {
           "@id": "https://seeworld.fr/#org"
@@ -253,8 +250,7 @@
   <main class="screen">
     
     <header class="home-head">
-      <h1 class="big-title">SEEWORLD</h1>
-      <p class="home-intro">Écosystème de projets indépendants : drones FPV, bots Discord, messagerie temps réel, logiciels audio et plateformes web.</p>
+      <h1 class="big-title">SEEWORLD<span class="sr"> — regarder le monde : les projets de Tom Bigot</span></h1>
     </header>
 
     <!-- Vitrine des logos cliquables -->
