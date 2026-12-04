@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#000000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Fix-My-Drone : True-X FPV minimaliste & pad de diagnostic électronique -->
-  <!-- 4 Moteurs brushless -->
-  <circle cx="14" cy="14" r="6" />
-  <circle cx="50" cy="14" r="6" />
-  <circle cx="14" cy="50" r="6" />
-  <circle cx="50" cy="50" r="6" />
-  <!-- Diagonales True-X interrompues -->
-  <line x1="18.5" y1="18.5" x2="27" y2="27" />
-  <line x1="45.5" y1="18.5" x2="37" y2="27" />
-  <line x1="18.5" y1="45.5" x2="27" y2="37" />
-  <line x1="45.5" y1="45.5" x2="37" y2="37" />
-  <!-- Anneau central & point de test diagnostic PCB -->
-  <circle cx="32" cy="32" r="5" stroke-width="2.6" />
-  <circle cx="32" cy="32" r="1.8" fill="#000000" stroke="none" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- FixMyDrone — Hélice FPV et écrou hexagonal (logo officiel fixmydrone.fr) -->
+  <defs>
+    <mask id="fmd-mask">
+      <rect width="64" height="64" fill="white" />
+      <polygon points="32,26.8 36.5,29.4 36.5,34.6 32,37.2 27.5,34.6 27.5,29.4" fill="black" />
+      <path d="M43 30.3 C47.2 28.8 52.2 28.9 56.2 30.3" stroke="black" stroke-width="1.4" stroke-linecap="round" transform="rotate(-45 32 32)" />
+      <path d="M43 30.3 C47.2 28.8 52.2 28.9 56.2 30.3" stroke="black" stroke-width="1.4" stroke-linecap="round" transform="rotate(135 32 32)" />
+    </mask>
+  </defs>
+  <g mask="url(#fmd-mask)">
+    <path d="M39.5 30.2 C44.5 27.2 51.5 27.6 59.2 30.4 C60.6 31 60.6 32.8 59 33.4 C51.5 35.4 44.5 35 39.5 33.4 Z" fill="#000000" transform="rotate(-45 32 32)" />
+    <path d="M39.5 30.2 C44.5 27.2 51.5 27.6 59.2 30.4 C60.6 31 60.6 32.8 59 33.4 C51.5 35.4 44.5 35 39.5 33.4 Z" fill="#000000" transform="rotate(135 32 32)" />
+    <polygon points="32,21.5 41.1,26.75 41.1,37.25 32,42.5 22.9,37.25 22.9,26.75" fill="#000000" />
+  </g>
 </svg>
