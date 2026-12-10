@@ -64,7 +64,7 @@ jobs:
           OVH_FTP_HOST: ${{ secrets.OVH_FTP_HOST }}
           OVH_FTP_USER: ${{ secrets.OVH_FTP_USER }}
           LFTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
-          OVH_REMOTE_DIR: ${{ vars.OVH_REMOTE_DIR || 'www' }}
+          OVH_REMOTE_DIR: ${{ vars.OVH_REMOTE_DIR || 'seeworld' }}
         run: |
           if [ -z "$OVH_FTP_HOST" ] || [ -z "$OVH_FTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
             echo "Pas d'identifiants FTP secrets : publication par branche ovh (Associer Git OVH)."
