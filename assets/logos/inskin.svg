@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Inskin : une empreinte qui est aussi une antenne, avec la capsule de l'implant au centre -->
+  <path d="M12 40V27a20 20 0 0 1 40 0v10a20 20 0 0 1-9 16.700" stroke="#000" stroke-width="3.800" stroke-linecap="round"/>
+  <path d="M12.800 48.500A20 20 0 0 0 32 57" stroke="#000" stroke-width="3.800" stroke-linecap="round"/>
+  <path d="M44.500 40V27a12.500 12.500 0 0 0-25 0v10a12.500 12.500 0 0 0 12.500 12.500" stroke="#000" stroke-width="3.800" stroke-linecap="round"/>
+  <rect x="27.300" y="21.500" width="9.400" height="21" rx="4.700" fill="#000"/>
+</svg>

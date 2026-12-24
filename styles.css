@@ -484,8 +484,8 @@ a {
 
 .logo-card.is-soon { cursor: default; }
 
-/* ---------- FAMILLES ET TOUCHES DE COULEUR (variables dans seeworld.css) ---------- */
-/* Cinq cartes par ligne : une famille de trois et une famille de deux côte à côte. */
+/* ---------- UNE COULEUR PAR ACTIVITÉ (variables dans seeworld.css) ---------- */
+/* Cinq cartes par ligne : une activité de deux et une de trois côte à côte. */
 .familles {
   width: 100%;
   display: grid;
@@ -496,6 +496,8 @@ a {
 .famille {
   grid-column: span var(--n);
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .famille-nom {
@@ -505,6 +507,7 @@ a {
 }
 
 .famille .showcase {
+  flex: 1;
   display: grid;
   grid-template-columns: repeat(var(--n), minmax(0, 1fr));
   gap: 18px;
@@ -516,20 +519,14 @@ a {
   justify-content: flex-start;
 }
 
-/* Le point après le nom porte la couleur du projet. */
-.logo-name::after {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-left: 6px;
-  border-radius: 50%;
-  background: var(--touche);
+/* La carte porte le pastel du projet ; le logo et le texte restent noirs. */
+.famille .logo-card {
+  background: var(--bloc);
 }
 
 a.logo-card:hover,
 a.logo-card:focus-visible {
-  border-color: var(--touche);
+  border-color: var(--ink);
   box-shadow: none;
 }
 
@@ -623,6 +620,12 @@ a.logo-card:focus-visible {
   font-size: 15px;
 }
 
+.couleurs .groupe span {
+  margin-left: 6px;
+  font-weight: 400;
+  color: var(--discret);
+}
+
 .couleurs tbody tr:not(.groupe) th {
   font-weight: 400;
 }
@@ -632,6 +635,7 @@ a.logo-card:focus-visible {
   width: 22px;
   height: 22px;
   margin-right: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
   border-radius: 50%;
   vertical-align: middle;
 }
