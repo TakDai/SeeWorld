@@ -24,6 +24,7 @@
 </IfModule>
 
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 Options -Indexes +MultiViews
 AddDefaultCharset utf-8
 AddType font/woff2 .woff2
@@ -46,6 +47,7 @@ AddType image/svg+xml .svg
 </IfModule>
 
 <IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
