@@ -484,7 +484,7 @@ a {
 
 .logo-card.is-soon { cursor: default; }
 
-/* ---------- UNE COULEUR PAR ACTIVITÉ (variables dans seeworld.css) ---------- */
+/* ---------- PROJETS PAR ACTIVITÉ (couleurs dans seeworld.css) ---------- */
 /* Cinq cartes par ligne : une activité de deux et une de trois côte à côte. */
 .familles {
   width: 100%;
@@ -519,15 +519,34 @@ a {
   justify-content: flex-start;
 }
 
-/* La carte porte le pastel du projet ; le logo et le texte restent noirs. */
-.famille .logo-card {
-  background: var(--bloc);
+/* La page reste blanche : la couleur du projet n'apparaît qu'au survol, en petite ligne sous son nom. */
+.logo-name::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 4px;
+  margin: 8px auto 0;
+  border-radius: 2px;
+  background: var(--touche);
+  transition: width 0.2s ease;
+}
+
+.logo-card:hover .logo-name::after,
+.logo-card:focus-visible .logo-name::after {
+  width: 40px;
 }
 
 a.logo-card:hover,
 a.logo-card:focus-visible {
   border-color: var(--ink);
   box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-card,
+  .logo-name::after {
+    transition: none;
+  }
 }
 
 .logo-card.is-soon:hover {
@@ -547,6 +566,7 @@ a.logo-card:focus-visible {
 
 .logo-desc {
   font-size: 13px;
+  margin-top: 6px;
   text-wrap: pretty;
 }
 
