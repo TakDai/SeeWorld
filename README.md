@@ -8,11 +8,10 @@ Accessible sur [**seeworld.fr**](https://seeworld.fr).
 
 ## ✦ Charte Graphique Officielle
 
-Le site suit scrupuleusement la charte épurée inspirée de [**Multi-Motors**](https://multi-motors.fr) :
+La charte complète est sur [**seeworld.fr/charte-graphique.html**](https://seeworld.fr/charte-graphique.html).
 
-1. **Noir sur blanc** : Fond blanc pur (`#FFFFFF`), texte noir (`#000000`).
-2. **Le pointillé comme signature** : Contours en pointillés de **2 px** (`border: 2px dashed rgba(0,0,0,0.45)`). Ils deviennent pleins et noirs au survol avec une légère translation verticale.
-3. **Typographie Glacial Indifference** :
-   - Titres et boutons en **capitales espacées** (`letter-spacing: 0.12em` à `0.15em`).
-4. **Logos monochromes** : Pictogrammes épurés en noir pur sur fond transparent.
+1. **Noir sur blanc, une touche de couleur par site** : chaque projet a sa couleur, rangée par famille. Les codes sont dans [`seeworld.css`](seeworld.css), à copier dans un site puis à activer avec `<html data-site="openbots">`.
+2. **Le pointillé comme signature** : contours de **2 px** en pointillés, pleins au survol.
+3. **Typographie Glacial Indifference** : capitales espacées pour les noms et la navigation, minuscules pour le reste.
+4. **Logos** : noirs, une pièce dans la couleur du projet (`assets/logos/couleur/`), ou noir pur (`assets/logos/`).
 5. **Conformité totale** : 0 cookie, 0 traceur, mentions légales conformes LCEN et RGPD, sitemap et robots.txt.

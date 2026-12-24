@@ -1,0 +1,73 @@
+/* Charte Seeworld : couleurs, formes et composants. Fichier généré depuis la palette, ne pas modifier à la main.
+   Usage : <html data-site="openbots" data-theme="jour"> ; data-theme="auto" suit le réglage de l'appareil. */
+@font-face{font-family:"Glacial Indifference";src:url("/fonts/glacial-indifference-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Glacial Indifference";src:url("/fonts/glacial-indifference-400italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Glacial Indifference";src:url("/fonts/glacial-indifference-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root{color-scheme:light;--espace-1:4px;--espace-2:8px;--espace-3:12px;--espace-4:16px;--espace-5:24px;--espace-6:36px;--espace-7:48px;--espace-8:64px;--rayon-petit:8px;--rayon-carte:12px;--rayon-pilule:15px;--rayon-rond:999px;--font-glacial:"Glacial Indifference", "Century Gothic", Futura, "Trebuchet MS", sans-serif;--papier:#ffffff;--surface:#fafafa;--surface-2:#f1f1f1;--encre:#000000;--discret:#595959;--trait:#8c8c8c;--filet:#dcdcdc;--succes:#1b6e3f;--succes-fond:#e6f5ec;--alerte:#7a5000;--alerte-fond:#fff2d6;--erreur:#a8201a;--erreur-fond:#fde9e7;--tourangeaux-touche:#e8b616;--tourangeaux-encre:#866701;--tourangeaux-fond:#f9f0da;--tourangeaux-sur:#000000;--tours2tours-touche:#7b5f01;--tours2tours-encre:#7b5f01;--tours2tours-fond:#f9f0da;--tours2tours-sur:#ffffff;--multi-motors-touche:#ffa475;--multi-motors-encre:#b24e01;--multi-motors-fond:#ffece3;--multi-motors-sur:#000000;--fix-my-drone-touche:#e56806;--fix-my-drone-encre:#b24e01;--fix-my-drone-fond:#ffece3;--fix-my-drone-sur:#000000;--tete-de-piaf-touche:#9e4500;--tete-de-piaf-encre:#9e4500;--tete-de-piaf-fond:#ffece3;--tete-de-piaf-sur:#ffffff;--radio-touche:#ff9f9f;--radio-encre:#bb3e48;--radio-fond:#ffebea;--radio-sur:#000000;--127il-touche:#f44f5d;--127il-encre:#cc243d;--127il-fond:#ffebea;--127il-sur:#000000;--diligence-touche:#ac2f3b;--diligence-encre:#ac2f3b;--diligence-fond:#ffebea;--diligence-sur:#ffffff;--nocturne-touche:#cdaafe;--nocturne-encre:#8453bb;--nocturne-fond:#f3edfe;--nocturne-sur:#000000;--cursorhunter-touche:#ac6cf5;--cursorhunter-encre:#8b48cf;--cursorhunter-fond:#f3edfe;--cursorhunter-sur:#000000;--openbots-touche:#4390ff;--openbots-encre:#0067df;--openbots-fond:#e8f1fe;--openbots-sur:#000000;--komeon-touche:#1d60bc;--komeon-encre:#1d60bc;--komeon-fond:#e8f1fe;--komeon-sur:#ffffff;--steamplus-touche:#4bdc95;--steamplus-encre:#067d4d;--steamplus-fond:#e0f7e9;--steamplus-sur:#000000;--superviseur-touche:#02ad6d;--superviseur-encre:#067d4d;--superviseur-fond:#e0f7e9;--superviseur-sur:#000000;--inskin-touche:#037649;--inskin-encre:#037649;--inskin-fond:#e0f7e9;--inskin-sur:#ffffff;}
+[data-theme="nuit"]{color-scheme:dark;--papier:#0e0e10;--surface:#17171a;--surface-2:#222226;--encre:#f4f4f5;--discret:#a6a6ad;--trait:#77777e;--filet:#34343a;--succes:#5fd08d;--succes-fond:#14301f;--alerte:#f2b84b;--alerte-fond:#352813;--erreur:#ff8f85;--erreur-fond:#3a1816;--tourangeaux-touche:#e8b616;--tourangeaux-encre:#e6b731;--tourangeaux-fond:#302509;--tourangeaux-sur:#000000;--tours2tours-touche:#a68003;--tours2tours-encre:#b18904;--tours2tours-fond:#302509;--tours2tours-sur:#000000;--multi-motors-touche:#ffa475;--multi-motors-encre:#ffa475;--multi-motors-fond:#381f12;--multi-motors-sur:#000000;--fix-my-drone-touche:#e56806;--fix-my-drone-encre:#da7134;--fix-my-drone-fond:#381f12;--fix-my-drone-sur:#000000;--tete-de-piaf-touche:#d06217;--tete-de-piaf-encre:#da7134;--tete-de-piaf-fond:#381f12;--tete-de-piaf-sur:#000000;--radio-touche:#ff9f9f;--radio-encre:#ff9f9f;--radio-fond:#3a1d1d;--radio-sur:#000000;--127il-touche:#f44f5d;--127il-encre:#e1696d;--127il-fond:#3a1d1d;--127il-sur:#000000;--diligence-touche:#d5565d;--diligence-encre:#e1696d;--diligence-fond:#3a1d1d;--diligence-sur:#000000;--nocturne-touche:#cdaafe;--nocturne-encre:#cdaafe;--nocturne-fond:#2b2139;--nocturne-sur:#000000;--cursorhunter-touche:#ac6cf5;--cursorhunter-encre:#a579dd;--cursorhunter-fond:#2b2139;--cursorhunter-sur:#000000;--openbots-touche:#4390ff;--openbots-encre:#5492ec;--openbots-fond:#18273c;--openbots-sur:#000000;--komeon-touche:#4385e4;--komeon-encre:#518fe9;--komeon-fond:#18273c;--komeon-sur:#000000;--steamplus-touche:#4bdc95;--steamplus-encre:#58da98;--steamplus-fond:#112d1e;--steamplus-sur:#000000;--superviseur-touche:#02ad6d;--superviseur-encre:#15ad6e;--superviseur-fond:#112d1e;--superviseur-sur:#000000;--inskin-touche:#059f64;--inskin-encre:#03a567;--inskin-fond:#112d1e;--inskin-sur:#000000;}
+@media (prefers-color-scheme:dark){[data-theme="auto"]{color-scheme:dark;--papier:#0e0e10;--surface:#17171a;--surface-2:#222226;--encre:#f4f4f5;--discret:#a6a6ad;--trait:#77777e;--filet:#34343a;--succes:#5fd08d;--succes-fond:#14301f;--alerte:#f2b84b;--alerte-fond:#352813;--erreur:#ff8f85;--erreur-fond:#3a1816;--tourangeaux-touche:#e8b616;--tourangeaux-encre:#e6b731;--tourangeaux-fond:#302509;--tourangeaux-sur:#000000;--tours2tours-touche:#a68003;--tours2tours-encre:#b18904;--tours2tours-fond:#302509;--tours2tours-sur:#000000;--multi-motors-touche:#ffa475;--multi-motors-encre:#ffa475;--multi-motors-fond:#381f12;--multi-motors-sur:#000000;--fix-my-drone-touche:#e56806;--fix-my-drone-encre:#da7134;--fix-my-drone-fond:#381f12;--fix-my-drone-sur:#000000;--tete-de-piaf-touche:#d06217;--tete-de-piaf-encre:#da7134;--tete-de-piaf-fond:#381f12;--tete-de-piaf-sur:#000000;--radio-touche:#ff9f9f;--radio-encre:#ff9f9f;--radio-fond:#3a1d1d;--radio-sur:#000000;--127il-touche:#f44f5d;--127il-encre:#e1696d;--127il-fond:#3a1d1d;--127il-sur:#000000;--diligence-touche:#d5565d;--diligence-encre:#e1696d;--diligence-fond:#3a1d1d;--diligence-sur:#000000;--nocturne-touche:#cdaafe;--nocturne-encre:#cdaafe;--nocturne-fond:#2b2139;--nocturne-sur:#000000;--cursorhunter-touche:#ac6cf5;--cursorhunter-encre:#a579dd;--cursorhunter-fond:#2b2139;--cursorhunter-sur:#000000;--openbots-touche:#4390ff;--openbots-encre:#5492ec;--openbots-fond:#18273c;--openbots-sur:#000000;--komeon-touche:#4385e4;--komeon-encre:#518fe9;--komeon-fond:#18273c;--komeon-sur:#000000;--steamplus-touche:#4bdc95;--steamplus-encre:#58da98;--steamplus-fond:#112d1e;--steamplus-sur:#000000;--superviseur-touche:#02ad6d;--superviseur-encre:#15ad6e;--superviseur-fond:#112d1e;--superviseur-sur:#000000;--inskin-touche:#059f64;--inskin-encre:#03a567;--inskin-fond:#112d1e;--inskin-sur:#000000;}}
+/* Composants Seeworld. Un site choisit sa couleur avec data-site="…" sur <html>.
+   Sans data-site (seeworld.fr, tom-bigot.fr), la touche est l'encre : tout reste noir. */
+:root,[data-theme]{--touche:var(--encre);--touche-encre:var(--encre);--touche-fond:var(--surface-2);--touche-sur:var(--papier)}
+[data-site="tourangeaux"]{--touche:var(--tourangeaux-touche);--touche-encre:var(--tourangeaux-encre);--touche-fond:var(--tourangeaux-fond);--touche-sur:var(--tourangeaux-sur)}
+[data-site="tours2tours"]{--touche:var(--tours2tours-touche);--touche-encre:var(--tours2tours-encre);--touche-fond:var(--tours2tours-fond);--touche-sur:var(--tours2tours-sur)}
+[data-site="multi-motors"]{--touche:var(--multi-motors-touche);--touche-encre:var(--multi-motors-encre);--touche-fond:var(--multi-motors-fond);--touche-sur:var(--multi-motors-sur)}
+[data-site="fix-my-drone"]{--touche:var(--fix-my-drone-touche);--touche-encre:var(--fix-my-drone-encre);--touche-fond:var(--fix-my-drone-fond);--touche-sur:var(--fix-my-drone-sur)}
+[data-site="tete-de-piaf"]{--touche:var(--tete-de-piaf-touche);--touche-encre:var(--tete-de-piaf-encre);--touche-fond:var(--tete-de-piaf-fond);--touche-sur:var(--tete-de-piaf-sur)}
+[data-site="radio"]{--touche:var(--radio-touche);--touche-encre:var(--radio-encre);--touche-fond:var(--radio-fond);--touche-sur:var(--radio-sur)}
+[data-site="127il"]{--touche:var(--127il-touche);--touche-encre:var(--127il-encre);--touche-fond:var(--127il-fond);--touche-sur:var(--127il-sur)}
+[data-site="diligence"]{--touche:var(--diligence-touche);--touche-encre:var(--diligence-encre);--touche-fond:var(--diligence-fond);--touche-sur:var(--diligence-sur)}
+[data-site="nocturne"]{--touche:var(--nocturne-touche);--touche-encre:var(--nocturne-encre);--touche-fond:var(--nocturne-fond);--touche-sur:var(--nocturne-sur)}
+[data-site="cursorhunter"]{--touche:var(--cursorhunter-touche);--touche-encre:var(--cursorhunter-encre);--touche-fond:var(--cursorhunter-fond);--touche-sur:var(--cursorhunter-sur)}
+[data-site="openbots"]{--touche:var(--openbots-touche);--touche-encre:var(--openbots-encre);--touche-fond:var(--openbots-fond);--touche-sur:var(--openbots-sur)}
+[data-site="komeon"]{--touche:var(--komeon-touche);--touche-encre:var(--komeon-encre);--touche-fond:var(--komeon-fond);--touche-sur:var(--komeon-sur)}
+[data-site="steamplus"]{--touche:var(--steamplus-touche);--touche-encre:var(--steamplus-encre);--touche-fond:var(--steamplus-fond);--touche-sur:var(--steamplus-sur)}
+[data-site="superviseur"]{--touche:var(--superviseur-touche);--touche-encre:var(--superviseur-encre);--touche-fond:var(--superviseur-fond);--touche-sur:var(--superviseur-sur)}
+[data-site="inskin"]{--touche:var(--inskin-touche);--touche-encre:var(--inskin-encre);--touche-fond:var(--inskin-fond);--touche-sur:var(--inskin-sur)}
+
+.sw{background:var(--papier);color:var(--encre);font:400 16px/1.6 var(--font-glacial);letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+.sw *,.sw *::before,.sw *::after{box-sizing:border-box}
+.sw a{color:inherit}
+.sw :focus-visible{outline:3px solid var(--touche-encre);outline-offset:3px}
+
+.sw-pilule{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:32px;padding:0 16px;border:2px dashed var(--trait);border-radius:var(--rayon-pilule);background:transparent;color:var(--encre);font:700 12px/1.3 var(--font-glacial);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:border-color .2s,background-color .2s}
+.sw-pilule:hover,.sw-pilule[aria-current],.sw-pilule[aria-pressed="true"]{border-style:solid;border-color:var(--encre);background:var(--surface)}
+.sw-pilule[aria-current]::before,.sw-pilule[aria-pressed="true"]::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--touche)}
+.sw-pilule--principale{border-style:solid;border-color:var(--touche);background:var(--touche);color:var(--touche-sur)}
+.sw-pilule--principale:hover{border-color:var(--encre);background:var(--touche)}
+.sw-pilule:disabled{opacity:.45;cursor:not-allowed}
+
+.sw-entete{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px clamp(16px,3vw,36px);border-bottom:2px dashed var(--trait);background:var(--papier)}
+.sw-entete__marque{display:flex;align-items:center;gap:12px;font:700 17px/1 var(--font-glacial);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.sw-entete__marque img{width:32px;height:32px}
+.sw-entete__liens{display:flex;flex-wrap:wrap;gap:8px}
+
+.sw-carte{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px;border:2px dashed var(--trait);border-radius:var(--rayon-carte);background:var(--papier);color:var(--encre);text-decoration:none;transition:border-color .2s,transform .2s}
+a.sw-carte:hover{border-style:solid;border-color:var(--touche);transform:translateY(-4px)}
+.sw-carte__logo{width:64px;height:64px;object-fit:contain}
+.sw-carte__nom{display:flex;align-items:center;gap:8px;margin:0;font:700 14px/1.3 var(--font-glacial);letter-spacing:.12em;text-transform:uppercase}
+.sw-carte__nom::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--touche)}
+.sw-carte__texte{margin:0;font-size:14px;line-height:1.5;color:var(--discret)}
+
+.sw-etat{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--rayon-rond);font:700 13px/1.4 var(--font-glacial);background:var(--surface-2);color:var(--encre)}
+.sw-etat::before{content:"–"}
+.sw-etat--succes{background:var(--succes-fond);color:var(--succes)}.sw-etat--succes::before{content:"✓"}
+.sw-etat--alerte{background:var(--alerte-fond);color:var(--alerte)}.sw-etat--alerte::before{content:"!"}
+.sw-etat--erreur{background:var(--erreur-fond);color:var(--erreur)}.sw-etat--erreur::before{content:"×"}
+
+.sw-champ{display:grid;gap:6px;font-size:14px;line-height:1.5}
+.sw-champ label{font-weight:700}
+.sw-champ input,.sw-champ select,.sw-champ textarea{width:100%;min-height:44px;padding:10px 14px;border:1px solid var(--trait);border-radius:var(--rayon-petit);background:var(--papier);color:var(--encre);font:400 16px/1.4 var(--font-glacial)}
+.sw-champ input:focus,.sw-champ select:focus,.sw-champ textarea:focus{border-color:var(--touche-encre);outline:2px solid var(--touche-encre);outline-offset:0}
+.sw-champ small{font-size:13px;color:var(--discret)}
+.sw-champ--erreur input{border-color:var(--erreur)}.sw-champ--erreur small{color:var(--erreur)}
+
+.sw-tableau{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+.sw-tableau th{padding:8px 12px;text-align:left;font-weight:700;color:var(--discret);border-bottom:2px dashed var(--trait)}
+.sw-tableau td{padding:10px 12px;border-bottom:1px solid var(--filet)}
+.sw-tableau tr:last-child td{border-bottom:0}
+.sw-tableau .nombre{text-align:right;font-variant-numeric:tabular-nums}
+
+.sw-repere{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--touche);vertical-align:baseline}
+.sw-lien{color:var(--touche-encre);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.sw-pilule,.sw-carte{transition:none}a.sw-carte:hover{transform:none}}
