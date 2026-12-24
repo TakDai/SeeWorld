@@ -45,7 +45,7 @@ const PROJECTS = [
     id: "inskin",
     title: "Inskin",
     tag: "Cybernétique & Mobile",
-    logo: "assets/logos/inskin.png",
+    logo: "assets/logos/inskin.svg",
     url: "https://github.com/TakDai/Inskin",
     directLink: true,
     summary: "Application Android (Kotlin Compose) pour lecture, écriture et émulation NFC/RFID, implants et déverrouillage PC."
