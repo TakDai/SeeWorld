@@ -1,19 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
-  <!-- 127IL : Tête de renard minimaliste & monochrome en 1 seule forme (angles saillants, regard bienveillant) -->
-  <path fill="#111111" fill-rule="evenodd" d="
-    M 32 20
-    L 15 7
-    L 10 30
-    L 19 39
-    L 32 54
-    L 45 39
-    L 54 30
-    L 49 7
-    Z
-    M 21 16 L 17 25 L 26 23 Z
-    M 43 16 L 38 23 L 47 25 Z
-    M 21 32 L 27 30 L 25 36 L 19 34 Z
-    M 43 32 L 45 34 L 39 36 L 37 30 Z
-    M 32 48 L 30 45 L 34 45 Z
-  " />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- 127IL : tête de renard, oreilles et regard en réserve -->
+  <path fill="#000" fill-rule="evenodd" d="M10 5 25.500 18Q32 16 38.500 18L54 5 56 31 45 34.500Q37 37.500 35.300 46L32 59 28.700 46Q27 37.500 19 34.500L8 31ZM14 13.500 14.800 24 20.500 19ZM50 13.500 43.500 19 49.200 24ZM19.500 28.200Q22.500 32 27.500 30.600 23 25.600 19.500 28.200ZM44.500 28.200Q41 25.600 36.500 30.600 41.500 32 44.500 28.200Z"/>
+  <path fill="#000" d="M8.600 35.800 17.800 38.700Q23.800 40.900 25 47L26.800 55ZM55.400 35.800 46.200 38.700Q40.200 40.900 39 47L37.200 55Z"/>
 </svg>
