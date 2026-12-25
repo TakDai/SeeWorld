@@ -232,197 +232,40 @@
   </script>
   <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="seeworld.css?v=20261225">
-  <link rel="stylesheet" href="styles.css?v=20261225">
+  <link rel="stylesheet" href="accueil.css?v=2">
+  <link rel="stylesheet" href="saisons.css?v=2">
+  <script>window.SAISONS = { scene: '.sw-accueil', sombre: false, deco: 0, densite: .45, toile: false, chapeau: [innerWidth < 1000 || matchMedia('(hover:none)').matches ? ['.oeil-cadre', .5, .32, .14, 6] : ['.oeil-cadre', .5, .06, .19, 6]], accroche: [] };</script>
+  <script src="saisons.js?v=2" defer></script>
+  <script src="oeil.js?v=2" defer></script>
 </head>
 <body>
-
-  <!-- ================= EN-TÊTE ================= -->
-  <nav class="topnav" aria-label="Navigation">
-    <a class="site-logo" href="/" aria-label="SEEWORLD — Accueil">
-      <img src="assets/logo-seeworld.svg?v=4" alt="" width="32" height="32">
-      <span class="site-name">SEEWORLD</span>
-    </a>
-    <div class="nav-group">
-      <a class="nav-pill" href="/charte-graphique.html">Charte</a>
-      <a class="nav-pill" href="/mentions-legales.html">Mentions</a>
-    </div>
-  </nav>
-
-  <!-- ================= ACCUEIL ================= -->
-  <main class="screen">
-    
-    <header class="home-head">
-      <h1 class="big-title">SEEWORLD<span class="sr"> — regarder le monde : les projets de Tom Bigot</span></h1>
-    </header>
-
-    <!-- Projets rangés par activité : une couleur par activité, une nuance par projet -->
-    <div class="familles">
-
-      <section class="famille" style="--n:2" aria-labelledby="f-jaune">
-      <h2 class="famille-nom" id="f-jaune">Communauté</h2>
-      <div class="showcase">
-      <a class="logo-card" href="https://lestourangeaux.fr" target="_blank" rel="noopener" data-site="tourangeaux" title="Les Tourangeaux : site officiel et communauté">
-        <span class="logo-ext">↗</span>
-        <div class="logo-img">
-          <img src="assets/logos/lestourangeaux.svg?v=5" alt="Les Tourangeaux">
-        </div>
-        <h3 class="logo-name">Les Tourangeaux</h3>
-        <p class="logo-desc">Communauté et association tourangelle&nbsp;: événements, Discord et boutique.</p>
-      </a>
-      <a class="logo-card" href="https://komeon.fr" target="_blank" rel="noopener" data-site="komeon" title="Komeon : messagerie communautaire et vocale temps réel">
-        <span class="logo-ext">↗</span>
-        <div class="logo-img">
-          <img src="assets/logos/komeon.png?v=5" alt="Komeon">
-        </div>
-        <h3 class="logo-name">Komeon</h3>
-        <p class="logo-desc">Messagerie communautaire, salons vocaux et vidéo en temps réel.</p>
-      </a>
-      </div>
-      </section>
-
-      <section class="famille" style="--n:3" aria-labelledby="f-bleu">
-      <h2 class="famille-nom" id="f-bleu">Développement</h2>
-      <div class="showcase">
-      <a class="logo-card" href="https://openbots.fr" target="_blank" rel="noopener" data-site="openbots" title="OpenBots : hébergement managé de bots Discord">
-        <span class="logo-ext">↗</span>
-        <div class="logo-img">
-          <img src="assets/logos/openbots.png?v=5" alt="OpenBots">
-        </div>
-        <h3 class="logo-name">OpenBots</h3>
-        <p class="logo-desc">Hébergement managé de bots Discord avec panel d'administration web.</p>
-      </a>
-      <a class="logo-card" href="https://tom-bigot.fr/projets/superviseur/" target="_blank" rel="noopener" data-site="superviseur" title="Superviseur : monitoring et supervision SSH">
-        <span class="logo-ext">↗</span>
-        <div class="logo-img">
-          <img src="assets/logos/superviseur.svg?v=5" alt="Superviseur">
-        </div>
-        <h3 class="logo-name">Superviseur</h3>
-        <p class="logo-desc">Supervision de parc informatique à distance via tunnels SSH chiffrés.</p>
-      </a>
-      <a class="logo-card" href="https://github.com/TakDai/SteamPlus" target="_blank" rel="noopener" data-site="steamplus" title="SteamPlus : gestion, statistiques et optimisation de compte Steam">
-        <span class="logo-ext">↗</span>
-        <div class="logo-img">
-          <img src="assets/logos/steamplus.svg?v=5" alt="SteamPlus">
-        </div>
-        <h3 class="logo-name">SteamPlus</h3>
-        <p class="logo-desc">Gestion, statistiques et optimisation de compte Steam.</p>
-      </a>
-      </div>
-      </section>
-
-      <section class="famille" style="--n:2" aria-labelledby="f-violet">
-      <h2 class="famille-nom" id="f-violet">Jeu et création</h2>
-      <div class="showcase">
-      <a class="logo-card" href="https://cursorhunter.tom-bigot.fr" target="_blank" rel="noopener" data-site="cursorhunter" title="CursorHunter : jeu multijoueur temps réel d'arène de curseurs">
-        <span class="logo-ext">↗</span>
-        <div class="logo-img">
-          <img src="assets/logos/cursorhunter.svg?v=5" alt="CursorHunter">
-        </div>
-        <h3 class="logo-name">CursorHunter</h3>
-        <p class="logo-desc">Jeu multijoueur en ligne&nbsp;: arène de curseurs en temps réel.</p>
-      </a>
-      <a class="logo-card" href="https://xn--penses-nocturnes-eqb.fr" target="_blank" rel="noopener" data-site="nocturne" title="Pensée Nocturne : créations et réflexions">
-        <span class="logo-ext">↗</span>
-        <div class="logo-img">
-          <img src="assets/logos/pensee-nocturne.svg?v=5" alt="Pensée Nocturne">
-        </div>
-        <h3 class="logo-name">Pensée Nocturne</h3>
-        <p class="logo-desc">Créations, podcasts et réflexions nocturnes.</p>
-      </a>
-      </div>
-      </section>
-
-      <section class="famille" style="--n:3" aria-labelledby="f-orange">
-      <h2 class="famille-nom" id="f-orange">Drone</h2>
-      <div class="showcase">
-      <a class="logo-card" href="https://multi-motors.fr" target="_blank" rel="noopener" data-site="multi-motors" title="Multi-Motors : catalogue des moteurs brushless FPV">
-        <span class="logo-ext">↗</span>
-        <div class="logo-img">
-          <img src="assets/logos/multi-motors.png?v=5" alt="Multi-Motors">
-        </div>
-        <h3 class="logo-name">Multi-Motors</h3>
-        <p class="logo-desc">Catalogue des moteurs brushless pour drones FPV, mis à jour chaque jour.</p>
-      </a>
-      <a class="logo-card" href="https://fixmydrone.fr" target="_blank" rel="noopener" data-site="fix-my-drone" title="Fix-My-Drone : forum, diagnostic et base de connaissances FPV">
-        <span class="logo-ext">↗</span>
-        <div class="logo-img">
-          <img src="assets/logos/fix-my-drone.svg?v=5" alt="Fix-My-Drone">
-        </div>
-        <h3 class="logo-name">Fix-My-Drone</h3>
-        <p class="logo-desc">Forum, diagnostic de pannes et base de connaissances drones FPV.</p>
-      </a>
-      <a class="logo-card" href="https://github.com/TakDai/Tete-De-Piaf" target="_blank" rel="noopener" data-site="tete-de-piaf" title="TDP : Tête de Piaf — production vidéo & captation aérienne FPV">
-        <span class="logo-ext">↗</span>
-        <div class="logo-img">
-          <img src="assets/logos/tdp.png?v=5" alt="TDP">
-        </div>
-        <h3 class="logo-name">TDP</h3>
-        <p class="logo-desc">Production vidéo et captation aérienne en drone FPV.</p>
-      </a>
-      </div>
-      </section>
-
-      <section class="famille" style="--n:3" aria-labelledby="f-rose">
-      <h2 class="famille-nom" id="f-rose">Régie et direct</h2>
-      <div class="showcase">
-      <a class="logo-card" href="https://live.tom-bigot.fr" target="_blank" rel="noopener" data-site="127il" title="127IL : direct en ligne, régie flux & streaming">
-        <span class="logo-ext">↗</span>
-        <div class="logo-img">
-          <img src="assets/logos/127il.svg?v=5" alt="127IL">
-        </div>
-        <h3 class="logo-name">127IL</h3>
-        <p class="logo-desc">Direct en ligne, régie de flux et streaming.</p>
-      </a>
-      <a class="logo-card" href="https://radiodjo.fr" target="_blank" rel="noopener" data-site="radio" title="Radio De D'JO : webradio en direct">
-        <span class="logo-ext">↗</span>
-        <div class="logo-img">
-          <img src="assets/logos/radiodedjo.svg?v=6" alt="Radio De D'JO">
-        </div>
-        <h3 class="logo-name">Radio De D'JO</h3>
-        <p class="logo-desc">Webradio en direct, 24&nbsp;h/24.</p>
-      </a>
-      <a class="logo-card" href="https://github.com/TakDai/Diligence" target="_blank" rel="noopener" data-site="diligence" title="Diligence : console de mixage logicielle basse latence & matrice audio">
-        <span class="logo-ext">↗</span>
-        <div class="logo-img">
-          <img src="assets/logos/diligence.svg?v=5" alt="Diligence">
-        </div>
-        <h3 class="logo-name">Diligence</h3>
-        <p class="logo-desc">Console de mixage logicielle basse latence et matrice audio.</p>
-      </a>
-      </div>
-      </section>
-
-      <section class="famille" style="--n:1" aria-labelledby="f-vert">
-      <h2 class="famille-nom" id="f-vert">Corps et santé</h2>
-      <div class="showcase">
-      <a class="logo-card" href="https://github.com/TakDai/Inskin" target="_blank" rel="noopener" data-site="inskin" title="Inskin : application Android NFC/RFID & implants">
-        <span class="logo-ext">↗</span>
-        <div class="logo-img">
-          <img src="assets/logos/inskin.svg?v=5" alt="Inskin">
-        </div>
-        <h3 class="logo-name">Inskin</h3>
-        <p class="logo-desc">Application Android NFC/RFID&nbsp;: lecture, écriture, émulation et implants.</p>
-      </a>
-      </div>
-      </section>
-
-    </div>
-
+<div class="ac sw-accueil">
+  <header class="ac-haut">
+    <a class="ac-marque" href="/" aria-label="Seeworld, accueil"><img src="assets/logo-seeworld.svg?v=4" alt="" width="46" height="46"><span>Seeworld</span></a>
+    <div class="activites" role="group" aria-label="Regarder une activité"><button type="button" class="ac-lien" data-f="communaute" aria-pressed="false">Communauté</button><button type="button" class="ac-lien" data-f="developpement" aria-pressed="false">Développement</button><button type="button" class="ac-lien" data-f="jeu" aria-pressed="false">Jeu et création</button><button type="button" class="ac-lien" data-f="drone" aria-pressed="false">Drone</button><button type="button" class="ac-lien" data-f="regie" aria-pressed="false">Régie et direct</button><button type="button" class="ac-lien" data-f="sante" aria-pressed="false">Corps et santé</button></div>
+  </header>
+  <main>
+    <!-- L'œil fait le tour des projets : sa pupille, la Terre, dessine le logo de celui qu'il regarde. La couleur ne vient qu'au survol. Tout est dans oeil.js. -->
+    <div class="oeil-cadre" aria-hidden="true"><canvas id="oeil"></canvas></div>
+    <h1>Regarder le monde. <span>Quatorze projets, faits à Tours par Tom Bigot.</span></h1>
+    <ul class="noms" aria-label="Les projets">
+      <li style="--x:0;--y:-1" data-f="communaute" data-site="tourangeaux"><a class="nom" href="https://lestourangeaux.fr" target="_blank" rel="noopener" aria-describedby="d-tourangeaux"><span class="rond"><img src="assets/logos/lestourangeaux.svg?v=5" alt="" width="64" height="64"></span><b>Les Tourangeaux</b></a><span class="dit" id="d-tourangeaux">Le serveur Discord de Tours et de la Touraine.</span></li>
+      <li style="--x:0.42;--y:-0.97" data-f="communaute" data-site="komeon"><a class="nom" href="https://komeon.fr" target="_blank" rel="noopener" aria-describedby="d-komeon"><span class="rond"><img src="assets/logos/komeon.png?v=5" alt="" width="64" height="64"></span><b>Komeon</b></a><span class="dit" id="d-komeon">Une messagerie de communauté, où chacun règle le volume de chacun.</span></li>
+      <li style="--x:0.8;--y:-0.72" data-f="developpement" data-site="openbots"><a class="nom" href="https://openbots.fr" target="_blank" rel="noopener" aria-describedby="d-openbots"><span class="rond"><img src="assets/logos/openbots.png?v=5" alt="" width="64" height="64"></span><b>OpenBots</b></a><span class="dit" id="d-openbots">Des bots Discord hébergés, réglés sans écrire de code.</span></li>
+      <li style="--x:1;--y:-0.24" data-f="developpement" data-site="superviseur"><a class="nom" href="https://tom-bigot.fr/projets/superviseur/" target="_blank" rel="noopener" aria-describedby="d-superviseur"><span class="rond"><img src="assets/logos/superviseur.svg?v=5" alt="" width="64" height="64"></span><b>Superviseur</b></a><span class="dit" id="d-superviseur">Un parc de serveurs surveillé à distance.</span></li>
+      <li style="--x:1;--y:0.28" data-f="developpement" data-site="steamplus"><a class="nom" href="https://github.com/TakDai/SteamPlus" target="_blank" rel="noopener" aria-describedby="d-steamplus"><span class="rond"><img src="assets/logos/steamplus.svg?v=5" alt="" width="64" height="64"></span><b>SteamPlus</b></a><span class="dit" id="d-steamplus">Un compte Steam rangé, compté et optimisé.</span></li>
+      <li style="--x:0.8;--y:0.74" data-f="jeu" data-site="cursorhunter"><a class="nom" href="https://cursorhunter.tom-bigot.fr" target="_blank" rel="noopener" aria-describedby="d-cursorhunter"><span class="rond"><img src="assets/logos/cursorhunter.svg?v=5" alt="" width="64" height="64"></span><b>CursorHunter</b></a><span class="dit" id="d-cursorhunter">Une arène en ligne où chaque joueur est un curseur.</span></li>
+      <li style="--x:0.42;--y:0.98" data-f="jeu" data-site="nocturne"><a class="nom" href="https://xn--penses-nocturnes-eqb.fr" target="_blank" rel="noopener" aria-describedby="d-nocturne"><span class="rond"><img src="assets/logos/pensee-nocturne.svg?v=5" alt="" width="64" height="64"></span><b>Pensée Nocturne</b></a><span class="dit" id="d-nocturne">Un carnet intime, fermé par un mot de passe.</span></li>
+      <li style="--x:0;--y:1" data-f="drone" data-site="multi-motors"><a class="nom" href="https://multi-motors.fr" target="_blank" rel="noopener" aria-describedby="d-multi-motors"><span class="rond"><img src="assets/logos/multi-motors.png?v=5" alt="" width="64" height="64"></span><b>Multi-Motors</b></a><span class="dit" id="d-multi-motors">Tous les moteurs pour drones FPV, comparés chaque jour.</span></li>
+      <li style="--x:-0.42;--y:0.98" data-f="drone" data-site="fix-my-drone"><a class="nom" href="https://fixmydrone.fr" target="_blank" rel="noopener" aria-describedby="d-fix-my-drone"><span class="rond"><img src="assets/logos/fix-my-drone.svg?v=5" alt="" width="64" height="64"></span><b>Fix-My-Drone</b></a><span class="dit" id="d-fix-my-drone">Trouver la panne d’un drone FPV et la réparer.</span></li>
+      <li style="--x:-0.8;--y:0.74" data-f="drone" data-site="tete-de-piaf"><a class="nom" href="https://github.com/TakDai/Tete-De-Piaf" target="_blank" rel="noopener" aria-describedby="d-tete-de-piaf"><span class="rond"><img src="assets/logos/tdp.png?v=5" alt="" width="64" height="64"></span><b>Tête de Piaf</b></a><span class="dit" id="d-tete-de-piaf">La vidéo aérienne en drone FPV.</span></li>
+      <li style="--x:-1;--y:0.28" data-f="regie" data-site="127il"><a class="nom" href="https://live.tom-bigot.fr" target="_blank" rel="noopener" aria-describedby="d-127il"><span class="rond"><img src="assets/logos/127il.svg?v=5" alt="" width="64" height="64"></span><b>127IL</b></a><span class="dit" id="d-127il">La chaîne en direct&nbsp;: code, musique et atelier.</span></li>
+      <li style="--x:-1;--y:-0.24" data-f="regie" data-site="radio"><a class="nom" href="https://radiodjo.fr" target="_blank" rel="noopener" aria-describedby="d-radio"><span class="rond"><img src="assets/logos/radiodedjo.svg?v=6" alt="" width="64" height="64"></span><b>Radio De D'JO</b></a><span class="dit" id="d-radio">Une webradio en direct, 24&nbsp;h/24.</span></li>
+      <li style="--x:-0.8;--y:-0.72" data-f="regie" data-site="diligence"><a class="nom" href="https://github.com/TakDai/Diligence" target="_blank" rel="noopener" aria-describedby="d-diligence"><span class="rond"><img src="assets/logos/diligence.svg?v=5" alt="" width="64" height="64"></span><b>Diligence</b></a><span class="dit" id="d-diligence">Une console de mixage logicielle.</span></li>
+      <li style="--x:-0.42;--y:-0.97" data-f="sante" data-site="inskin"><a class="nom" href="https://github.com/TakDai/Inskin" target="_blank" rel="noopener" aria-describedby="d-inskin"><span class="rond"><img src="assets/logos/inskin.svg?v=5" alt="" width="64" height="64"></span><b>InSkin</b></a><span class="dit" id="d-inskin">Lire, écrire et porter une puce NFC.</span></li>
+    </ul>
   </main>
-
-  <!-- ================= PIED DE PAGE ================= -->
-  <footer class="foot">
-    <div class="foot-brand">
-      <span>SEEWORLD</span>
-      <span class="foot-sep">&bull;</span>
-      <span>&copy; 2026</span>
-    </div>
-    <div class="foot-links">
-      <a href="/charte-graphique.html">Charte graphique</a>
-      <span class="foot-sep">&bull;</span>
-      <a href="/mentions-legales.html">Mentions légales</a>
-    </div>
-  </footer>
-
+  <footer class="bas"><p>Faits à Tours par <a href="https://tom-bigot.fr">Tom Bigot</a>.</p><nav aria-label="Informations"><a href="/charte-graphique.html">Charte</a><a href="/mentions-legales.html">Mentions légales</a></nav><button type="button" class="pause" id="pause"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></footer>
+</div>
 </body>
 </html>
