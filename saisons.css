@@ -45,4 +45,4 @@
 .s-neige svg{width:auto!important;height:22px!important}
 .s-neige path{fill:#fff!important;stroke:#b9c6d8;stroke-width:1.5}
 .s-sombre .s-neige path{stroke:none}
-@media (prefers-reduced-motion:reduce){.s-i,.s-orn{animation:none!important}}
+@media (prefers-reduced-motion:reduce){html:not([data-anime]) :is(.s-i,.s-orn){animation:none!important}}
