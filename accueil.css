@@ -26,35 +26,37 @@ a.ac-bouton{color:var(--ac-fond)}
 @media (max-width:640px){.ac-haut{min-height:72px;gap:12px}.ac-marque{font-size:19px;gap:10px}.ac-marque img,.ac-marque svg{height:30px}.ac-haut nav{gap:4px 16px}.ac-haut nav .ac-lien.masque{display:none}.ac-haut .ac-bouton{min-height:44px;padding:0 18px;font-size:16px}}
 @media (prefers-reduced-motion:reduce){html:not([data-anime]) .ac *,html:not([data-anime]) .ac *::before,html:not([data-anime]) .ac *::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
-/* seeworld.fr : tout en noir sur blanc. La couleur d'un projet n'apparaît que lorsqu'on le montre. */
+/* seeworld.fr : tout en noir sur blanc. La couleur d'un projet n'apparaît que lorsqu'on le montre, en petite ligne sous son nom. */
 body{margin:0;background:#fff}
-.sw-accueil{--ac-fond:#fff;--ac-texte:#000;--ac-touche:#000;--ac-filet:#8c8c8c;position:relative;display:flex;flex-direction:column;min-height:max(100svh,600px);isolation:isolate;transition:background-color .35s}
-.sw-accueil.teinte{background:var(--teinte)}
+.sw-accueil{--ac-fond:#fff;--ac-texte:#000;--ac-touche:#000;--ac-filet:#8c8c8c;position:relative;display:flex;flex-direction:column;min-height:max(100svh,560px);isolation:isolate}
 .sw-accueil .ac-haut{min-height:72px;border-bottom:2px dashed var(--ac-filet)}
 .sw-accueil .ac-marque{gap:14px;font-size:18px;letter-spacing:.12em;text-transform:uppercase}.sw-accueil .ac-marque img{height:auto;width:44px}
 .activites{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 4px}
 .activites button{min-height:40px;padding:0 13px;border:2px dashed transparent;border-radius:15px;background:none;font:700 13px/1.2 "Glacial Indifference",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#000;cursor:pointer}
 .activites button:hover,.activites button[aria-pressed="true"]{border-color:#000;text-decoration:none}.activites button[aria-pressed="true"]{border-style:solid}
-.sw-accueil main{position:relative;flex:1;display:grid;place-content:center;justify-items:center;min-height:440px;padding-top:26px;text-align:center}
+.sw-accueil main{position:relative;flex:1;display:grid;place-content:center;justify-items:center;min-height:400px;text-align:center}
 #oeil{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .oeil-cadre{position:relative;width:clamp(270px,min(38vw,60vh),620px);aspect-ratio:2.05}
-.sw-accueil h1{position:relative;margin-top:.12em;font-size:clamp(32px,min(3.9vw,6.4vh),62px);line-height:1;letter-spacing:-.03em}
+.sw-accueil h1{position:relative;margin-top:.2em;font-size:clamp(32px,min(3.9vw,6.4vh),62px);line-height:1;letter-spacing:-.03em}
 .sw-accueil h1 span{display:block;min-height:2.7em;width:430px;max-width:100%;text-wrap:balance;margin:14px auto 0;font-size:clamp(18px,1.5vw,23px);font-weight:400;letter-spacing:0;line-height:1.35}
 .noms{position:absolute;inset:0;margin:0;pointer-events:none}
 .noms li{position:absolute;left:50%;top:50%;width:0;height:0}
 html:not([data-anime]) .noms li,.sw-accueil:not(.pret) .noms li{transform:translate(calc(var(--x)*(50vw - 112px)),calc(var(--y)*(50vh - 130px)))}
-.nom{position:absolute;left:0;top:0;display:grid;justify-items:center;gap:6px;width:160px;transform:translate(-50%,-50%);text-decoration:none;pointer-events:auto;transition:opacity .35s}
-.rond{display:grid;place-items:center;width:84px;height:84px;border:2px dashed transparent;border-radius:50%;transition:background-color .2s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+.nom{position:absolute;left:0;top:0;display:grid;justify-items:center;gap:8px;width:160px;transform:translate(-50%,-50%);text-decoration:none;pointer-events:auto;transition:opacity .35s}
+.rond{display:grid;place-items:center;width:58px;height:58px;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
 .rond img{width:54px;height:54px;object-fit:contain}
-.nom b{font-size:14px;line-height:1.15;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.nom b{position:relative;font-size:14px;line-height:1.15;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .dit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (hover:hover) and (min-width:1000px){
 .regarde li:not(.vu) .nom,.noms li.hors .nom{opacity:.34}.noms li.hors .nom{opacity:.14}
 .vu .rond{transform:scale(1.14);transform-origin:50% 92%}
-.nom:focus-visible{outline:0}.nom:focus-visible .rond{outline:3px solid #000;outline-offset:3px}
-.teinte .vu .rond{border:2px solid #000;background:var(--touche)}
+.nom b::after{content:"";position:absolute;left:50%;bottom:-8px;width:100%;height:4px;border-radius:2px;background:var(--touche);transform:translateX(-50%) scaleX(0);transition:transform .25s}
+.montre .vu b::after{transform:translateX(-50%)}
+/* Deux projets restent en noir et blanc, jusqu'au survol. */
+[data-site="multi-motors"] b::after,[data-site="fix-my-drone"] b::after{background:#000}
+.nom:focus-visible{outline:3px solid #000;outline-offset:6px;border-radius:8px}
 }
-@media (max-height:760px) and (min-width:1000px){.rond{width:62px;height:62px}.rond img{width:42px;height:42px}.nom{gap:2px}.nom b{font-size:13px}.sw-accueil h1 span{margin-top:8px;font-size:18px}}
+@media (max-height:760px) and (min-width:1000px){.rond{width:44px;height:44px}.rond img{width:42px;height:42px}.nom{gap:5px}.nom b{font-size:13px}.sw-accueil h1 span{width:560px;min-height:1.35em;margin-top:8px;font-size:18px}}
 .bas{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding:9px var(--marge);border-top:2px dashed var(--ac-filet);font-size:16px;color:#595959}
 .bas p{margin-right:auto}.bas nav{display:flex;gap:24px}.bas a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}.bas a:hover{color:#000;text-decoration:underline;text-underline-offset:5px}
 .pause{display:grid;place-items:center;width:44px;height:44px;margin-right:-12px;padding:0;border:0;border-radius:50%;background:none;color:#000;cursor:pointer}
@@ -70,7 +72,7 @@ html:not([data-anime]) .noms li,.sw-accueil:not(.pret) .noms li{transform:transl
 .noms li:last-child{border-bottom:0}
 .nom{position:static;display:block;width:auto;transform:none}
 .nom::after{content:"";position:absolute;inset:0}
-.rond{position:absolute;left:0;top:18px;width:68px;height:68px}.rond img{width:50px;height:50px}
+.rond{position:absolute;left:0;top:18px;width:68px;height:68px;border:2px dashed transparent;border-radius:50%}.rond img{width:50px;height:50px}
 .nom b{font-size:17px}
 .dit{position:static;display:block;width:auto;height:auto;overflow:visible;clip-path:none;margin-top:4px;font-size:18px;line-height:1.35;color:#595959}
 .vu .rond{border-color:#000}.vu .dit{color:#000}

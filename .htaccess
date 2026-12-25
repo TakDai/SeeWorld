@@ -51,4 +51,9 @@ AddType image/svg+xml .svg
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
+  # Provisoire (nouvel accueil et nouveau logo du 25/12/2026) : chaque visite vide les anciens fichiers gardés par le navigateur. À retirer début janvier 2027.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+    Header set Clear-Site-Data "\"cache\""
+  </FilesMatch>
 </IfModule>
