@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tete-de-piaf.seeworld.fr/sitemap.xml

@@ -1,0 +1,96 @@
+{"titre":"SteamPlus : range ta bibliothèque Steam et choisis à quoi jouer","nom":"SteamPlus","description":"SteamPlus trie ta bibliothèque Steam de A à Z, repère les jeux offerts, suit les prix de ta liste de souhaits et tire au sort le jeu de ce soir. Gratuit, pour Windows et Linux.","schema":{"@type":"SoftwareApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},"fete":{"scene":".une","sombre":false,"deco":0,"densite":0.4,"accroche":[".une .actions .bouton"],"chapeau":[[".marque svg",0.5,0.06,0.8]]},"liens":[{"texte":"Télécharger","href":"#telecharger"}]}
+<style>
+.titre{position:relative;z-index:1;width:fit-content;max-width:min(640px,100%);padding:clamp(80px,14svh,150px) clamp(16px,3.2vw,44px) 0}
+.titre .actions{margin-top:20px}
+.une h1{min-height:1.02em}
+.pause{bottom:auto;top:62px}
+.calcul{padding:clamp(22px,3.4vw,44px);border-radius:12px;background:var(--papier);display:grid;gap:16px}
+.calcul label{display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-size:17px}
+.calcul label b{font-variant-numeric:tabular-nums}
+.calcul input{grid-column:1/-1;width:100%;height:30px;margin:0;accent-color:var(--touche-encre)}
+.calcul output{font:700 clamp(30px,4vw,50px)/1.1 var(--font-glacial);font-variant-numeric:tabular-nums}
+</style>
+<main>
+<section class="une">
+  <canvas id="etagere" aria-hidden="true"></canvas>
+  <div class="titre"><h1>À quoi on joue ce soir ?</h1><p class="chapo" id="reponse" aria-live="polite">SteamPlus range ta bibliothèque Steam et t’aide à choisir.</p><div class="actions"><button class="bouton" type="button" id="tirer">Tirer au sort</button><button class="bouton second" type="button" id="trier">Trier de A à Z</button></div></div>
+  <button class="pause" type="button"></button>
+</section>
+<div class="suite">
+  <section><h2>Ta bibliothèque, enfin rangée</h2>
+    <ul class="liste">
+      <li><h3>Trier</h3><p>Tes jeux sont classés de A à Z dans Steam même. Les démos ont leur catégorie, ou disparaissent.</p></li>
+      <li><h3>Revenir en arrière</h3><p>Une sauvegarde est faite avant chaque changement. Un clic remet tout comme avant.</p></li>
+      <li><h3>Profiter des jeux offerts</h3><p>Les promotions à –100 % et les distributions du moment sont réunies sur une page.</p></li>
+      <li><h3>Acheter au bon moment</h3><p>Chaque jeu de ta liste de souhaits est comparé à son prix le plus bas.</p></li>
+      <li><h3>Voir où passe ton temps</h3><p>Heures jouées, jeux jamais lancés, prix à l’heure : tu tries et tu exportes.</p></li>
+      <li><h3>Te connecter simplement</h3><p>Tu scannes un QR code avec l’appli Steam. Aucune clé à chercher.</p></li>
+    </ul>
+  </section>
+  <section class="deux">
+    <div class="texte"><h2>Un bon jeu coûte combien ?</h2><p>SteamPlus divise le prix de chaque jeu par le temps que tu y as passé. Le plus cher n’est pas toujours celui qu’on croit.</p></div>
+    <div class="calcul"><label>Prix payé <b id="vp"></b><input type="range" id="prix" min="1" max="80" value="30"></label><label>Temps de jeu <b id="vh"></b><input type="range" id="heures" min="1" max="200" value="24"></label><output id="cout" for="prix heures"></output></div>
+  </section>
+  <section class="fin" id="telecharger"><h2>Gratuit, sur Windows et Linux</h2><p>Le code est public. SteamPlus est un projet indépendant, sans lien avec Valve. <span data-version="TakDai/SteamPlus"></span></p><div class="actions"><a class="bouton" href="https://github.com/TakDai/SteamPlus/releases/latest" data-depot="TakDai/SteamPlus" data-fichier="setup.*\.exe$">Windows</a><a class="bouton second" href="https://github.com/TakDai/SteamPlus/releases/latest" data-depot="TakDai/SteamPlus" data-fichier="portable.*\.zip$">Windows, sans installation</a><a class="bouton second" href="https://github.com/TakDai/SteamPlus/releases/latest" data-depot="TakDai/SteamPlus" data-fichier="linux.*\.tar\.gz$">Linux</a></div></section>
+</div>
+</main>
+<script type="module">
+/* Une étagère sans fin de jeux inventés. Trier : chaque boîte rejoint sa place. Tirer au sort : l'étagère file, ralentit, une boîte sort. */
+const NOMS = ['Atoll Zéro', 'Braises', 'Cargo Nord', 'Dune Basse', 'Écho Lune', 'Fauve', 'Garde-Nuit', 'Halte', 'Îlots', 'Jachère', 'Kermesse', 'Lanterne', 'Mécano', 'Noroît', 'Orage Sec', 'Petit Phare', 'Quai 12', 'Rempart', 'Sillage', 'Tisonnier', 'Usine Douce', 'Verglas', 'Wagon-Lit', 'Xylo', 'Yourte', 'Zinc'];
+const alea = (g) => { let s = g; return () => (s = (s * 16807) % 2147483647) / 2147483647; }, A = alea(77);
+const jeux = NOMS.map((nom, i) => ({ nom, i, l: .1 + A() * .075, h: .78 + A() * .22, ton: i % 4, motif: i % 6, x: 0, de: 0, vers: 0, p: 1, retard: 0, g: 0 }));
+const $ = (i) => document.getElementById(i), toile = $('etagere'), VIDE = $('reponse').textContent, S = Math.sin, PI = Math.PI;
+let montre = null, seul = true, H = 0, W = 1, defile = 0, tirage = null, choisi = null, sorti = 0, range = false, etape = 1.4, pas = 0, T0 = 0, dernier = -1;
+const total = () => jeux.reduce((n, j) => n + j.l, 0);
+const placer = (ordre, anime) => { let x = 0; for (const j of ordre) { j.de = j.x; j.vers = x; j.p = anime ? 0 : 1; j.retard = anime ? A() * .5 : 0; if (!anime) j.x = x; x += j.l; } };
+const melange = () => jeux.map((j) => [A(), j]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+placer(melange(), false);
+const ranger = (oui) => { if (tirage) return; lacher(); range = oui; placer(oui ? jeux : melange(), true); $('trier').textContent = oui ? 'Mélanger' : 'Trier de A à Z'; };
+const lacher = () => { if (choisi) { choisi = null; $('reponse').textContent = VIDE; } };
+const lancer = () => { if (tirage) return; lacher(); let k; do k = Math.floor(Math.random() * jeux.length); while (k === dernier); dernier = k; const j = jeux[k], t = total(), but = j.vers + j.l / 2 - centre(); let d = ((but - defile) % t + t) % t; tirage = { j, de: defile, d: d + t * 2, t: T0 }; };
+let centre = () => 0;
+$('tirer').addEventListener('click', () => { seul = false; if (enPause()) { lacher(); const j = jeux[Math.floor(Math.random() * jeux.length)]; defile = j.x + j.l / 2 - centre(); choisi = j; sorti = 1; annoncer(j); s.repeindre(); } else lancer(); });
+$('trier').addEventListener('click', () => { seul = false; ranger(!range); if (enPause()) { for (const j of jeux) { j.p = 1; j.x = j.vers; } s.repeindre(); } });
+const annoncer = (j) => { $('reponse').textContent = `Ce soir, c’est « ${j.nom} ». Il attend depuis longtemps.`; };
+const motif = (c, m, w, h, T, a, b) => { // couvertures dessinées, une par famille
+  c.strokeStyle = a; c.fillStyle = a; c.lineWidth = w * .028;
+  if (m === 0) for (let i = 1; i < 6; i++) { c.beginPath(); c.arc(w / 2, h * .62, i * w * .085, PI, 2 * PI); c.stroke(); }
+  if (m === 1) for (let i = 0; i < 5; i++) { c.beginPath(); for (let x = 0; x <= w; x += 6) c.lineTo(x, h * (.36 + i * .085) + S(x / w * 7 + i) * h * .025); c.stroke(); }
+  if (m === 2) { c.beginPath(); c.arc(w * .62, h * .36, w * .17, 0, 7); c.fill(); c.beginPath(); c.moveTo(0, h * .74); c.lineTo(w * .38, h * .42); c.lineTo(w * .62, h * .62); c.lineTo(w * .78, h * .52); c.lineTo(w, h * .74); c.closePath(); c.fillStyle = b; c.fill(); c.stroke(); }
+  if (m === 3) for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { c.beginPath(); c.arc(w * (.2 + i * .2), h * (.3 + j * .13), w * .02 + w * .055 * Math.abs(S(i * 2 + j)), 0, 7); c.fill(); }
+  if (m === 4) { c.save(); c.translate(w / 2, h * .5); for (let i = 0; i < 7; i++) { c.rotate(PI / 7); c.strokeRect(-w * .24, -w * .24, w * .48, w * .48); } c.restore(); }
+  if (m === 5) for (let i = 0; i < 9; i++) c.fillRect(w * (.14 + i * .083), h * (.7 - .1 - .28 * Math.abs(S(i * 1.7 + 1))), w * .045, h * (.1 + .28 * Math.abs(S(i * 1.7 + 1))));
+};
+const s = scene(toile, (c, l, h, t, dt, T) => {
+  T0 = t; const etroit = l < 760, haut = Math.min(h * (etroit ? .33 : .38), 400), sol = h - (etroit ? 46 : 38), U = haut * 1.55; W = total() * U; centre = () => (etroit ? l * .5 : l * .76) / U;
+  const tons = [[T.touche, '#000'], [T.papier, T.encre], [T.encre, T.papier], [T.bloc, T.encre]];
+  if (seul && dt && t > etape) { pas++; if (pas % 4 === 1) { ranger(true); etape = t + 3; } else if (pas % 4 === 2) { lancer(); etape = t + 8.6; } else if (pas % 4 === 3) { lacher(); etape = t + 1.2; } else { ranger(false); etape = t + 2.4; } }
+  if (tirage) { const p = Math.min(1, (t - tirage.t) / 3.4), e = 1 - Math.pow(1 - p, 3.4); defile = tirage.de + tirage.d * e; if (p === 1) { choisi = tirage.j; defile = choisi.vers + choisi.l / 2 - centre(); tirage = null; annoncer(choisi); } }
+  else if (!choisi) defile += dt * .035;
+  sorti += ((choisi ? 1 : 0) - sorti) * Math.min(1, dt * 5.5); if (choisi) montre = choisi;
+  c.fillStyle = T.encre; c.fillRect(0, sol, l, 3);
+  let lettre = '';
+  for (const j of [...jeux].sort((a, b) => a.p < 1 ? 1 : b.p < 1 ? -1 : 0)) {
+    if (j.p < 1) { j.retard -= dt; if (j.retard <= 0) { j.p = Math.min(1, j.p + dt * 1.25); const e = j.p * j.p * (3 - 2 * j.p); j.x = j.de + (j.vers - j.de) * e; } }
+    const w = j.l * U, H = j.h * haut * .86; let x = ((j.x - defile) * U % W + W) % W; if (x > W - w - 2 && x > l) x -= W;
+    if (x > l) continue;
+    const saut = S(PI * j.p) * haut * .34 * (j.p < 1 ? 1 : 0), sort = montre === j ? sorti : 0;
+    if (range && j.p === 1) { c.globalAlpha = .9 - sort; c.fillStyle = T.encre; c.font = `700 15px ${T.police}`; c.textAlign = 'center'; c.fillText(NOMS[j.i][0].normalize('NFD')[0], x + w / 2, sol + 22); c.globalAlpha = 1; }
+    if (sort > .02) { j.vu = [x, w, H]; continue; }
+    const [f, e] = tons[j.ton];
+    c.save(); c.translate(x + w / 2, sol - saut); c.rotate(range ? 0 : (j.i % 7 === 3 ? .035 : 0)); c.beginPath(); c.roundRect(-w / 2 + 1.5, -H, w - 3, H, 5); c.fillStyle = f; c.fill(); c.strokeStyle = T.encre; c.lineWidth = 2; c.stroke();
+    c.fillStyle = e; c.fillRect(-w / 2 + 8, -H + 14, w - 16, 3); c.fillRect(-w / 2 + 8, -20, w - 16, 3);
+    c.rotate(-PI / 2); c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = `700 ${Math.min(21, w * .46)}px ${T.police}`; c.fillText(j.nom, 32, 1, H - 60); c.restore();
+  }
+  const j = montre; if (j && sorti > .02 && j.vu) { // la boîte sort et se tourne
+    const [x, w, H] = j.vu, p = sorti, e = p * p * (3 - 2 * p), CW = Math.min(etroit ? 168 : 226, haut * .8), CH = CW * 1.36, y = sol - H / 2 + ((etroit ? h * .53 : h * .4) - (sol - H / 2)) * e;
+    const lw = w + (CW - w) * e, lh = H + (CH - H) * e, [f, k] = tons[j.ton];
+    c.save(); c.translate(x + w / 2, y); c.rotate(-.05 * e + S(t * 1.4) * .012 * e); c.beginPath(); c.roundRect(-lw / 2, -lh / 2, lw, lh, 8); c.fillStyle = f; c.fill(); c.strokeStyle = T.encre; c.lineWidth = 3; c.stroke(); c.clip();
+    if (e > .45) { c.globalAlpha = (e - .45) / .55; c.translate(-lw / 2, -lh / 2); motif(c, j.motif, lw, lh, T, k, f); c.fillStyle = f; c.fillRect(0, lh * .76, lw, lh * .3); c.fillStyle = k; c.textAlign = 'left'; c.font = `700 ${CW * .125}px ${T.police}`; c.fillText(j.nom, CW * .09, lh * .87, lw * .84); c.font = `400 ${CW * .072}px ${T.police}`; c.fillText('Jamais lancé', CW * .09, lh * .945); }
+    c.restore();
+  }
+});
+const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+const calculer = () => { const p = +$('prix').value, h = +$('heures').value; $('vp').textContent = p + ' €'; $('vh').textContent = h + ' h'; $('cout').textContent = euro.format(p / h) + ' de l’heure'; };
+$('prix').addEventListener('input', calculer); $('heures').addEventListener('input', calculer); calculer();
+</script>

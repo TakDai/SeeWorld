@@ -1,0 +1,114 @@
+{"titre":"Tête de Piaf : prestations de drone FPV à Tours et partout en France","nom":"Tête de Piaf","description":"Prestations de drone FPV par Tom Bigot, télépilote à Tours : visites de lieux en un seul plan, suivis de sportifs et de véhicules, vues aériennes, événements.","schema":{"@type":"ProfessionalService","areaServed":"France","founder":{"@type":"Person","name":"Tom Bigot","url":"https://tom-bigot.fr/"},"email":"contact@tom-bigot.fr","address":{"@type":"PostalAddress","addressLocality":"Tours","addressCountry":"FR"}},"fete":{"scene":".une","sombre":false,"deco":0,"densite":0.4,"accroche":[".une .actions .bouton"],"chapeau":[[".marque svg",0.5,0.06,0.8]]},"pied":"Tête de Piaf est l’entreprise de <a href=\"https://tom-bigot.fr\">Tom Bigot</a>, télépilote à Tours. Un projet <a href=\"https://seeworld.fr\">SEEWORLD</a>.","liens":[{"texte":"Parler d’un tournage","href":"mailto:contact@tom-bigot.fr?subject=Tournage%20au%20drone"}]}
+<style>
+.titre{position:absolute;z-index:2;left:clamp(12px,3.2vw,44px);bottom:clamp(14px,4.6svh,44px);width:min(560px,calc(100% - 24px));padding:clamp(20px,2.4vw,32px);border-radius:12px;background:var(--fond)}
+.titre .actions{margin-top:18px}
+.une h1{font-size:clamp(34px,4.6vw,62px)}
+.titre .chapo{font-size:18px}
+.vol{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:var(--bloc)}
+.vol img,.vol iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vol .bouton{position:absolute;left:18px;bottom:18px}
+@media (max-width:760px){.pause{bottom:auto;top:172px;right:8px}}
+</style>
+<main>
+<section class="une">
+  <canvas id="vol" aria-hidden="true"></canvas>
+  <div class="titre"><h1>Dehors, dedans, sans couper.</h1><p class="chapo">Prestations de drone FPV : je filme votre lieu, votre sujet ou votre événement en un seul plan.</p><div class="actions"><a class="bouton" href="mailto:contact@tom-bigot.fr?subject=Tournage%20au%20drone">Parler d’un tournage</a><a class="bouton second" href="#en-vrai">Voir un vol</a></div></div>
+  <button class="pause" type="button"></button>
+</section>
+<div class="suite">
+  <section class="deux" id="en-vrai">
+    <div class="texte"><h2>Un vol, en vrai</h2><p>Une ferme, sa cour et ses champs, filmés en une minute sans une seule coupe.</p><p class="note">La vidéo est chez YouTube. Elle ne se charge que si vous la lancez.</p></div>
+    <div class="vol"><img src="vol.webp" alt="Vue de drone : une forêt, des champs moissonnés et l’horizon" width="1280" height="718" loading="lazy"><button class="bouton" type="button" id="lire">Lire la vidéo</button></div>
+  </section>
+  <section><h2>Ce que je filme</h2>
+    <ul class="liste">
+      <li><h3>Un lieu, de l’intérieur</h3><p>Domaine, musée, usine, salle de spectacle. Le drone est petit, ses hélices sont protégées.</p></li>
+      <li><h3>Un sujet qui bouge</h3><p>Voiture, moto, vélo, sportif : la caméra suit la trajectoire, au plus près.</p></li>
+      <li><h3>Un site vu du ciel</h3><p>Plans stables et larges pour le patrimoine, le tourisme ou l’inspection d’un bâtiment.</p></li>
+      <li><h3>Un événement</h3><p>Spectacle, compétition, inauguration : des passages courts, préparés avec l’équipe sur place.</p></li>
+      <li><h3>Le montage aussi</h3><p>Stabilisation, couleurs, son : vous recevez un film prêt à diffuser.</p></li>
+      <li><h3>Dans les règles</h3><p>Télépilote déclaré auprès de la DGAC. Repérage et analyse des risques avant chaque vol.</p></li>
+    </ul>
+  </section>
+  <section class="fin"><h2>Vous parlez à celui qui pilote</h2><p>Tête de Piaf, c’est moi, Tom Bigot : je suis à mon compte, je prépare le vol, je pilote et je monte. Envoyez-moi un lieu, une date et une idée. Je vous réponds avec ce qui est faisable et un devis.</p><div class="actions"><a class="bouton" href="mailto:contact@tom-bigot.fr?subject=Tournage%20au%20drone&amp;body=Le%20lieu%20%3A%0ALa%20date%20%3A%0AL%27id%C3%A9e%20%3A%0A">Écrire</a><a class="bouton second" href="https://dispo.tom-bigot.fr">Voir mes dates libres</a></div></section>
+</div>
+</main>
+<script type="module">
+/* Vue du drone, dessinée au trait. Le trajet traverse des murs percés : du plus loin au plus proche,
+   chaque mur plein cache la suite et ne la laisse voir que par son ouverture. */
+const toile = document.getElementById('vol'), une = document.querySelector('.une'), PI = Math.PI;
+// murs : z, ouverture [x, y, largeur, hauteur] ; la pièce qui suit : largeur, hauteur, centre
+const PIECES = [
+  { nom: 'La façade', z: 0, mur: null, w: 90, h: 0, c: 0, sorte: 'dehors' },
+  { nom: 'La salle', z: 58, mur: [0, 1.9, 2.6, 2.9, 34, 11], w: 13, h: 5, c: 0, sorte: 'salle' },
+  { nom: 'Le couloir', z: 74, mur: [-3.4, 1.7, 1.9, 2.5], w: 3.6, h: 3.1, c: -3.4, sorte: 'couloir' },
+  { nom: 'La cave', z: 91, mur: [-3.2, 1.6, 1.7, 2.3], w: 10, h: 4.6, c: 0, sorte: 'cave' },
+  { nom: 'L’atelier', z: 115, mur: [2.4, 2.9, 1.9, 1.5], w: 20, h: 9, c: 0, sorte: 'atelier' },
+  { nom: 'Les champs', z: 143, mur: [-1, 3.1, 6, 5.4, 40, 12], w: 90, h: 0, c: 0, sorte: 'dehors' },
+  { nom: '', z: 215, mur: null, w: 90, h: 0, c: 0, sorte: 'fin' },
+];
+const TOUR = 215, alea = (g) => { let s = g; return () => (s = (s * 16807) % 2147483647) / 2147483647; }, A = alea(41), arbres = [];
+for (let z = 4; z < 56; z += 3.4) for (const k of [-1, 1]) arbres.push([k * (7 + A() * 22), z + A() * 2, 1.6 + A() * 1.7]);
+for (let z = 153; z < 213; z += 3.4) for (const k of [-1, 1]) arbres.push([k * (8 + A() * 24), z + A() * 2, 1.5 + A() * 1.8]);
+const lisse = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+const etapes = [[-6, 0, 3.4], [22, 3.6, 4.6], [44, -1.4, 3], ...PIECES.filter((p) => p.mur).map((p) => [p.z, p.mur[0], p.mur[1]])]; etapes.splice(8, 0, [172, 6, 7], [198, -2, 5.4], [TOUR - 6, 0, 3.4]);
+etapes.sort((a, b) => a[0] - b[0]);
+const pos = (z) => { z = ((z % TOUR) + TOUR) % TOUR; if (z > TOUR - 6) z -= TOUR; let i = 0; while (i < etapes.length - 2 && z >= etapes[i + 1][0]) i++; const a = etapes[i], b = etapes[i + 1], k = lisse((z - a[0]) / (b[0] - a[0])); return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; };
+let Z = 6, souris = [0, 0], regard = [0, 0], rouli = 0;
+une.addEventListener('pointermove', (e) => { const r = toile.getBoundingClientRect(); souris = [(e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5]; });
+une.addEventListener('pointerleave', () => { souris = [0, 0]; });
+scene(toile, (c, l, h, t, dt, T) => {
+  Z = (Z + dt * 8.6) % TOUR; const etroit = l < 760;
+  const [X, Y] = pos(Z), [X2, Y2] = pos(Z + 3.4), [X3] = pos(Z + 1.4), lacet0 = Math.atan2(X2 - X, 3.4), f = Math.min(1, dt * 4);
+  regard[0] += (souris[0] * .55 - regard[0]) * f; regard[1] += (souris[1] * .4 - regard[1]) * f; rouli += ((X3 - X) * -.2 - rouli) * Math.min(1, dt * 3);
+  const lacet = lacet0 * .8 + regard[0], tangage = Math.atan2(Y2 - Y, 3.4) * .22 - regard[1] - .01, F = Math.max(l * .56, h * .8), cl = Math.cos(lacet), sl = Math.sin(lacet), ct = Math.cos(tangage), st = Math.sin(tangage), PRES = .12;
+  const vers = (x, y, z) => { const dx = x - X, dy = y - Y, dz = z - Z, a = dx * cl - dz * sl, b = dx * sl + dz * cl; return [a, dy * ct - b * st, dy * st + b * ct]; };
+  const ecran = (p) => [p[0] / p[2] * F, -p[1] / p[2] * F];
+  const couper = (pts) => { const r = []; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; if (a[2] > PRES) r.push(a); if ((a[2] > PRES) !== (b[2] > PRES)) { const k = (PRES - a[2]) / (b[2] - a[2]); r.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, PRES]); } } return r; };
+  const chemin = (pts) => { const q = couper(pts.map((p) => vers(...p))); if (q.length < 3) return false; q.forEach((p, i) => { const [x, y] = ecran(p); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.closePath(); return true; };
+  const face = (pts, fond) => { c.beginPath(); if (!chemin(pts)) return; c.fillStyle = fond; c.fill(); c.stroke(); };
+  const trait = (...pts) => { c.beginPath(); for (let i = 0; i < pts.length - 1; i++) { let a = vers(...pts[i]), b = vers(...pts[i + 1]); if (a[2] < PRES && b[2] < PRES) continue; if (a[2] < PRES || b[2] < PRES) { const k = (PRES - a[2]) / (b[2] - a[2]), m = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, PRES]; a[2] < PRES ? (a = m) : (b = m); } const p = ecran(a), q = ecran(b); c.moveTo(...p); c.lineTo(...q); } c.stroke(); };
+  const encre = (z, k = 1) => { const d = Math.max(0, z - Z); c.globalAlpha = Math.max(.08, Math.min(1, 1.15 - d / 74)) * k; c.lineWidth = Math.max(1, Math.min(3.4, 26 / (d + 6))); };
+  const boite = (x, y, z, w, H, d, fond) => { const a = x - w / 2, b = x + w / 2, e = z + d; if (Y > y + H) face([[a, y + H, z], [b, y + H, z], [b, y + H, e], [a, y + H, e]], fond); if (Y < y) face([[a, y, z], [b, y, z], [b, y, e], [a, y, e]], fond); if (X < a) face([[a, y, z], [a, y + H, z], [a, y + H, e], [a, y, e]], fond); if (X > b) face([[b, y, z], [b, y + H, z], [b, y + H, e], [b, y, e]], fond); face([[a, y, z], [b, y, z], [b, y + H, z], [a, y + H, z]], fond); };
+  const rond = (x, y, z, r, fond, coeur) => { const p = vers(x, y, z); if (p[2] < .5) return; const [a, b] = ecran(p), R = r / p[2] * F; c.beginPath(); c.arc(a, b, R, 0, 7); c.fillStyle = fond; c.fill(); c.stroke(); if (coeur) { c.beginPath(); c.arc(a, b, R * .7, 0, 7); c.stroke(); } };
+
+  c.save(); c.translate(l * (etroit ? .5 : .66), h * (etroit ? .36 : .45)); c.rotate(rouli); c.strokeStyle = T.encre; c.lineJoin = 'round'; c.lineCap = 'round';
+  let k = PIECES.length - 2; while (k > 0 && PIECES[k].z > Z) k--;
+  const horizon = () => { const y = ecran(vers(X, 0, Z + 900))[1]; c.globalAlpha = 1; c.fillStyle = T.bloc; c.fillRect(-l * 1.6, y, l * 3.2, h * 3); encre(Z + 30); c.beginPath(); c.moveTo(-l * 1.6, y); c.lineTo(l * 1.6, y); c.stroke(); };
+  if (k === 0) horizon();
+  for (let i = PIECES.length - 2; i >= k; i--) {
+    const p = PIECES[i], fin = PIECES[i + 1].z, a = Math.max(p.z, Z - 1); if (p.z - Z > 96) continue;
+    if (p.sorte === 'dehors') {
+      if (i === 5) horizon(); else { c.beginPath(); if (chemin([[-400, 0, a], [400, 0, a], [400, 0, fin], [-400, 0, fin]])) { c.globalAlpha = 1; c.fillStyle = T.bloc; c.fill(); } }
+      for (let z = Math.ceil(a / 4) * 4; z < Math.min(fin, Z + 90); z += 4) { encre(z, .3); trait([-46, 0, z], [46, 0, z]); }
+      for (const x of [-30, -20, -11, -4, 4, 11, 20, 30]) { encre(Z + 12, .3); trait([x, 0, a], [x, 0, Math.min(fin, Z + 90)]); }
+      for (const [x, z, r] of [...arbres].filter((q) => q[1] >= p.z && q[1] < fin && q[1] > Z + .6 && q[1] < Z + 88).sort((q, s) => s[1] - q[1])) { encre(z); trait([x, 0, z], [x, r * 1.5, z]); rond(x, r * 2.3, z, r, T.fond); }
+    } else {
+      const g = p.c - p.w / 2, d = p.c + p.w / 2, H = p.h; encre(a, 1);
+      // Murs, plafond et sol pleins : on ne voit la suite que par l'ouverture du fond
+      const plein = (pts, fond) => { c.beginPath(); if (chemin(pts)) { c.fillStyle = fond; c.globalAlpha = 1; c.fill(); } };
+      plein([[g, 0, a], [g, H, a], [g, H, fin], [g, 0, fin]], T.fond); plein([[d, 0, a], [d, H, a], [d, H, fin], [d, 0, fin]], T.fond); plein([[g, H, a], [d, H, a], [d, H, fin], [g, H, fin]], T.fond); plein([[g, 0, a], [d, 0, a], [d, 0, fin], [g, 0, fin]], T.bloc);
+      encre(a); for (const [x, y] of [[g, 0], [d, 0], [g, H], [d, H]]) trait([x, y, a], [x, y, fin]);
+      if (p.sorte === 'salle') { for (let z = fin - 3; z > p.z + 1; z -= 3.6) for (const x of [-4.2, 3.4]) if (z > Z + .3) { encre(z); boite(x, .68, z, 2.3, .1, 1.5, T.fond); trait([x - 1, 0, z], [x - 1, .68, z]); trait([x + 1, 0, z], [x + 1, .68, z]); } for (const z of [p.z + 4, p.z + 8, p.z + 12]) if (z > Z + .3) { encre(z); trait([0, H, z], [0, H - .9, z]); rond(0, H - 1.25, z, .36, T.touche); } }
+      if (p.sorte === 'couloir') for (let z = fin - 1.6; z > p.z; z -= 3) if (z > Z + .2) { encre(z); for (const x of [g, d]) face([[x, 0, z - 1.3], [x, 2.2, z - 1.3], [x, 2.2, z], [x, 0, z]].map((q) => [q[0], q[1], Math.max(q[2], Z + .06)]), T.fond); trait([g, H, z], [d, H, z]); }
+      if (p.sorte === 'cave') for (let z = fin - 1.5; z > p.z + .8; z -= 3.1) if (z > Z + .3) { encre(z); const arc = []; for (let q = 0; q <= 14; q++) { const u = PI * q / 14; arc.push([p.c - Math.cos(u) * p.w / 2, 1.5 + Math.sin(u) * (H - 1.5), z]); } trait([g, 0, z], ...arc, [d, 0, z]); for (const x of [g + 1, d - 1]) rond(x, .95, z, .9, T.fond, true); }
+      if (p.sorte === 'atelier') for (let z = fin - 3; z > p.z + 1; z -= 5) if (z > Z + .4) { encre(z); trait([g, H, z], [d, H, z]); trait([g, H - 1.4, z], [d, H - 1.4, z]); for (let q = 0; q < 8; q++) trait([g + p.w * q / 8, H - (q % 2 ? 1.4 : 0), z], [g + p.w * (q + 1) / 8, H - (q % 2 ? 0 : 1.4), z]); for (const x of [-6.6, 6.2]) { boite(x, 0, z, .5, H - 1.4, .5, T.fond); boite(x + (x < 0 ? 3 : -2.6), 0, z + 1, 1.7, 1.1, 1.7, T.touche); } }
+    }
+    if (p.mur && p.z > Z) { // le mur d'entrée de la pièce, percé de son ouverture
+      const [ox, oy, ow, oh, mw, mh] = p.mur, av = PIECES[i - 1], g = mw ? -mw / 2 : av.c - av.w / 2, d = mw ? mw / 2 : av.c + av.w / 2, H = mh || av.h, z = p.z;
+      encre(z); c.globalAlpha = 1; c.beginPath(); chemin([[g, 0, z], [d, 0, z], [d, H, z], [g, H, z]]); chemin([[ox - ow / 2, oy - oh / 2, z], [ox + ow / 2, oy - oh / 2, z], [ox + ow / 2, oy + oh / 2, z], [ox - ow / 2, oy + oh / 2, z]]); c.fillStyle = T.fond; c.fill('evenodd'); encre(z); c.stroke();
+      if (mw) { encre(z); for (const q of [-1, 1]) for (const n of [1, 2]) { const fx = q * (3.8 * n + 1.6); face([[fx - .9, 1.3, z], [fx + .9, 1.3, z], [fx + .9, 3.6, z], [fx - .9, 3.6, z]], T.bloc); face([[fx - .9, 6, z], [fx + .9, 6, z], [fx + .9, 8.200, z], [fx - .9, 8.200, z]], T.bloc); } trait([g, H, z], [0, H + (i === 1 ? 5 : 2.4), z], [d, H, z]); }
+    }
+  }
+  c.restore(); c.globalAlpha = 1;
+
+  // Plan du trajet
+  const pw = etroit ? l - 32 : Math.min(500, l * .4), E = pw / (TOUR - 34), px = etroit ? 16 : l - pw - 44, py = etroit ? 118 : h - 92, S = etroit ? 1.7 : 2.4, ax = (z) => px + (z - 26) * E, ay = (x) => py + x * S;
+  c.strokeStyle = T.encre; c.lineWidth = 1.8; c.fillStyle = T.fond; c.globalAlpha = .92; c.beginPath(); c.roundRect(px - 14, py - 48, pw + 28, 96, 12); c.fill(); c.globalAlpha = 1;
+  PIECES.slice(1, 5).forEach((p, i) => { const f2 = PIECES[i + 2].z; c.beginPath(); c.rect(ax(p.z), ay(p.c - p.w / 2), (f2 - p.z) * E, p.w * S); c.fillStyle = Z > p.z && Z < f2 ? T.touche : T.bloc; c.fill(); c.stroke(); });
+  c.setLineDash([5, 5]); c.beginPath(); for (let z = 30; z <= 206; z += 2) { const y = ay(pos(z)[0]); z === 30 ? c.moveTo(ax(z), y) : c.lineTo(ax(z), y); } c.stroke(); c.setLineDash([]);
+  if (Z > 27 && Z < 209) { c.beginPath(); c.arc(ax(Z), ay(X), 6.5, 0, 7); c.fillStyle = T.encre; c.fill(); }
+  c.fillStyle = T.encre; c.font = `700 15px ${T.police}`; c.textAlign = 'left'; const ici = PIECES[k].nom, s = Math.floor(Z / 8.6); c.fillText(ici, px, py - 28); c.textAlign = 'right'; c.font = `400 15px ${T.police}`; c.fillText('0:' + String(s).padStart(2, '0') + ' sans couper', px + pw, py - 28);
+});
+document.getElementById('lire').addEventListener('click', (e) => { const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/oM3K4wWZh_I?autoplay=1&rel=0&playsinline=1'; f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'Vol au drone au-dessus d’une ferme'; e.currentTarget.parentElement.replaceChildren(f); });
+</script>

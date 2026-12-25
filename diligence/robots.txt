@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://diligence.seeworld.fr/sitemap.xml

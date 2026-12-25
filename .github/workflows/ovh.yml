@@ -22,7 +22,7 @@ jobs:
         run: |
           mkdir -p dist
           # Copie de l'intégralité des fichiers web et ressources
-          cp -r index.html charte-graphique.html mentions-legales.html 404.html robots.txt sitemap.xml styles.css accueil.css oeil.js saisons.js saisons.css seeworld.css favicon.svg favicon.ico assets fonts diligence tete-de-piaf inskin superviseur steamplus 127il dist/ 2>/dev/null || true
+          cp -r index.html charte-graphique.html mentions-legales.html 404.html robots.txt sitemap.xml styles.css accueil.css oeil.js saisons.js saisons.css seeworld.css projets.css projets.js favicon.svg favicon.ico assets fonts diligence tete-de-piaf inskin superviseur steamplus 127il dist/ 2>/dev/null || true
           [ -f .htaccess ] && cp .htaccess dist/ || true
           [ -f CNAME ] && cp CNAME dist/ || true
           [ -f README.md ] && cp README.md dist/ || true

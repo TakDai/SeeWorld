@@ -1,0 +1,125 @@
+{"titre":"Diligence : console de mixage gratuite pour Windows","nom":"Diligence","description":"Diligence est une console de mixage et de routage audio gratuite pour Windows. Règle ton micro, ton jeu, Discord et ta musique, et choisis où chaque son sort.","schema":{"@type":"SoftwareApplication","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},"fete":{"scene":".une","sombre":false,"deco":0,"densite":0.4,"accroche":[".une .actions .bouton"],"chapeau":[[".marque svg",0.5,0.02,0.8]]},"liens":[{"texte":"Code source","href":"https://github.com/TakDai/Diligence","second":true}]}
+<style>
+.une{display:grid;grid-template-rows:auto 1fr;gap:clamp(18px,3.4svh,40px);padding:clamp(76px,13svh,120px) clamp(16px,3.2vw,44px) clamp(24px,5svh,52px)}
+.une .titre,.une .table{position:relative;z-index:1}
+.une canvas{z-index:2;pointer-events:none}
+.titre{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 48px}
+.table{display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,3fr) minmax(0,4fr);align-items:stretch;min-height:270px}
+.sources,.sorties{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.sorties{grid-column:3}
+.voie{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:2px 16px;flex:1;max-height:92px;padding:6px 18px;border-radius:12px;background:var(--papier)}
+.voie span{font:700 17px/1.2 var(--font-glacial)}
+.voie input{grid-column:2}
+.voie .vu{grid-column:1/-1;height:7px}
+.sortie{margin:0;min-width:0;flex:1;max-height:124px;padding:10px 18px 10px 24px;border:0;border-radius:12px;background:var(--papier);display:grid;gap:8px;align-content:center}
+.sortie h2{font-size:17px}
+.sortie div{display:flex;flex-wrap:wrap;gap:6px}
+.sortie button{min-height:32px;padding:2px 13px;border:2px dashed var(--trait);border-radius:10px;background:transparent;color:var(--encre);font:400 15px/1.2 var(--font-glacial);cursor:pointer}
+.sortie button[aria-pressed=true]{border:2px solid var(--touche);background:var(--touche);color:#000;font-weight:700}
+.sortie button:hover{border-color:var(--encre)}
+.sortie .vu{height:7px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:transparent;cursor:grab}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--trait)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--trait)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:30px;margin-top:-13px;border:0;border-radius:4px;background:linear-gradient(90deg,transparent 9px,var(--papier) 9px 11px,transparent 11px),var(--encre)}
+input[type=range]::-moz-range-thumb{width:20px;height:30px;border:0;border-radius:4px;background:linear-gradient(90deg,transparent 9px,var(--papier) 9px 11px,transparent 11px),var(--encre)}
+.pause{right:auto;left:calc(50% - 20px)}
+@media (max-width:760px){.pause{left:auto;right:8px}.table{grid-template-columns:1fr;gap:26px;padding-right:46px}.sorties{grid-column:1}.voie,.sortie{max-height:none}.une{min-height:0}}
+</style>
+<main>
+<section class="une">
+  <canvas id="cables" aria-hidden="true"></canvas>
+  <div class="titre">
+    <div><h1>Chaque son à sa place.</h1><p class="chapo">Une console de mixage gratuite pour Windows. Tu règles chaque source, et tu choisis où elle sort.</p></div>
+    <div class="actions"><a class="bouton" href="https://github.com/TakDai/Diligence/releases/latest" data-depot="TakDai/Diligence" data-fichier="setup.*\.exe$">Télécharger pour Windows</a></div>
+  </div>
+  <div class="table" role="group" aria-label="Console d’essai">
+    <div class="sources"></div>
+    <div class="sorties"></div>
+  </div>
+  <button class="pause" type="button"></button>
+</section>
+<div class="suite">
+  <section class="deux">
+    <div class="texte"><h2>Un seul logiciel ouvert</h2><p>Le mixage, les effets, le routage entre applications et les réglages de ta carte son sont au même endroit.</p><p>Le son passe par le pilote ASIO de ta carte : tu t’entends en direct, sans décalage gênant.</p></div>
+    <img class="cadre" src="console.webp" alt="La console de Diligence : cinq micros, quatre lignes, quatre groupes, le master et l’égaliseur ouvert" width="1720" height="960" loading="lazy">
+  </section>
+  <section><h2>Ce que tu peux faire</h2>
+    <ul class="liste">
+      <li><h3>Capter une appli</h3><p>Le son de Discord, du navigateur ou d’un jeu entre dans la console sans câble virtuel.</p></li>
+      <li><h3>Séparer tes mixages</h3><p>Huit groupes stéréo : un pour ton casque, un pour ton stream, un pour l’enregistrement.</p></li>
+      <li><h3>Ajouter des effets</h3><p>Égaliseur et compresseur sont inclus. Tes plugins VST3 s’ajoutent sur chaque voie.</p></li>
+      <li><h3>Envoyer vers OBS</h3><p>Un plugin donne une source audio par groupe, à placer sur la piste que tu veux.</p></li>
+      <li><h3>Brancher un contrôleur</h3><p>Un clic droit sur un réglage, tu bouges un bouton MIDI, et ils sont liés.</p></li>
+      <li><h3>Rappeler un réglage</h3><p>Chaque configuration porte un nom et se recharge en un clic.</p></li>
+    </ul>
+  </section>
+  <section class="fin"><h2>Gratuit, et ça le restera</h2><p>Diligence n’a aucune fonction payante et son code est ouvert (licence AGPLv3). Il fonctionne avec toute carte son ASIO, sur Windows 10 ou 11. <span data-version="TakDai/Diligence"></span></p><div class="actions"><a class="bouton" href="https://github.com/TakDai/Diligence/releases/latest" data-depot="TakDai/Diligence" data-fichier="setup.*\.exe$">Télécharger pour Windows</a><a class="bouton second" href="https://github.com/TakDai/Diligence/blob/main/docs/GUIDE.md">Lire le guide</a></div></section>
+</div>
+</main>
+<script type="module">
+const SOURCES = [['Micro', 72], ['Jeu', 58], ['Discord', 64], ['Musique', 46]], SORTIES = [['Casque', [0, 1, 1, 1]], ['Stream', [1, 1, 0, 1]], ['Enregistrement', [1, 0, 0, 0]]];
+const table = document.querySelector('.table'), boite = (s) => table.querySelector(s);
+const voies = SOURCES.map(([nom, v]) => {
+  const e = document.createElement('label'); e.className = 'voie';
+  e.innerHTML = `<span>${nom}</span><input type="range" min="0" max="100" value="${v}" aria-label="Volume : ${nom}"><i class="vu"></i>`;
+  boite('.sources').append(e); return { nom, e, r: e.querySelector('input'), vu: e.querySelector('.vu') };
+});
+const sorties = SORTIES.map(([nom, liens]) => {
+  const e = document.createElement('div'); e.className = 'sortie'; e.setAttribute('role', 'group'); e.setAttribute('aria-label', nom + ' reçoit');
+  e.innerHTML = `<h2>${nom}</h2><div>${SOURCES.map(([s], i) => `<button type="button" aria-pressed="${!!liens[i]}">${s}</button>`).join('')}</div><i class="vu"></i>`;
+  boite('.sorties').append(e);
+  const o = { nom, e, on: liens.map(Boolean), p: liens.map(Number), b: [...e.querySelectorAll('button')], vu: e.querySelector('.vu') };
+  o.b.forEach((b, i) => b.addEventListener('click', () => { seul = false; brancher(o, i, !o.on[i]); }));
+  return o;
+});
+const brancher = (o, i, oui) => { o.on[i] = oui; o.b[i].setAttribute('aria-pressed', oui); };
+let seul = true, prochain = 3;
+table.addEventListener('pointerdown', () => { seul = false; }); table.addEventListener('input', () => { seul = false; });
+
+/* Chaque source a son allure : la voix parle par phrases, le jeu gronde et frappe, la musique bat. */
+const borne = (x) => Math.max(0, Math.min(1, x)), S = Math.sin, porte = (x) => { const k = borne(x * 3); return k * k * (3 - 2 * k); };
+const allure = [
+  (t) => porte(S(t * .8) + .45) * borne(.35 + .6 * S(t * 3.6) ** 2 * (.4 + .6 * S(t * 1.45 + 1) ** 2)) + .03,
+  (t) => { const k = t % 2.6; return borne(.22 + .16 * S(t * 3.1) * S(t * 1.3) + .7 * Math.min(1, k * 14) * Math.exp(-k * 3.2)); },
+  (t) => porte(S(t * .9 + 2.4) + .1) * borne(.3 + .6 * S(t * 3 + 2) ** 2 * (.4 + .6 * S(t * 1.2) ** 2)) + .02,
+  (t) => borne(.26 + .6 * Math.min(1, ((t * 2) % 1) * 9) * Math.exp(-((t * 2) % 1) * 3.6) + .1 * S(t * 5)),
+];
+const crete = new Float32Array(7);
+const jauge = (c, r, o, v, k, T) => { // vu-mètre : petits segments, et la crête qui retombe
+  const x = r.left - o.left, y = r.top - o.top, n = Math.floor(r.width / 9), q = Math.round(v * n);
+  crete[k] = Math.max(v, crete[k] - .006);
+  for (let i = 0; i < n; i++) { c.fillStyle = i < q || i === Math.round(crete[k] * n) - 1 ? (i > n * .86 ? T.erreur : T.encre) : T.filet; c.fillRect(x + i * 9, y, 6, r.height); }
+};
+const toile = document.getElementById('cables');
+scene(toile, (c, l, h, t, dt, T) => {
+  const o = toile.getBoundingClientRect(), etroit = innerWidth <= 760;
+  if (seul && dt) {
+    voies.forEach((v, i) => { v.r.value = SOURCES[i][1] + 20 * S(t * (.5 + i * .13) + i * 1.9); });
+    if (t > prochain) { const a = sorties[Math.floor(Math.random() * 3)], i = Math.floor(Math.random() * 4); if (!(a.on[i] && a.on.filter(Boolean).length < 2)) brancher(a, i, !a.on[i]); prochain = t + 2.6; }
+  }
+  const R = voies.map((v) => v.e.getBoundingClientRect()), Q = sorties.map((s) => s.e.getBoundingClientRect());
+  const niveau = (i, tau) => allure[i](Math.max(0, tau)) * voies[i].r.value / 100;
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  sorties.forEach((s, j) => {
+    s.on.forEach((oui, i) => {
+      s.p[i] += ((oui ? 1 : 0) - s.p[i]) * Math.min(1, dt * (oui ? 5 : 8)); if (Math.abs(s.p[i] - oui) < .004) s.p[i] = +oui;
+      const p = s.p[i]; if (p <= .004) return;
+      const a = R[i], b = Q[j], x0 = a.right - o.left, y0 = a.top - o.top + a.height * (.24 + .52 * (j / 2)), y1 = b.top - o.top + b.height * (.2 + .6 * (i / 3)), x1 = (etroit ? b.right : b.left) - o.left;
+      const cx0 = etroit ? l - 4 - i * 5 : x0 + (x1 - x0) * .52, cx1 = etroit ? l - 4 - i * 5 : x1 - (x1 - x0) * .52, N = 72, v = voies[i].r.value / 100;
+      const point = (u) => { const w = 1 - u; return [w * w * w * x0 + 3 * w * w * u * cx0 + 3 * w * u * u * cx1 + u * u * u * x1, w * w * w * y0 + 3 * w * w * u * y0 + 3 * w * u * u * y1 + u * u * u * y1]; };
+      c.beginPath();
+      for (let k = 0; k <= N * p; k++) {
+        const u = k / N, [x, y] = point(u), [xa, ya] = point(Math.min(1, u + .01)), d = Math.hypot(xa - x, ya - y) || 1;
+        const f = S(Math.PI * Math.min(1, u * 1.02)) * allure[i](t - u * .9) * v * 13 * S(u * 40 - t * 11 + i);
+        const X = x - (ya - y) / d * f, Y = y + (xa - x) / d * f; k ? c.lineTo(X, Y) : c.moveTo(X, Y);
+      }
+      c.strokeStyle = v < .02 ? T.trait : T.encre; c.lineWidth = 2.2; c.stroke();
+      const [fx, fy] = point(Math.min(1, p)); c.fillStyle = T.encre; for (const [X, Y] of [[x0, y0], [fx, fy]]) { c.beginPath(); c.arc(X, Y, 5, 0, 7); c.fill(); }
+    });
+  });
+  voies.forEach((v, i) => jauge(c, v.vu.getBoundingClientRect(), o, niveau(i, t), i, T));
+  sorties.forEach((s, j) => jauge(c, s.vu.getBoundingClientRect(), o, borne(s.p.reduce((n, p, i) => n + p * niveau(i, t - .9), 0) * .62), 4 + j, T));
+});
+</script>
