@@ -22,7 +22,7 @@ jobs:
         run: |
           mkdir -p dist
           # Copie de l'intégralité des fichiers web et ressources
-          cp -r index.html charte-graphique.html mentions-legales.html 404.html robots.txt sitemap.xml styles.css seeworld.css favicon.svg assets fonts dist/ 2>/dev/null || true
+          cp -r index.html charte-graphique.html mentions-legales.html 404.html robots.txt sitemap.xml styles.css accueil.css seeworld.css favicon.svg assets fonts dist/ 2>/dev/null || true
           [ -f .htaccess ] && cp .htaccess dist/ || true
           [ -f CNAME ] && cp CNAME dist/ || true
           [ -f README.md ] && cp README.md dist/ || true
