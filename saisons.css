@@ -1,0 +1,48 @@
+/* Thèmes de saison et de fête : voir saisons.js. Couleurs reprises de lestourangeaux.fr. */
+:root{--sorcier:#3a2c52;--accent:#8fb0d9;--deco-line:#352114;--deco-free:#352114;--deco-snow:#7f97ba;--deco-1:var(--accent);--deco-2:var(--accent);--deco-bat:#1e1712;--deco-face:#2a160c}
+.s-sombre{--sorcier:#7a57b0;--deco-line:#120d0a;--deco-free:#c9c3bd;--deco-snow:#dfe7f2;--deco-bat:#8f78bd;--deco-face:#ffc94d}
+[data-saison="printemps"]{--accent:#93c47d;--deco-2:#f2b8c6}
+[data-saison="ete"]{--deco-1:#f3bf5c;--deco-2:#7cbbe0}
+[data-saison="automne"]{--deco-1:#e09a6c;--deco-2:#d9b45a}
+[data-saison="hiver"]{--deco-1:#f1d9a4}
+[data-fete="nouvel-an"]{--deco-1:#d8bd6a;--deco-2:#c4b1e6}
+[data-fete="paques"]{--deco-1:#c4b1e6;--deco-2:#f2d675}
+[data-fete="muguet"]{--deco-1:#9fd09b;--deco-2:#fff}
+[data-fete="fete-des-meres"]{--deco-1:#eda6bc;--deco-2:#f8d3c0}
+[data-fete="solstice-ete"]{--deco-1:#f3bf5c;--deco-2:#f3a35c}
+[data-fete="fete-des-peres"]{--deco-1:#8fc3c6;--deco-2:#8fc3c6}
+[data-fete="14-juillet"]{--deco-1:#5b7fd8;--deco-2:#e05a5a}
+[data-fete="patrimoine"]{--deco-1:#cdb48c;--deco-2:#e6dcc6}
+[data-fete="halloween"]{--deco-1:#ef9a4f;--deco-2:#8a6bb8}
+[data-fete="solstice-hiver"]{--deco-1:#f1d9a4;--deco-2:#a4b5ea}
+[data-fete="noel"]{--deco-1:#e58585;--deco-2:#f1d9a4}
+.s-fx,.s-deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+.s-deco{overflow:hidden}
+.s-i{position:absolute;display:block;opacity:.92;transform:rotate(var(--r))}
+.s-i svg,.s-toile svg,.s-chapeau svg{display:block;width:100%;height:100%;overflow:visible}
+.s-toile{position:absolute;left:0;top:0;width:clamp(110px,16vw,190px);height:clamp(110px,16vw,190px)}
+.s-fall{animation:s-fall var(--d) ease-in-out var(--delay) infinite alternate}
+.s-fly{animation:s-fly var(--d) ease-in-out var(--delay) infinite}
+.s-twinkle{animation:s-twinkle var(--d) ease-in-out var(--delay) infinite}
+.s-burst{animation:s-burst var(--d) ease-in-out var(--delay) infinite}
+.s-bob{animation:s-bob var(--d) ease-in-out var(--delay) infinite}
+@keyframes s-fall{from{transform:translateY(-40px) rotate(var(--r))}to{transform:translateY(60px) rotate(calc(var(--r) + 40deg))}}
+@keyframes s-fly{0%,100%{transform:translate(0,0) rotate(var(--r)) scaleX(1)}50%{transform:translate(18px,-10px) rotate(var(--r)) scaleX(.82)}}
+@keyframes s-twinkle{0%,100%{opacity:.95}50%{opacity:.35}}
+@keyframes s-burst{0%,100%{transform:scale(.85) rotate(var(--r))}50%{transform:scale(1.08) rotate(var(--r));opacity:.5}}
+@keyframes s-bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-8px) rotate(calc(var(--r) + 6deg))}}
+.s-cadre{position:absolute;display:block;pointer-events:none;z-index:3}
+.s-orn,.s-chapeau,.s-neige{position:absolute;z-index:3;display:block;pointer-events:none;line-height:0}
+.s-orn svg{display:block;width:100%;height:auto;overflow:visible}
+.s-hang,.s-spider{top:100%;width:22px;margin-left:-11px;transform-origin:50% 0;animation:s-sway var(--sway,3s) ease-in-out infinite alternate}
+.s-hang i,.s-spider i{display:block;width:1.5px;height:var(--len,12px);margin:0 auto;background:var(--deco-free);opacity:.8}
+.s-spider{width:26px;margin-left:-13px;animation:s-drop 4.5s ease-in-out infinite alternate}
+.s-perch{top:-18px;width:30px;margin-left:-15px;transform:rotate(-10deg)}
+@keyframes s-sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes s-drop{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
+.s-chapeau{transform:translate(-50%,-88%) rotate(var(--a));transform-origin:50% 88%}
+.s-neige{left:0;right:0}
+.s-neige svg{width:auto!important;height:22px!important}
+.s-neige path{fill:#fff!important;stroke:#b9c6d8;stroke-width:1.5}
+.s-sombre .s-neige path{stroke:none}
+@media (prefers-reduced-motion:reduce){.s-i,.s-orn{animation:none!important}}
