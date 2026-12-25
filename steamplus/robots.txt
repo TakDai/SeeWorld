@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://steamplus.seeworld.fr/sitemap.xml

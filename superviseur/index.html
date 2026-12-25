@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr" data-site="superviseur" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Superviseur : tous tes serveurs sur un écran</title>
+  <meta name="description" content="Superviseur est une application de bureau pour surveiller et relancer les services de tes serveurs, par SSH, sans agent à installer ni port à ouvrir.">
+  <link rel="canonical" href="https://superviseur.seeworld.fr/">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:title" content="Superviseur : tous tes serveurs sur un écran">
+  <meta property="og:description" content="Superviseur est une application de bureau pour surveiller et relancer les services de tes serveurs, par SSH, sans agent à installer ni port à ouvrir.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Superviseur">
+  <meta property="og:url" content="https://superviseur.seeworld.fr/">
+  <meta property="og:image" content="https://superviseur.seeworld.fr/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preload" href="/fonts/glacial-indifference-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/seeworld.css?v=20261226">
+  <link rel="stylesheet" href="/projets.css?v=20261226">
+  <link rel="stylesheet" href="/saisons.css?v=2">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows", "name": "Superviseur", "url": "https://superviseur.seeworld.fr/", "description": "Superviseur est une application de bureau pour surveiller et relancer les services de tes serveurs, par SSH, sans agent à installer ni port à ouvrir.", "inLanguage": "fr-FR"}</script>
+  <script>window.SAISONS = {"scene": ".une", "sombre": false, "deco": 0, "densite": 0.35, "accroche": [], "chapeau": [["#veilleur", 0.5, 0.17, 0.62, 4]]};</script>
+  <script src="/saisons.js?v=2" defer></script>
+  <script src="/projets.js?v=20261226" defer></script>
+</head>
+<body class="sw">
+<header class="tete"><a class="marque" href="./"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="4.90 4.90 54.20 54.20" fill="none"><path fill="currentColor" fill-rule="evenodd" d="M13 6H51A7 7 0 0 1 58 13V27.500Q45 17 32 17T6 27.500V13A7 7 0 0 1 13 6ZM12.5 12.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM19 12.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z"/><path fill="currentColor" d="M6 36.500Q19 47 32 47T58 36.500V51A7 7 0 0 1 51 58H13A7 7 0 0 1 6 51Z"/><path fill="currentColor" fill-rule="evenodd" d="M23 32a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM33.0 28.7a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0Z"/></svg><span>Superviseur</span></a><nav aria-label="Navigation"><a class="bouton second" href="mailto:contact@tom-bigot.fr?subject=Essayer%20Superviseur">Demander un accès</a></nav></header>
+<style>
+.une{display:grid;place-items:center;text-align:center}
+.centre{position:relative;z-index:1;display:grid;justify-items:center;padding:70px 20px 50px;pointer-events:none}
+.centre button{pointer-events:auto}
+#veilleur{width:clamp(76px,15svh,132px);height:auto;margin-bottom:clamp(10px,2.4svh,24px)}
+#pupille{transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.une h1{min-height:1.05em}
+.une .chapo{max-width:44ch}
+.ordre{display:grid;place-items:center;min-height:48px;margin-top:20px;font-size:17px}
+.une.panne h1{color:var(--erreur)}
+pre{margin:0;padding:clamp(20px,3vw,36px);border-radius:12px;background:var(--papier);overflow-x:auto;font:400 17px/1.75 ui-monospace,"Cascadia Mono",Consolas,monospace}
+pre b{font-weight:700;color:var(--touche-encre)}
+</style>
+<main>
+<section class="une">
+  <canvas id="parc" aria-hidden="true"></canvas>
+  <div class="centre">
+    <svg id="veilleur" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M13 6H51A7 7 0 0 1 58 13V27.5Q45 17 32 17T6 27.5V13A7 7 0 0 1 13 6ZM12.5 12.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0ZM19 12.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0Z"/><path d="M6 36.5Q19 47 32 47T58 36.500V51A7 7 0 0 1 51 58H13A7 7 0 0 1 6 51Z"/><g id="pupille"><path fill-rule="evenodd" d="M23 32a9 9 0 1 0 18 0a9 9 0 1 0-18 0ZM33 28.700a2.300 2.300 0 1 0 4.600 0a2.300 2.300 0 1 0-4.600 0Z"/></g></svg>
+    <h1 id="etat">Tout va bien.</h1>
+    <p class="chapo">Superviseur garde un œil sur tes serveurs. Quand un service s’arrête, tu le vois et tu le relances.</p>
+    <div class="ordre" aria-live="polite"><span id="mot">Clique sur un carré pour couper un service.</span><button class="bouton" type="button" id="relancer" hidden></button></div>
+  </div>
+  <button class="pause" type="button"></button>
+</section>
+<div class="suite">
+  <section class="deux">
+    <div class="texte"><h2>Une application se présente elle-même</h2><p>Tu poses un petit fichier dans son dossier, sur le serveur. Superviseur la trouve et l’affiche avec ses services, ses journaux et ses mesures.</p><p>Rien d’autre à déclarer : le fichier voyage avec l’application.</p></div>
+<pre tabindex="0" aria-label="Exemple de fichier superviseur.yml"><code><b>id:</b> mon-application
+<b>label:</b> Mon application
+<b>services:</b>
+  - <b>unit:</b> mon-app.service
+    <b>critical:</b> true
+<b>health:</b>
+  <b>url:</b> http://127.0.0.1:8000/</code></pre>
+  </section>
+  <section><h2>Tes serveurs restent fermés</h2>
+    <ul class="liste">
+      <li><h3>Rien à installer dessus</h3><p>L’application tourne sur ton ordinateur et se connecte en SSH. Aucun agent, aucun port ouvert.</p></li>
+      <li><h3>Tes accès dans un coffre</h3><p>Adresses, comptes et clés sont chiffrés (AES-256-GCM). Ton mot de passe maître n’est enregistré nulle part.</p></li>
+      <li><h3>Un verrou automatique</h3><p>Si tu t’éloignes, la console se referme et redemande le mot de passe.</p></li>
+      <li><h3>Les mesures utiles</h3><p>Processeur, mémoire, disques et services en continu, plus celles que tes applications déclarent.</p></li>
+      <li><h3>Un plan de secours</h3><p>Serveur principal, machine de secours et copies de bases de données sont décrits au même endroit.</p></li>
+      <li><h3>Une maintenance ciblée</h3><p>Tu fermes une partie d’un site pendant une réparation, le reste continue de tourner.</p></li>
+    </ul>
+  </section>
+  <section class="fin"><h2>Pas encore public</h2><p>Superviseur s’occupe déjà des serveurs du groupe Seeworld. Il n’est pas encore en téléchargement. Si tu veux l’essayer sur les tiens, écris-moi.</p><a class="bouton" href="mailto:contact@tom-bigot.fr?subject=Essayer%20Superviseur">Demander un accès</a></section>
+</div>
+</main>
+<script type="module">
+const $ = (i) => document.getElementById(i), une = document.querySelector('.une'), toile = $('parc'), centre = document.querySelector('.centre');
+const NOMS = ['le site web', 'la base de données', 'l’API', 'la messagerie', 'le relais vidéo', 'la sauvegarde', 'le bot', 'la file d’attente'];
+let cases = [], libre = [], tombe = null, suivante = 5, nom = 0, seul = true, L = 0, H = 0, T0 = 0;
+const poser = (l, h) => { // les carrés entourent le texte sans jamais passer dessous
+  L = l; H = h; cases = []; tombe = null; dire('ok');
+  const pas = l < 700 ? 34 : 46, o = toile.getBoundingClientRect(), nx = Math.floor((l - 24) / pas), ny = Math.floor((h - 90) / pas), mx = (l - (nx - 1) * pas) / 2, my = 76 + (h - 90 - (ny - 1) * pas) / 2;
+  const regle = document.createElement('canvas').getContext('2d'); regle.font = getComputedStyle($('etat')).font;
+  const large = regle.measureText('Un service est tombé.').width / 2; // le titre le plus long
+  const zones = [...centre.children].map((e) => { const r = e.getBoundingClientRect(), d = e.id === 'etat' && l > 700 ? large : e.id === 'veilleur' ? r.width / 2 : Math.min(r.width / 2, 226); return [l / 2 - d - 34, r.top - o.top - 26, l / 2 + d + 34, r.bottom - o.top + 26]; });
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const x = mx + i * pas, y = my + j * pas;
+    if (zones.some(([a, b, c, d]) => x > a && x < c && y > b && y < d)) continue;
+    cases.push({ x, y, d: Math.hypot(x - l / 2, y - h * .3), a: Math.random(), k: 0, eclat: 0 });
+  }
+};
+const dire = (e) => {
+  une.classList.toggle('panne', e === 'panne'); $('relancer').hidden = e !== 'panne'; $('mot').hidden = e === 'panne';
+  if (e === 'ok') $('etat').textContent = 'Tout va bien.';
+  if (e === 'panne') { $('etat').textContent = 'Un service est tombé.'; $('relancer').textContent = 'Relancer ' + NOMS[nom]; }
+  if (e === 'relance') { $('etat').textContent = 'On le relance…'; $('mot').textContent = ''; }
+  if (e === 'fait') { $('etat').textContent = 'Tout va bien.'; $('mot').textContent = NOMS[nom][0].toUpperCase() + NOMS[nom].slice(1) + ' tourne à nouveau.'; }
+};
+const regarder = (c) => { if (!c) { $('pupille').style.transform = ''; return; } const r = $('veilleur').getBoundingClientRect(), o = toile.getBoundingClientRect(), x = c.x - (r.left + r.width / 2 - o.left), y = c.y - (r.top + r.height / 2 - o.top), d = Math.hypot(x, y) || 1; $('pupille').style.transform = `translate(${x / d * 9}px,${y / d * 3.4}px)`; };
+const couper = (c) => { if (tombe || !c) return; nom = (nom + 1) % NOMS.length; tombe = c; c.etat = 'panne'; c.depuis = T0; dire('panne'); regarder(c); };
+const relancer = () => { if (tombe?.etat === 'panne') { tombe.etat = 'relance'; tombe.depuis = T0; dire('relance'); } };
+$('relancer').addEventListener('click', () => { seul = false; relancer(); });
+une.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('button,a')) return;
+  const o = toile.getBoundingClientRect(), x = e.clientX - o.left, y = e.clientY - o.top; let m = null, d = 40;
+  for (const c of cases) { const k = Math.hypot(c.x - x, c.y - y); if (k < d) { d = k; m = c; } }
+  if (!m) return; seul = false; if (m === tombe) relancer(); else couper(m); s.repeindre();
+});
+let souris = null; une.addEventListener('pointermove', (e) => { const o = toile.getBoundingClientRect(); souris = [e.clientX - o.left, e.clientY - o.top]; if (!tombe) regarder({ x: souris[0], y: souris[1] }); });
+une.addEventListener('pointerleave', () => { souris = null; if (!tombe) regarder(null); });
+const s = scene(toile, (c, l, h, t, dt, T) => {
+  T0 = t; if (l !== L || h !== H) poser(l, h);
+  const q = l < 700 ? 13 : 17;
+  if (!tombe && t > suivante) { const proches = cases.filter((x) => x.d > 170); couper(proches[Math.floor(Math.random() * proches.length)]); }
+  if (tombe?.etat === 'panne' && t - tombe.depuis > (seul ? 4.2 : 12)) relancer();
+  if (tombe?.etat === 'relance' && t - tombe.depuis > 1.1) { tombe.etat = ''; tombe.eclat = 1; suivante = t + (seul ? 5 : 9); tombe = null; dire('fait'); regarder(null); }
+  const onde = (t * 260) % 1500;
+  for (const x of cases) {
+    const v = Math.max(0, 1 - Math.abs(x.d - onde) / 120), pres = souris ? Math.max(0, 1 - Math.hypot(x.x - souris[0], x.y - souris[1]) / 130) : 0;
+    x.eclat = Math.max(0, x.eclat - dt * .5);
+    const g = q * (1 + .28 * v + .3 * pres + .7 * x.eclat), r = 4;
+    c.beginPath(); c.roundRect(x.x - g / 2, x.y - g / 2, g, g, r);
+    if (x.etat) {
+      const p = Math.min(1, (t - x.depuis) / 1.1), G = q * 1.7;
+      c.beginPath(); c.roundRect(x.x - G / 2, x.y - G / 2, G, G, 6); c.fillStyle = T.fond; c.fill(); c.strokeStyle = x.etat === 'panne' ? T.erreur : T.encre; c.lineWidth = 2.6; c.stroke();
+      if (x.etat === 'panne') { const b = G * .22; c.beginPath(); c.moveTo(x.x - b, x.y - b); c.lineTo(x.x + b, x.y + b); c.moveTo(x.x + b, x.y - b); c.lineTo(x.x - b, x.y + b); c.stroke(); const k = ((t - x.depuis) % 1.3) / 1.3; c.globalAlpha = 1 - k; c.beginPath(); c.arc(x.x, x.y, G * .7 + k * 60, 0, 7); c.lineWidth = 2; c.stroke(); c.globalAlpha = 1; }
+      else { c.fillStyle = T.touche; const b = (G - 8) * p; c.beginPath(); c.roundRect(x.x - G / 2 + 4, x.y + G / 2 - 4 - b, G - 8, b, 3); c.fill(); }
+      continue;
+    }
+    c.fillStyle = T.touche; c.globalAlpha = .34 + .3 * x.a * (.5 + .5 * Math.sin(t * 1.6 + x.a * 40)) + .5 * v; c.fill();
+    const n = Math.max(v * v * .85, pres * .8, x.eclat); if (n > .02) { c.fillStyle = T.encre; c.globalAlpha = Math.min(1, n); c.fill(); }
+    c.globalAlpha = 1;
+  }
+});
+document.fonts.ready.then(() => { L = 0; s.repeindre(); });
+</script>
+<footer class="bas"><p>Un projet <a href="https://seeworld.fr">SEEWORLD</a>, fait à Tours par <a href="https://tom-bigot.fr">Tom Bigot</a>.</p><nav aria-label="Informations"><a href="https://seeworld.fr/mentions-legales.html">Mentions légales</a><a href="mailto:contact@tom-bigot.fr">Contact</a></nav></footer>
+</body>
+</html>

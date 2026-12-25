@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr" data-site="inskin" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Inskin : lire et écrire un implant NFC avec Android</title>
+  <meta name="description" content="Inskin est une application Android libre pour lire, écrire et suivre les implants NFC : xNT, NExT, xM1 et les autres.">
+  <link rel="canonical" href="https://inskin.seeworld.fr/">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:title" content="Inskin : lire et écrire un implant NFC avec Android">
+  <meta property="og:description" content="Inskin est une application Android libre pour lire, écrire et suivre les implants NFC : xNT, NExT, xM1 et les autres.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Inskin">
+  <meta property="og:url" content="https://inskin.seeworld.fr/">
+  <meta property="og:image" content="https://inskin.seeworld.fr/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preload" href="/fonts/glacial-indifference-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/seeworld.css?v=20261226">
+  <link rel="stylesheet" href="/projets.css?v=20261226">
+  <link rel="stylesheet" href="/saisons.css?v=2">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "name": "Inskin", "url": "https://inskin.seeworld.fr/", "description": "Inskin est une application Android libre pour lire, écrire et suivre les implants NFC : xNT, NExT, xM1 et les autres.", "inLanguage": "fr-FR"}</script>
+  <script>window.SAISONS = {"scene": ".une", "sombre": false, "deco": 0, "densite": 0.35, "accroche": [".une .actions .bouton"], "chapeau": [[".marque svg", 0.5, 0.04, 0.8]]};</script>
+  <script src="/saisons.js?v=2" defer></script>
+  <script src="/projets.js?v=20261226" defer></script>
+</head>
+<body class="sw">
+<header class="tete"><a class="marque" href="./"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="3.89 3.95 56.22 56.22" fill="none"><path d="M12 40V27a20 20 0 0 1 40 0v10a20 20 0 0 1-9 16.700" stroke="currentColor" stroke-width="3.800" stroke-linecap="round"/><path d="M12.800 48.500A20 20 0 0 0 32 57" stroke="currentColor" stroke-width="3.800" stroke-linecap="round"/><path d="M44.500 40V27a12.500 12.500 0 0 0-25 0v10a12.500 12.500 0 0 0 12.500 12.500" stroke="currentColor" stroke-width="3.800" stroke-linecap="round"/><rect x="27.300" y="21.500" width="9.400" height="21" rx="4.700" fill="currentColor"/></svg><span>Inskin</span></a><nav aria-label="Navigation"><a class="bouton second" href="https://github.com/TakDai/Inskin">Code source</a></nav></header>
+<style>
+.une{cursor:none;touch-action:pan-y}
+.une a,.une button{cursor:pointer}
+.titre{position:relative;z-index:1;width:fit-content;max-width:min(620px,100%);padding:clamp(84px,15svh,150px) clamp(16px,3.2vw,44px) 0;pointer-events:none}
+.titre a{pointer-events:auto}
+.titre .actions{margin-top:22px}
+.aide{position:absolute;z-index:1;left:clamp(16px,3.2vw,44px);bottom:22px;padding:4px 12px;border-radius:8px;background:var(--fond);font-size:16px;pointer-events:none}
+@media (hover:none){.une{cursor:auto}}
+</style>
+<main>
+<section class="une">
+  <canvas id="peau" aria-hidden="true"></canvas>
+  <div class="titre"><h1>Ta main a de la mémoire.</h1><p class="chapo">Inskin lit et écrit ton implant NFC avec un téléphone Android.</p><div class="actions"><a class="bouton" href="https://github.com/TakDai/Inskin/releases/latest" data-depot="TakDai/Inskin" data-fichier="\.apk$">Télécharger l’appli</a></div></div>
+  <p class="aide">Approche le téléphone de la capsule, puis clique pour écrire.</p>
+  <button class="pause" type="button"></button>
+</section>
+<div class="suite">
+  <section class="deux">
+    <div class="texte"><h2>La main ouvre l’ordinateur</h2><p>L’implant passe devant un lecteur, l’ordinateur le reconnaît, la session s’ouvre.</p><p>Pas de badge à sortir, pas de mot de passe à taper. La capsule n’a pas de pile : c’est le lecteur qui l’alimente.</p></div>
+    <video class="cadre" src="main.webm" poster="main.jpg" width="640" height="360" muted loop playsinline preload="none" aria-label="Une main passe près d’un lecteur et l’ordinateur portable se déverrouille"></video>
+  </section>
+  <section><h2>Dans l’appli</h2>
+    <ul class="liste">
+      <li><h3>Lire</h3><p>Le modèle de l’implant est reconnu, avec sa mémoire et son contenu.</p></li>
+      <li><h3>Écrire</h3><p>Un lien, un texte, une carte de visite : tu choisis ce que ta main transmet.</p></li>
+      <li><h3>Compter les écritures</h3><p>Une puce s’use quand on écrit dessus. Inskin garde le compte pour toi.</p></li>
+      <li><h3>Garder une copie</h3><p>Le contenu s’enregistre et se retrouve dans l’historique.</p></li>
+      <li><h3>Émuler</h3><p>Le téléphone se fait passer pour une puce déjà lue.</p></li>
+      <li><h3>Enchaîner</h3><p>« Si cet implant est lu, alors ouvre cette appli » : tu relies les actions entre elles.</p></li>
+    </ul>
+  </section>
+  <section class="fin"><h2>Pour quels implants ?</h2><p>Les implants NFC de Dangerous Things : xNT, NExT, xM1, xAC, FlexNT et FlexM1. Les puces 125 kHz, comme le xEM, ne se lisent pas avec un téléphone. Leur prise en charge avec un lecteur Proxmark3 est prévue.</p><p>L’appli est gratuite et son code est ouvert. Elle s’installe hors du Play Store. <span data-version="TakDai/Inskin"></span></p><a class="bouton" href="https://github.com/TakDai/Inskin/releases/latest" data-depot="TakDai/Inskin" data-fichier="\.apk$">Télécharger l’appli</a></section>
+</div>
+</main>
+<script type="module">
+/* La peau est un relevé en lignes : elles se soulèvent au-dessus de la capsule, et le champ du téléphone les fait onduler. */
+const une = document.querySelector('.une'), toile = document.getElementById('peau');
+const CONTENUS = ['tom-bigot.fr', 'Ma carte de visite', 'Bonjour !', 'komeon.fr'];
+let main = null, tel = { x: 0, y: 0, a: 0, pret: false }, lu = 0, ecritures = 12, quoi = 0, flash = 0;
+const o = () => toile.getBoundingClientRect();
+une.addEventListener('pointermove', (e) => { const r = o(); main = [e.clientX - r.left, e.clientY - r.top]; });
+une.addEventListener('pointerleave', () => { main = null; });
+une.addEventListener('click', (e) => { if (!e.target.closest('a,button') && lu >= 1) { quoi = (quoi + 1) % CONTENUS.length; ecritures++; flash = 1; s.repeindre(); } });
+const lisse = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+const s = scene(toile, (c, l, h, t, dt, T) => {
+  const etroit = l < 760, cx = etroit ? l * .4 : l * .56, cy = etroit ? h * .74 : h * .69, L = Math.min(etroit ? 210 : 400, l * .5), E = L * .165;
+  const repos = etroit ? [l * .8, h * .62] : [l * .8, h * .46], proche = etroit ? [cx + 120, cy - 70] : [cx + L * .53, cy - h * .13];
+  // Sans souris, le téléphone va et vient tout seul
+  const k = lisse(Math.sin(t * .55 - 1.2) * 1.6 + .5), but = main || [repos[0] + (proche[0] - repos[0]) * k, repos[1] + (proche[1] - repos[1]) * k + Math.sin(t * 1.3) * 4];
+  if (!tel.pret) { tel.x = but[0]; tel.y = but[1]; tel.pret = true; }
+  const f = Math.min(1, dt * 7); tel.a += ((but[0] - tel.x) * .0016 - tel.a) * f; tel.x += (but[0] - tel.x) * f; tel.y += (but[1] - tel.y) * f;
+  const dx = Math.max(0, Math.abs(tel.x - cx) - L / 2), dy = tel.y - cy, dist = Math.hypot(dx, dy), pres = lisse(1 - (dist - 70) / 190);
+  lu = pres > .55 ? Math.min(1, lu + dt * .9) : Math.max(0, lu - dt * 2.4); flash = Math.max(0, flash - dt * 1.4);
+
+  // Peau
+  const ecart = etroit ? 11 : 12.5, haut = cy - h * (etroit ? .27 : .43), n = Math.ceil((h + 40 - haut) / ecart);
+  c.lineWidth = 1.3; c.strokeStyle = T.encre;
+  for (let i = 0; i < n; i++) {
+    const y0 = haut + i * ecart, v = (y0 - cy) / (E * 1.25), pousse = (v >= 0 ? 1 : -1) * E * .74 * Math.exp(-v * v * .55), alpha = (etroit ? .34 : .42) * lisse(i / 9);
+    c.globalAlpha = alpha; c.beginPath();
+    for (let x = -10; x <= l + 10; x += 9) {
+      const u = Math.abs(x - cx) / (L * .53), d = Math.hypot(x - tel.x, y0 - tel.y), bosse = 1 / (1 + Math.pow(u, 7));
+      const grain = Math.sin(x * .011 + i * .33) * 3.4 + Math.sin(x * .0047 - i * .21 + 2) * 6, onde = pres * 7.5 * Math.sin(d * .052 - t * 9) * Math.exp(-d / 210);
+      const y = y0 + grain + (pousse - grain * .75) * bosse + onde;
+      x === -10 ? c.moveTo(x, y) : c.lineTo(x, y);
+    }
+    c.stroke();
+  }
+  c.globalAlpha = 1;
+  // Les lignes s'effacent derrière le texte
+  const q = document.querySelector('.titre').getBoundingClientRect(), z = o(), tx = q.left - z.left + q.width * .36, ty = q.bottom - z.top - (etroit ? 90 : 96);
+  c.save(); c.globalCompositeOperation = 'destination-out'; c.translate(tx, ty); c.scale(1, etroit ? .42 : .5);
+  const m = c.createRadialGradient(0, 0, 0, 0, 0, etroit ? 330 : 400); m.addColorStop(0, '#000'); m.addColorStop(.55, 'rgba(0,0,0,.94)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = m; c.fillRect(-420, -420, 840, 840); c.restore();
+
+  // Capsule : tube de verre, noyau bobiné, puce
+  c.save(); c.translate(cx, cy); const a = L / 2, r = E / 2;
+  c.beginPath(); c.roundRect(-a, -r, L, E, r); c.fillStyle = T.papier; c.fill(); c.lineWidth = 2.6; c.strokeStyle = T.encre; c.stroke();
+  c.beginPath(); c.moveTo(-a + r * 1.1, -r * .62); c.lineTo(a - r * 1.5, -r * .62); c.lineWidth = 2; c.globalAlpha = .25; c.stroke(); c.globalAlpha = 1;
+  const b0 = -a + r * 1.15, b1 = a * .4, tours = Math.floor((b1 - b0) / 5.2);
+  for (let i = 0; i < tours; i++) { const x = b0 + i * 5.2, e = pres * (.5 + .5 * Math.sin(i * .5 - t * 16)); c.beginPath(); c.ellipse(x, 0, 2.4, r * .62, 0, Math.PI * .5, Math.PI * 1.5); c.lineWidth = 1.7 + 1.5 * e; c.strokeStyle = e > .5 ? T.accent : T.encre; c.stroke(); }
+  c.strokeStyle = T.encre; c.lineWidth = 2; c.beginPath(); c.moveTo(b1 - 3, -r * .42); c.lineTo(a * .54, -r * .3); c.moveTo(b1 - 3, r * .42); c.lineTo(a * .54, r * .3); c.stroke();
+  c.beginPath(); c.roundRect(a * .54, -r * .48, a * .22, r * .96, 4); c.fillStyle = lu > 0 ? T.touche : T.fond; c.fill(); c.stroke();
+  c.fillStyle = T.encre; c.fillRect(a * .6, -r * .2, a * .1, r * .4);
+  c.restore();
+
+  // Champ entre le téléphone et la capsule
+  if (pres > .02) for (let i = 0; i < 4; i++) { const p = ((t * .9 + i / 4) % 1); c.globalAlpha = pres * (1 - p) * .9; c.strokeStyle = T.accent; c.lineWidth = 2.2; c.beginPath(); c.ellipse(tel.x, tel.y, 60 + p * 190, 34 + p * 110, 0, 0, 7); c.stroke(); } c.globalAlpha = 1;
+
+  // Téléphone
+  const W = etroit ? 132 : 172, H = etroit ? 216 : 272;
+  c.save(); c.translate(tel.x, tel.y - H * .18); c.rotate(.06 + tel.a);
+  c.beginPath(); c.roundRect(-W / 2, -H / 2, W, H, 22); c.fillStyle = T.papier; c.fill(); c.lineWidth = 3; c.strokeStyle = T.encre; c.stroke();
+  c.fillStyle = T.encre; c.beginPath(); c.roundRect(-14, -H / 2 + 11, 28, 5, 3); c.fill();
+  const g = etroit ? .78 : 1, x0 = -W / 2 + 18 * g, texte = (m, y, gras, taille, coul) => { c.font = `${gras ? 700 : 400} ${taille * g}px ${T.police}`; c.fillStyle = coul || T.encre; c.fillText(m, x0, y, W - 36 * g); };
+  if (lu < 1) {
+    const y = -H * .06; c.lineWidth = 2.4;
+    for (let i = 0; i < 3; i++) { c.globalAlpha = .25 + .75 * Math.max(0, Math.sin(t * 4 - i)); c.beginPath(); c.arc(0, y, (12 + i * 13) * g, 0, 7); c.stroke(); } c.globalAlpha = 1;
+    c.textAlign = 'center'; c.font = `700 ${16 * g}px ${T.police}`; c.fillStyle = T.encre; c.fillText(lu > 0 ? 'Lecture…' : 'Approche', 0, H * .24);
+    c.fillStyle = T.filet; c.fillRect(-W * .3, H * .32, W * .6, 5); c.fillStyle = T.encre; c.fillRect(-W * .3, H * .32, W * .6 * lu, 5); c.textAlign = 'left';
+  } else {
+    texte('NExT', -H * .27, true, 25); texte('NTAG216, 888 octets', -H * .27 + 21 * g, false, 13.5, T.discret);
+    c.fillStyle = T.touche; c.globalAlpha = .35 + .65 * flash; c.beginPath(); c.roundRect(-W / 2 + 10, -H * .1, W - 20, 58 * g, 10); c.fill(); c.globalAlpha = 1;
+    texte('Contenu', -H * .1 + 21 * g, false, 13.5); texte(CONTENUS[quoi], -H * .1 + 43 * g, true, 17);
+    texte(ecritures + ' écritures', H * .22, true, 17); texte('sur 100 000 possibles', H * .22 + 19 * g, false, 13.5, T.discret);
+    c.fillStyle = T.filet; c.fillRect(x0, H * .37, W - 36 * g, 5); c.fillStyle = T.encre; c.fillRect(x0, H * .37, 5, 5);
+  }
+  c.restore();
+});
+const v = document.querySelector('video'); new IntersectionObserver(([e]) => { e.isIntersecting && !enPause() ? v.play().catch(() => {}) : v.pause(); }, { threshold: .3 }).observe(v);
+</script>
+<footer class="bas"><p>Un projet <a href="https://seeworld.fr">SEEWORLD</a>, fait à Tours par <a href="https://tom-bigot.fr">Tom Bigot</a>.</p><nav aria-label="Informations"><a href="https://seeworld.fr/mentions-legales.html">Mentions légales</a><a href="mailto:contact@tom-bigot.fr">Contact</a></nav></footer>
+</body>
+</html>

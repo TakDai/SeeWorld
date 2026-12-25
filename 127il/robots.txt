@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://127il.seeworld.fr/sitemap.xml
