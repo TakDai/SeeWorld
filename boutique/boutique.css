@@ -1,0 +1,84 @@
+/* La boutique : un portant, des vêtements qui se balancent. Couleurs et police : /seeworld.css */
+*,*::before,*::after{box-sizing:border-box}
+body,h1,h2,p,ul,dl,dd,fieldset{margin:0;padding:0}ul{list-style:none}fieldset{border:0;min-width:0}
+html{background:var(--fond);transition:background-color .35s}
+body{color:var(--encre);background:var(--fond);font:400 18px/1.5 "Glacial Indifference",system-ui,sans-serif;transition:background-color .35s;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--touche-encre);outline-offset:3px;border-radius:8px}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.saut{position:absolute;left:16px;top:-60px;z-index:9;padding:10px 18px;background:var(--papier);border:2px solid var(--encre);border-radius:15px}.saut:focus{top:10px}
+h1:focus{outline:0}
+[hidden]{display:none!important}
+
+.tete,.bas{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px clamp(16px,3.2vw,41px)}
+.tete{border-bottom:2px dashed var(--trait);min-height:64px}
+.marque{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;text-decoration:none}.marque svg{width:40px;height:40px}
+.pilule{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:2px dashed var(--trait);border-radius:15px;font-weight:700;font-size:16px;line-height:1.2;transition:border-color .2s}
+.pilule:hover{border-style:solid;border-color:var(--encre)}
+.bouton{min-height:50px;padding:10px 26px;border:2px solid var(--touche);border-radius:15px;background:var(--touche);color:var(--touche-sur);font-weight:700;font-size:18px;transition:border-color .2s,background-color .35s}
+.bouton:hover{border-color:var(--encre)}.bouton:active{transform:translateY(1px)}.bouton:disabled{opacity:.55;cursor:default}
+
+/* Le portant */
+#portant{padding-top:clamp(18px,3vh,30px)}
+.titre{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:0 clamp(16px,3.2vw,41px)}
+.titre h1,.titre h2{font-size:clamp(36px,4.4vw,56px);line-height:1.05}.titre p{margin-top:4px;font-size:19px}
+.fleches{display:flex;gap:10px}.fleches .pilule{width:48px;min-height:48px;padding:0}.fleches svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rail{position:relative;margin-top:22px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y;user-select:none}
+.rail::-webkit-scrollbar{display:none}.rail.tire{cursor:grabbing}.rail.tire a{pointer-events:none}
+.barre{height:5px;background:var(--encre);border-radius:3px}
+.rail .barre{position:sticky;left:0;top:0;width:100%;margin-top:4px}
+#cintres{display:flex;width:max-content;padding:0 clamp(16px,3.2vw,41px) 18px;margin-top:-7px;position:relative}
+#cintres li{width:var(--pas);--h:min(56vh,370px);--pas:calc(var(--h)*.76);text-align:center}
+#cintres a{display:block;text-decoration:none;-webkit-user-drag:none}
+.pend{display:block;transform-origin:50% 2.4%;will-change:transform}
+#cintres .vetement{display:block;height:var(--h);width:auto;margin:0 -6%;overflow:visible}
+#cintres .pend{display:flex;justify-content:center}
+.legende{display:block;font-size:16px;line-height:1.35}.legende b{display:block;font-size:19px}
+#cintres a:hover b,#cintres a:focus-visible b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+
+/* Une pièce */
+#produit{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:calc(100vh - 66px);max-height:820px;gap:0 clamp(24px,4vw,64px);padding-right:clamp(16px,3.2vw,41px);overflow:hidden}
+.scene{position:relative;padding-top:18px;display:flex;flex-direction:column;align-items:center;background:var(--bloc);transition:background-color .35s}
+.scene .barre{align-self:stretch;border-radius:0}
+.piece-vue{margin-top:-9px;height:min(calc(100vh - 118px),680px);aspect-ratio:400/470}
+.piece-vue .vetement{display:block;width:100%;height:100%;overflow:visible}
+.choix{display:flex;flex-direction:column;justify-content:center;gap:13px;padding:20px 0}
+.retour{align-self:flex-start;font-size:16px}
+.choix h1{font-size:clamp(36px,4.2vw,58px);line-height:1.04;overflow-wrap:anywhere}#p-visuel{font-size:19px;max-width:44ch;margin-top:-6px}
+.choix legend{font-weight:700;font-size:16px;margin-bottom:6px;padding:0}
+.choix fieldset div{display:flex;flex-wrap:wrap;gap:8px}
+.choix label{position:relative;display:inline-flex}
+.choix label input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.choix label span{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 15px;border:2px dashed var(--trait);border-radius:15px;font-size:16px;font-weight:700;line-height:1.2}
+.choix label:hover span{border-style:solid}.choix label input:checked+span{border:2px solid var(--encre);background:var(--papier)}
+.choix label input:focus-visible+span{outline:3px solid var(--touche-encre);outline-offset:3px}
+.choix i{width:20px;height:20px;border-radius:50%;border:2px solid var(--encre)}
+#c-taille span{min-width:50px;justify-content:center;padding:6px 10px}
+.achat{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:6px}.achat strong{font-size:32px;line-height:1;min-width:92px}
+
+.savoir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,5vw,72px);margin:clamp(48px,8vw,88px) clamp(16px,3.2vw,41px);padding-top:32px;border-top:2px dashed var(--trait)}
+.savoir h2{font-size:24px;line-height:1.2;margin-bottom:8px}
+#produit:not([hidden])~#portant{padding-top:clamp(48px,7vw,80px)}
+.bas{border-top:2px dashed var(--trait);padding-block:22px;font-size:16px}.bas nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+
+#panier{margin:0 0 0 auto;width:min(480px,100vw);max-width:none;height:100dvh;max-height:none;padding:22px 26px;border:0;border-left:2px dashed var(--trait);background:var(--fond);color:var(--encre)}
+#panier[open]{display:flex;flex-direction:column;gap:16px;animation:entre .3s cubic-bezier(.2,.8,.2,1)}@keyframes entre{from{transform:translateX(60px);opacity:0}}
+#panier::backdrop{background:rgb(0 0 0/.45)}
+.panier-tete{display:flex;align-items:center;justify-content:space-between}.panier-tete h2{font-size:32px}
+#lignes{flex:1;overflow-y:auto;min-height:0}
+#lignes li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:12px 0;border-bottom:2px dashed var(--trait)}
+#lignes .vetement{width:76px;grid-row:span 2;overflow:visible}#lignes small{display:block;font-size:16px;line-height:1.35}#lignes b{line-height:1.25}
+.qte{display:flex;align-items:center;gap:4px;grid-column:2}.qte button{width:44px;height:44px;border:2px dashed var(--trait);border-radius:12px;font-weight:700;font-size:20px;line-height:1}.qte button:hover{border-style:solid;border-color:var(--encre)}.qte span{min-width:32px;text-align:center;font-weight:700}
+#total dl{display:grid;gap:4px}#total dl div{display:flex;justify-content:space-between}#total dd{font-weight:700}.tout{font-size:24px;font-weight:700;margin-top:6px}
+#total .bouton{width:100%;margin-top:16px}#note{min-height:1.5em;margin-top:10px;font-size:16px}
+
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+::view-transition-group(piece){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@media (max-width:820px){
+  #produit{grid-template-columns:minmax(0,1fr);max-height:none;min-height:0;padding-right:0}
+  .piece-vue{height:min(58vh,440px);margin-bottom:12px}.choix{padding:22px 16px 0}
+  .savoir{grid-template-columns:minmax(0,1fr)}.bas{flex-direction:column;align-items:flex-start}.fleches{display:none}#cintres li{--h:min(48vh,360px)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

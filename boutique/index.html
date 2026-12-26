@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La boutique SEEWORLD : t-shirts, sweats et sacs de chaque projet</title>
+  <meta name="description" content="Un visuel par projet, imprimé en une encre sur t-shirt, sweat, capuche ou tote bag. Fabriqué quand tu le commandes, sans stock.">
+  <link rel="canonical" href="https://seeworld.fr/boutique/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/seeworld.css?v=20261227">
+  <link rel="stylesheet" href="/boutique/boutique.css?v=1">
+</head>
+<body>
+  <a class="saut" href="#page">Aller au contenu</a>
+  <header class="tete">
+    <a class="marque" href="#accueil" aria-label="La boutique, tous les projets"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 50C21 18 79 18 96 50C79 82 21 82 4 50ZM9.500 50C25 23 75 23 90.500 50C75 77 25 77 9.500 50Z"/><circle cx="50" cy="50" r="11" fill="currentColor"/></svg><span>Boutique</span></a>
+    <button type="button" class="pilule" id="b-panier">Panier <span id="panier-nb">0</span></button>
+  </header>
+
+  <main id="page">
+    <section id="produit" aria-live="polite" hidden>
+      <div class="scene"><div class="barre" aria-hidden="true"></div>
+        <button type="button" class="piece-vue" id="retourner"><span class="pend" id="vue"></span><span class="cache" id="vue-nom"></span></button>
+      </div>
+      <form class="choix" id="choix">
+        <a class="retour" href="#accueil">Tous les projets</a>
+        <h1 id="p-nom"></h1>
+        <p id="p-visuel"></p>
+        <fieldset><legend>Pièce</legend><div id="c-piece"></div></fieldset>
+        <fieldset><legend>Coloris</legend><div id="c-coloris"></div></fieldset>
+        <fieldset id="f-taille"><legend>Taille</legend><div id="c-taille"></div></fieldset>
+        <div class="achat"><strong id="p-prix"></strong><button class="bouton" id="ajouter">Ajouter au panier</button><button type="button" class="pilule" id="face"></button></div>
+      </form>
+    </section>
+
+    <section id="portant" aria-labelledby="t-portant">
+      <div class="titre"><div><h1 id="t-portant">La boutique</h1><p id="s-portant">Un visuel par projet, imprimé quand tu le commandes.</p></div>
+        <div class="fleches"><button type="button" class="pilule" data-pas="-1" aria-label="Voir avant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pilule" data-pas="1" aria-label="Voir la suite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+      <div class="rail" id="rail" tabindex="-1"><div class="barre" aria-hidden="true"></div><ul id="cintres"></ul></div>
+    </section>
+
+    <section class="savoir" aria-label="Avant de commander">
+      <div><h2>Fabriqué pour toi</h2><p>Rien n'attend dans un carton. Ta pièce est imprimée après ta commande, puis envoyée chez toi.</p></div>
+      <div><h2>Une seule encre</h2><p>Noire sur les coloris clairs, blanche sur le noir. Le logo du projet est devant, le visuel est dans le dos.</p></div>
+      <div><h2>14 jours pour changer d'avis</h2><p>La taille ne va pas ? Tu renvoies la pièce non portée et tu es remboursé.</p></div>
+    </section>
+  </main>
+
+  <footer class="bas">
+    <p>Un projet <a href="https://seeworld.fr">SEEWORLD</a></p>
+    <nav aria-label="Pied de page"><a href="/cgv.html">Conditions de vente</a><a href="/mentions-legales.html">Mentions légales</a></nav>
+  </footer>
+
+  <dialog id="panier" aria-labelledby="t-panier">
+    <div class="panier-tete"><h2 id="t-panier">Ton panier</h2><button type="button" class="pilule" id="fermer">Fermer</button></div>
+    <p id="panier-vide">Il est vide. Décroche quelque chose du portant.</p>
+    <ul id="lignes"></ul>
+    <div id="total" hidden>
+      <dl><div><dt>Articles</dt><dd id="t-articles"></dd></div><div><dt>Livraison en France</dt><dd id="t-port"></dd></div><div class="tout"><dt>Total</dt><dd id="t-total"></dd></div></dl>
+      <button type="button" class="bouton" id="payer">Commander et payer</button>
+      <p id="note" role="status"></p>
+    </div>
+  </dialog>
+
+  <script type="module" src="/boutique/boutique.js?v=1"></script>
+</body>
+</html>
