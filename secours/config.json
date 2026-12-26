@@ -1,0 +1,23 @@
+{
+  "ttl": 300,
+  "sites": [
+    { "domaine": "seeworld.fr", "zone": "seeworld.fr", "sous_domaines": ["", "www"], "verif": "https://seeworld.fr/",
+      "nom": "SEEWORLD", "description": "Vitrine des projets SEEWORLD : drones FPV, bots Discord, messagerie et plateformes web.", "copie_complete": true },
+    { "domaine": "multi-motors.fr", "zone": "multi-motors.fr", "sous_domaines": ["", "www"], "verif": "https://multi-motors.fr/",
+      "nom": "Multi-Motors", "description": "Catalogue des moteurs brushless pour drones FPV, mis à jour chaque jour." },
+    { "domaine": "lestourangeaux.fr", "zone": "lestourangeaux.fr", "sous_domaines": ["", "www"], "verif": "https://lestourangeaux.fr/",
+      "nom": "Les Tourangeaux", "description": "Le serveur Discord communautaire de Tours et de la Touraine (37).", "lien": "https://discord.gg/sBdhurRV7a", "lien_texte": "Rejoindre le Discord" },
+    { "domaine": "openbots.fr", "zone": "openbots.fr", "sous_domaines": ["", "www"], "verif": "https://openbots.fr/",
+      "nom": "OpenBots", "description": "Hébergement managé de bots Discord avec panel d'administration web." },
+    { "domaine": "komeon.fr", "zone": "komeon.fr", "sous_domaines": ["", "www"], "verif": "https://komeon.fr/",
+      "nom": "Komeon", "description": "Messagerie communautaire, salons vocaux et vidéo en temps réel." },
+    { "domaine": "fixmydrone.fr", "zone": "fixmydrone.fr", "sous_domaines": ["", "www"], "verif": "https://fixmydrone.fr/",
+      "nom": "FixMyDrone.fr", "description": "Forum, diagnostic de pannes et catalogue de pièces pour drones FPV." },
+    { "domaine": "xn--penses-nocturnes-eqb.fr", "zone": "xn--penses-nocturnes-eqb.fr", "sous_domaines": ["", "www"], "verif": "https://xn--penses-nocturnes-eqb.fr/",
+      "nom": "Pensées Nocturnes", "description": "Créations, podcasts et réflexions nocturnes." },
+    { "domaine": "tom-bigot.fr", "zone": "tom-bigot.fr", "sous_domaines": ["", "www"], "verif": "https://tom-bigot.fr/",
+      "nom": "Tom Bigot", "description": "Portfolio de développeur, pilote de drone FPV et projectionniste.", "lien": "https://github.com/TakDai", "lien_texte": "Projets sur GitHub" },
+    { "domaine": "cursorhunter.tom-bigot.fr", "zone": "tom-bigot.fr", "sous_domaines": ["cursorhunter"], "verif": "https://cursorhunter.tom-bigot.fr/",
+      "nom": "CursorHunter", "description": "Jeu multijoueur en ligne : arène de curseurs en temps réel." }
+  ]
+}

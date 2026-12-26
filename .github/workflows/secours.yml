@@ -1,0 +1,58 @@
+name: Secours des sites (Start 10M OVH)
+
+# Toutes les 5 minutes : si un site ne répond plus, son DNS bascule vers
+# l'hébergement gratuit Start 10M du domaine, puis revient tout seul.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "surveiller, ou installer (prépare les Start 10M et y envoie le contenu de secours)"
+        type: choice
+        options: [surveiller, installer]
+        default: surveiller
+      simulation:
+        description: "Simulation : tout afficher sans rien modifier"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: secours
+  cancel-in-progress: false
+
+jobs:
+  secours:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OVH_APPLICATION_KEY: ${{ secrets.OVH_APPLICATION_KEY }}
+      OVH_APPLICATION_SECRET: ${{ secrets.OVH_APPLICATION_SECRET }}
+      OVH_CONSUMER_KEY: ${{ secrets.OVH_CONSUMER_KEY }}
+      SECOURS_FTP_PASSWORD: ${{ secrets.SECOURS_FTP_PASSWORD }}
+      SECOURS_SIMULATION: ${{ inputs.simulation && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vérifier la configuration
+        id: cles
+        run: |
+          if [ -z "$OVH_APPLICATION_KEY" ] || [ -z "$OVH_APPLICATION_SECRET" ] || [ -z "$OVH_CONSUMER_KEY" ]; then
+            echo "::notice::Clés API OVH absentes (secrets OVH_APPLICATION_KEY, OVH_APPLICATION_SECRET, OVH_CONSUMER_KEY) : secours inactif."
+            echo "pret=non" >> "$GITHUB_OUTPUT"
+          else
+            echo "pret=oui" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Outils
+        if: steps.cles.outputs.pret == 'oui'
+        run: |
+          python3 -m pip install --quiet ovh
+          if [ "${{ inputs.action }}" = "installer" ]; then sudo apt-get install -y -qq lftp >/dev/null; fi
+
+      - name: ${{ inputs.action || 'surveiller' }}
+        if: steps.cles.outputs.pret == 'oui'
+        run: python3 secours/secours.py "${{ inputs.action || 'surveiller' }}"

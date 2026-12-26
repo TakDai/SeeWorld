@@ -1,0 +1,7 @@
+# Secours : toute requête reçoit la page d'attente avec un code 503,
+# pour que Google patiente au lieu de désindexer le site.
+ErrorDocument 503 /secours.html
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/secours\.html$
+RewriteRule ^ - [R=503,L]
+Header always set Retry-After "600"
