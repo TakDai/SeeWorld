@@ -55,7 +55,7 @@ jobs:
         run: |
           git clone -q --depth 2 --branch ovh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" en-ligne
           cd en-ligne
-          git diff --name-only --diff-filter=AM HEAD~1 HEAD | grep -E '\.(html|css|js|svg|txt|xml)$' | head -15 > ../fichiers.txt || true
+          git diff --name-only --no-renames --diff-filter=AM HEAD~1 HEAD | grep -E '\.(html|css|js|svg|txt|xml)$' | head -30 > ../fichiers.txt || true
           echo index.html >> ../fichiers.txt
           for essai in $(seq 30); do
             anciens=""
