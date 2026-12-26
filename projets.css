@@ -63,3 +63,21 @@ body.sw{margin:0;min-height:100vh;min-height:100svh;overflow-x:clip}
 .suivi li::before{content:counter(pas);font:700 34px/1 var(--font-glacial)}
 .suivi p{color:var(--discret);line-height:1.5}
 @media (max-width:900px){.suivi{grid-template-columns:1fr;border-top:0}.suivi li{grid-template-columns:44px 1fr;padding:18px 0;border-left:0;border-top:2px dashed var(--trait)}.suivi li::before{grid-row:1/3;font-size:28px}.suivi li p{grid-column:2}}
+/* Le récit : une scène qui reste d'un côté, les fonctions qui défilent de l'autre */
+.duo{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1.7fr);gap:clamp(24px,5vw,72px);padding:0 clamp(16px,3.2vw,44px);border-top:2px dashed var(--trait)}
+.duo.inverse{grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr)}
+.duo .colle{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh;height:100svh;min-width:0}
+.duo .recit{grid-column:1;grid-row:1;min-width:0}
+.duo.inverse .colle{grid-column:1}.duo.inverse .recit{grid-column:2}
+.colle canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.recit .etape{display:grid;align-content:center;justify-items:start;gap:12px;min-height:100vh;min-height:100svh}
+.recit h2{font-size:clamp(30px,3.6vw,52px)}
+.recit p{max-width:36ch;font-size:19px;line-height:1.5;text-wrap:pretty}
+@media (max-width:860px){
+  .duo,.duo.inverse{display:block}
+  .duo .colle{height:46svh;z-index:2;background:var(--fond);margin:0 calc(-1*clamp(16px,3.2vw,44px))}
+  .recit .etape{min-height:78svh}
+}
+/* Même récit, texte au centre et scène pleine largeur */
+.etapes.centre .etape{justify-content:center;text-align:center}
+.etapes.centre .etape>div{width:min(620px,100%);justify-items:center}
