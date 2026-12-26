@@ -13,37 +13,45 @@
 
   # Un sous-domaine par projet sans nom de domaine à lui : nom.seeworld.fr sert le dossier /nom/.
   # Tant que le dossier n'existe pas, l'adresse mène à la fiche du projet.
-  RewriteCond %{HTTP_HOST} ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il)\.seeworld\.fr$ [NC]
+  RewriteCond %{HTTP_HOST} ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il|shop)\.seeworld\.fr$ [NC]
   RewriteCond %{SERVER_PORT} ^80$
   RewriteRule ^(?!\.well-known/)(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
-  RewriteCond %{HTTP_HOST} ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il)\.seeworld\.fr$ [NC]
+  RewriteCond %{HTTP_HOST} ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il|shop)\.seeworld\.fr$ [NC]
   RewriteCond %{DOCUMENT_ROOT}/%1/index.html !-f
   RewriteRule ^(?!\.well-known/) https://tom-bigot.fr/projets/%1/ [R=302,L]
 
   # Aide : la même page partout, elle prend les couleurs du site d'où l'on vient
-  RewriteCond %{HTTP_HOST} ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il)\.seeworld\.fr$ [NC]
+  RewriteCond %{HTTP_HOST} ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il|shop)\.seeworld\.fr$ [NC]
   RewriteRule ^aide$ /aide/ [R=301,L]
   RewriteRule ^aide/$ /aide/index.html [END]
   RewriteRule ^aide/(?:api\.php|aide\.css|aide\.js|favicon\.svg|index\.html)$ - [END]
   RewriteRule ^aide/ - [R=404,L]
 
   # Accueil du projet
-  RewriteCond %{HTTP_HOST} ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il)\.seeworld\.fr$ [NC]
+  RewriteCond %{HTTP_HOST} ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il|shop)\.seeworld\.fr$ [NC]
   RewriteRule ^(?:index\.html)?$ /%1/index.html [END]
 
+  # La boutique : une adresse par projet, shop.seeworld.fr/openbots/ sert /shop/openbots/index.html
+  RewriteCond %{HTTP_HOST} ^shop\.seeworld\.fr$ [NC]
+  RewriteCond %{DOCUMENT_ROOT}/shop/$1/index.html -f
+  RewriteRule ^([a-z0-9-]+)$ https://shop.seeworld.fr/$1/ [R=301,L]
+  RewriteCond %{HTTP_HOST} ^shop\.seeworld\.fr$ [NC]
+  RewriteCond %{DOCUMENT_ROOT}/shop/$1/index.html -f
+  RewriteRule ^([a-z0-9-]+)/$ /shop/$1/index.html [END]
+
   # Fichier du projet ; à défaut, seuls les polices, styles et images communs sont pris à la racine
-  RewriteCond %{HTTP_HOST} ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il)\.seeworld\.fr$ [NC]
+  RewriteCond %{HTTP_HOST} ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il|shop)\.seeworld\.fr$ [NC]
   RewriteCond %{DOCUMENT_ROOT}/%1/$1 -f
   RewriteRule ^(.+)$ /%1/$1 [END]
-  RewriteCond %{HTTP_HOST} ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il)\.seeworld\.fr$ [NC]
+  RewriteCond %{HTTP_HOST} ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il|shop)\.seeworld\.fr$ [NC]
   RewriteRule ^(?!\.well-known/|fonts/|assets/|[^/]+\.(?:css|js)$|404\.html$) - [R=404,L]
-  RewriteCond %{HTTP_HOST} ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il)\.seeworld\.fr$ [NC]
+  RewriteCond %{HTTP_HOST} ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il|shop)\.seeworld\.fr$ [NC]
   RewriteRule ^ - [END]
 
   # Le même dossier demandé sur seeworld.fr renvoie à l'adresse du projet
   RewriteCond %{HTTP_HOST} ^seeworld\.fr$ [NC]
-  RewriteRule ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il)(?:/(.*))?$ https://$1.seeworld.fr/$2 [R=301,L]
+  RewriteRule ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il|shop)(?:/(.*))?$ https://$1.seeworld.fr/$2 [R=301,L]
 
   # Raccourcis pour les pages charte et mentions
   RewriteRule ^charte/?$ /charte-graphique.html [L]

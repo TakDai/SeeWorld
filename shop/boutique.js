@@ -180,7 +180,9 @@ function afficher() {
   if (p) ouvrir(p);
   if (!premiere) ranger();
   premiere = false;
-  const titre = $('#t-portant');
+  // Un seul h1 par page : le nom du projet, ou « La boutique »
+  let titre = $('#t-portant'); const balise = p ? 'H2' : 'H1';
+  if (titre.tagName !== balise) { const t = Object.assign(document.createElement(balise), { id: 't-portant' }); titre.replaceWith(t); titre = t; }
   titre.textContent = p ? 'Les autres projets' : 'La boutique';
   $('#s-portant').hidden = Boolean(p);
   $('#portes').hidden = Boolean(p);
