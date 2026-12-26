@@ -26,7 +26,7 @@ export const PROJETS = [
   { id: 'tete-de-piaf', adresse: 'tete-de-piaf', nom: 'Tête de Piaf', teinte: 'peche', vitrine: ['tee', 'dos', 'noir', 'teinte'], bande: 'Trois oiseaux en formation.', dos: 'De face, un drone est un oiseau.' },
   { id: 'tourangeaux', adresse: 'les-tourangeaux', nom: 'Les Tourangeaux', teinte: 'jaune', vitrine: ['tote', 'bande', 'sable', 'classique'], bande: 'Le pont Wilson, la Loire.', dos: 'Le lys, une vague.', photo: ['tote', 'dos', 'sable', 'classique'], portee: 'Femme aux cheveux gris, tote bag écru, fleur de lys et vague noires' },
   { id: 'multi-motors', adresse: 'multi-motors', nom: 'Multi-Motors', teinte: null, vitrine: ['sweat', 'dos', 'gris', 'classique'], bande: 'Petit, moyen, gros.', dos: 'Un moteur, rien d’autre.' },
-  { id: 'seeworld', adresse: 'seeworld', nom: 'SEEWORLD', teinte: null, vitrine: ['tee', 'dos', 'blanc', 'classique'], bande: 'L’œil s’ouvre.', dos: 'Un œil, ou le soleil qui se lève.' },
+  { id: 'seeworld', adresse: 'seeworld', nom: 'SEEWORLD', teinte: null, vitrine: ['tee', 'dos', 'blanc', 'classique'], bande: 'Un clin d’œil.', dos: 'L’œil, et la Terre dedans.' },
   { id: 'superviseur', adresse: 'superviseur', nom: 'Superviseur', teinte: 'bleu', vitrine: ['longues', 'dos', 'noir', 'teinte'], bande: 'Un serveur qui veille.', dos: 'Un battement, puis le calme.' },
   { id: 'fix-my-drone', adresse: 'fixmydrone', nom: 'FixMyDrone', teinte: null, vitrine: ['tee', 'dos', 'sable', 'classique'], bande: 'Quatre pièces sur un axe.', dos: 'Quatre étages sur un axe.' },
   { id: 'komeon', adresse: 'komeon', nom: 'Komeon', teinte: 'jaune', vitrine: ['capuche', 'dos', 'sapin', 'teinte'], bande: 'Quelqu’un écrit.', dos: 'Deux messages qui se croisent.' },

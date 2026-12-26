@@ -1,5 +1,6 @@
 import { MODELES, PIECES, PORT, PROJETS, RAYONS } from './catalogue.js';
 import { COLORIS, couleurEncre, encres, nomEncre, vetement, vignette } from './vetements.js';
+import { logo } from './visuels.js';
 
 const $ = (s) => document.querySelector(s);
 const euros = (c) => (c / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: c % 100 ? 2 : 0 });
@@ -214,6 +215,7 @@ else {
   });
 }
 document.querySelectorAll('[data-accueil]').forEach((a) => { a.href = lien(null); });
+$('.marque svg').innerHTML = logo('seeworld', 0, 0, 100);
 
 // ------------------------------------------------------------ le panier
 let panier = [];

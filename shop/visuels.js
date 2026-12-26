@@ -5,7 +5,9 @@ import { LOGOS } from './logos.js';
 
 const n = (x) => Math.round(x * 10) / 10;
 const suite = (nb, f) => Array.from({ length: nb }, (_, i) => f(i)).join('');
-export const logo = (id, x, y, l) => { const [v, c] = LOGOS[id]; return `<svg x="${x}" y="${y}" width="${l}" height="${l}" viewBox="${v}" overflow="visible">${c}</svg>`; };
+// La Terre de SEEWORLD est découpée dans un disque : un nom de découpe par dessin, sinon un dessin caché efface les autres.
+let tirage = 0;
+export const logo = (id, x, y, l) => { const [v, c] = LOGOS[id]; tirage += 1; return `<svg x="${x}" y="${y}" width="${l}" height="${l}" viewBox="${v}" overflow="visible">${c.replaceAll('sw-p', `sw-p${tirage}`)}</svg>`; };
 
 const trait = (l, d) => `<path fill="none" stroke="currentColor" stroke-width="${l}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
 const plein = (d) => `<path fill="currentColor" fill-rule="evenodd" d="${d}"/>`;
@@ -22,8 +24,8 @@ const bulle = (x, y, l, h, r, gauche) => (gauche ? `M${x + r} ${y}H${x + l - r}A
 const bosse = (y0, haut, large, creux) => { let d = ''; for (let x = 4; x <= 296; x += 4) d += `${d ? 'L' : 'M'}${x} ${n(y0 - haut * Math.exp(-(((x - 150) / large) ** 2) * creux))}`; return d; };
 
 const DOS = {
-  // Un œil, ou le soleil qui se lève.
-  seeworld: () => trait(9, 'M10 214C66 62 234 62 290 214M10 214H290') + rond(150, 164, 45),
+  // L'œil, la Terre dedans.
+  seeworld: () => logo('seeworld', 0, 0, 300),
   // Le bot, douze serveurs autour, un qui appelle.
   openbots: () => logo('openbots', 84, 84, 132) + suite(12, (i) => { const a = (i / 12) * 2 * Math.PI - Math.PI / 3; return rond(150 + 126 * Math.cos(a), 150 + 126 * Math.sin(a), i ? 6 : 15); }),
   // Deux messages qui se croisent.
@@ -53,8 +55,8 @@ const DOS = {
 };
 
 const BANDES = {
-  // L'œil s'ouvre.
-  seeworld: () => trait(6, 'M6 72C24 100 74 100 92 72M106 96C124 44 176 44 194 96ZM208 96C226 24 278 24 296 96Z') + plein('M132 93A18 18 0 0 1 168 93Z') + rond(252, 74, 19),
+  // Un clin d'œil.
+  seeworld: () => logo('seeworld', 0, -3, 146) + trait(7, 'M164 72C188 114 264 114 290 72'),
   // Le bot, ses serveurs.
   openbots: () => logo('openbots', 106, 26, 88) + [[16, 4], [46, 6], [80, 9], [220, 9], [254, 6], [284, 4]].map(([x, r]) => rond(x, 70, r)).join(''),
   // Quelqu'un écrit.
