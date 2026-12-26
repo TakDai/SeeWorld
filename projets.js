@@ -36,6 +36,27 @@
     taille();
     return s;
   };
+  /* deroule(section, suivre) : chaque .etape porte data-v, la valeur de la scène quand son texte est posé en bas de
+     l'écran. Entre deux étapes, la valeur suit le défilement. Rend { v, i, aller(v) }. */
+  window.deroule = function (section, suivre) {
+    const etapes = [...section.querySelectorAll('.etape')], valeurs = etapes.map((e) => parseFloat(e.dataset.v)), d = { v: valeurs[0], i: 0 };
+    // Position de défilement où le bas de l'étape touche le bas de l'écran
+    const arrivee = (e) => { const r = e.getBoundingClientRect(); return r.bottom + scrollY - innerHeight; };
+    const lire = () => {
+      const lieux = etapes.map(arrivee), y = scrollY; let k = 0;
+      while (k < lieux.length - 2 && y >= lieux[k + 1]) k++;
+      const r = Math.max(0, Math.min(1, (y - lieux[k]) / (lieux[k + 1] - lieux[k])));
+      d.v = valeurs[k] + (valeurs[k + 1] - valeurs[k]) * r; d.i = r > .5 ? k + 1 : k;
+      suivre?.(d);
+    };
+    d.aller = (v) => {
+      const lieux = etapes.map(arrivee); let k = 0; while (k < valeurs.length - 2 && v >= valeurs[k + 1]) k++;
+      const r = Math.max(0, Math.min(1, (v - valeurs[k]) / (valeurs[k + 1] - valeurs[k])));
+      scrollTo({ top: lieux[k] + (lieux[k + 1] - lieux[k]) * r, behavior: 'smooth' });
+    };
+    addEventListener('scroll', lire, { passive: true }); addEventListener('resize', lire); lire();
+    return d;
+  };
   let avant = 0;
   const boucle = (n) => {
     const dt = Math.min(0.05, avant ? (n - avant) / 1000 : 0.016); avant = n;

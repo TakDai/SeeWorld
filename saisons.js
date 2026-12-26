@@ -337,7 +337,10 @@
     o.className = classe; o.setAttribute('aria-hidden', 'true'); o.innerHTML = html;
     let cadre = host;
     if (host instanceof SVGElement) {
-      const scene = document.querySelector(conf.scene), r = host.getBoundingClientRect(), c = scene.getBoundingClientRect();
+      // Hors de la scène (un logo dans l'en-tête), il suit son propre parent : la scène peut rester à l'écran sans lui
+      const scene = host.closest(conf.scene) || host.closest('svg').parentElement;
+      if (getComputedStyle(scene).position === 'static') scene.style.position = 'relative';
+      const r = host.getBoundingClientRect(), c = scene.getBoundingClientRect();
       cadre = document.createElement('span');
       cadre.className = 's-cadre';
       cadre.style.cssText = `left:${r.left - c.left}px;top:${r.top - c.top}px;width:${r.width}px;height:${r.height}px`;
