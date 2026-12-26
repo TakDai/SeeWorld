@@ -1,4 +1,5 @@
-/* L'œil de Seeworld. Sa pupille est la Terre, faite de points ; quand il regarde un projet, les points dessinent son logo.
+/* L'œil de Seeworld. Sa pupille est la Terre, faite de points ; quand il regarde un projet, il fait le point : un rond
+   s'ouvre dans la Terre et montre le logo, net, à sa taille définitive. Le logo n'est jamais étiré ni recomposé.
    Il fait seul le tour des projets, qui tournent autour de lui ; il suit la souris, et s'arrête sur le projet qu'on lui montre.
    Sa taille vient de la place qui reste entre les deux rangées de projets : sur un écran court, rien ne se touche. */
 (() => {
@@ -15,18 +16,19 @@
   for (let i = 0; i < N; i++) if (parseInt(TERRE[i >> 2], 16) >> (3 - (i & 3)) & 1) { const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), a = i * TOUR; P.push({ X: Math.sin(a) * r, Y: -y, Z: Math.cos(a) * r, x: 0, y: 0, o: 0, h: ((i * 7919) % 997) / 997 }); }
 
   let W = 0, H = 0, k = 5, cx = 0, cy = 0, large = true, image = 0, avant = 0, t = 0, arret = calme, visible = true;
-  let gx = 0, gy = 0, ouvert = 0, tourne = 0.6, elan = 0, vu = -1, forme = null, choisi = -1, souris = null, bouge = -1e9, prochain = 1600, cligne = -1e9, suite = null, phase = 0, derive = 1, dedans = false, filtre = '', trait = 0, table = [], A = 1, B = 1, lie = -1, defile = -1e9, titre = [0, 0, 0, 0];
+  let gx = 0, gy = 0, ouvert = 0, tourne = 0.6, elan = 0, vu = -1, veut = -1, net = -1, point = 0, choisi = -1, souris = null, bouge = -1e9, prochain = 1600, cligne = -1e9, suite = null, phase = 0, derive = 1, dedans = false, filtre = '', trait = 0, table = [], A = 1, B = 1, lie = -1, defile = -1e9, titre = [0, 0, 0, 0];
   const borne = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  /* ---------- Logos en points ---------- */
-  const logos = projets.map(() => null);
+  /* ---------- Logos : le dessin d'origine, en blanc ---------- */
+  const COTE = 384, logos = projets.map(() => null);
   projets.forEach((li, i) => {
     const im = li.querySelector('img'), lire = () => {
-      const c = document.createElement('canvas'), n = 96, q = c.getContext('2d', { willReadFrequently: true }); c.width = c.height = n; const r = Math.min(n / (im.naturalWidth || 1), n / (im.naturalHeight || 1)), w = (im.naturalWidth || n) * r, h = (im.naturalHeight || n) * r;
-      q.drawImage(im, (n - w) / 2, (n - h) / 2, w, h); let d; try { d = q.getImageData(0, 0, n, n).data; } catch { return; }
-      const l = []; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const j = (y * n + x) * 4; if (d[j + 3] > 110 && d[j] + d[j + 1] + d[j + 2] < 420) l.push([x / n - 0.5, y / n - 0.5]); } if (!l.length) return;
-      // Autant de points que la Terre, pris régulièrement dans le dessin.
-      logos[i] = P.map((p, j) => l[Math.floor((j + p.h) * l.length / P.length) % l.length]); if (vu === i) forme = logos[i];
+      const c = document.createElement('canvas'), q = c.getContext('2d', { willReadFrequently: true }), L = im.naturalWidth || 1, h = im.naturalHeight || 1, z = COTE / Math.max(L, h); c.width = c.height = COTE;
+      q.imageSmoothingQuality = 'high'; q.drawImage(im, (COTE - L * z) / 2, (COTE - h * z) / 2, L * z, h * z);
+      let d; try { d = q.getImageData(0, 0, COTE, COTE); } catch { return; }
+      // Le noir devient blanc, le blanc devient transparent ; les bords gardent leur lissage.
+      const x = d.data; for (let j = 0; j < x.length; j += 4) { x[j + 3] *= 1 - (x[j] + x[j + 1] + x[j + 2]) / 765; x[j] = x[j + 1] = x[j + 2] = 255; }
+      q.putImageData(d, 0, 0); logos[i] = c; if (W && !image) dessiner();
     };
     if (im.complete && im.naturalWidth) lire(); else im.addEventListener('load', lire);
   });
@@ -51,7 +53,8 @@
 
   /* ---------- Regard ---------- */
   function regarder(i, montre) { // montre : le visiteur le désigne, son nom prend une ligne de couleur
-    if (i !== vu) { const change = () => { forme = i < 0 ? null : logos[i]; }; if (i >= 0 && vu >= 0 && !montre && !calme && !arret) { cligne = t; suite = change; } else change(); trait = 0; }
+    if (i !== vu) { // Seul, il change de projet derrière la paupière fermée ; sinon il referme le rond et en ouvre un autre.
+      suite = null; if (i >= 0 && vu >= 0 && !montre && !calme && !arret) { cligne = t; suite = () => { veut = net = i; point = 1; }; } else veut = i; if (i >= 0) toile.seul = Math.max(toile.seul || 0, t + 2600); trait = 0; }
     vu = i; projets.forEach((li, j) => li.classList.toggle('vu', j === i)); scene.classList.toggle('regarde', i >= 0); const li = projets[i]; phrase.textContent = li ? li.querySelector('.dit').textContent : repos;
     scene.classList.toggle('montre', !!(montre && li));
   }
@@ -69,7 +72,8 @@
     const d = Math.hypot(bx, by) || 1, f = Math.min(1, d / 260), e = 1 - 0.86 ** (dt / 16.7); gx += (bx / d * 20 * f - gx) * e; gy += (by / d * 7 * f - gy) * e;
     elan *= 0.97 ** (dt / 16.7); tourne += dt * (0.00042 + elan); derive += ((dedans || filtre ? 0 : 1) - derive) * 0.04; phase += dt * 0.0000042 * derive; trait += (1 - trait) * (1 - 0.93 ** (dt / 16.7));
     const R = 13.4, co = Math.cos(tourne), si = Math.sin(tourne), ci = Math.cos(0.36), sn = Math.sin(0.36), q = 1 - 0.84 ** (dt / 16.7);
-    for (let i = 0; i < P.length; i++) { const p = P[i]; let x, y, o; if (forme) { x = forme[i][0] * 19.5; y = forme[i][1] * 19.5; o = 1; } else { const X = p.X * co + p.Z * si, Z = p.Z * co - p.X * si; x = X * R; y = (p.Y * ci + Z * sn) * R; const z = Z * ci - p.Y * sn; o = z > 0 ? 0.35 + z * 0.65 : 0; if (o === 0 && p.o < 0.03) { p.x = x; p.y = y; p.o = 0; continue; } } const v = forme ? q * (0.45 + p.h * 0.9) : q * (0.7 + p.h * 0.5); p.x += (x - p.x) * v; p.y += (y - p.y) * v; p.o += (o - p.o) * v; }
+    if (net !== veut) { point = net < 0 ? 0 : Math.max(0, point - dt / 130); if (!point) net = veut; } else if (net >= 0 && Math.hypot(bx / d * 20 * f - gx, by / d * 7 * f - gy) < 5) point = Math.min(1, point + dt / 380);
+    for (const p of P) { const X = p.X * co + p.Z * si, Z = p.Z * co - p.X * si, z = Z * ci - p.Y * sn; p.x = X * R; p.y = (p.Y * ci + Z * sn) * R; const o = z > 0 ? 0.35 + z * 0.65 : 0; p.o += (o - p.o) * q; }
     ranger();
   }
 
@@ -84,8 +88,11 @@
     ctx.fillStyle = '#000'; ctx.beginPath(); paupiere(46, 32, 0.1 + 0.9 * o); paupiere(40.5, 27, Math.max(0, o * 1.02 - 0.02)); ctx.fill('evenodd');
     if (o > 0.04) {
       ctx.save(); ctx.beginPath(); paupiere(40.5, 27, o); ctx.clip(); ctx.fillStyle = '#fff'; ctx.fillRect(cx - 41 * k, cy - 28 * k, 82 * k, 56 * k); ctx.fillStyle = '#000'; const x = cx + gx * k, y = cy + gy * k; ctx.beginPath(); ctx.arc(x, y, 15.2 * k, 0, 6.2832); ctx.fill();
+      const rond = net >= 0 && logos[net] ? 15.4 * (1 - (1 - point) ** 3) : 0; // la Terre reste visible autour du rond tant qu'il s'ouvre
       ctx.fillStyle = '#fff'; const r = Math.max(0.75, k * 0.21);
-      for (const [a, b, al] of [[0.05, 0.62, 0.5], [0.62, 2, 1]]) { ctx.globalAlpha = al; ctx.beginPath(); for (const p of P) if (p.o >= a && p.o < b) { const px = x + p.x * k, py = y + p.y * k; ctx.moveTo(px + r, py); ctx.arc(px, py, r, 0, 6.2832); } ctx.fill(); } ctx.globalAlpha = 1; ctx.restore();
+      for (const [a, b, al] of [[0.05, 0.62, 0.5], [0.62, 2, 1]]) { ctx.globalAlpha = al; ctx.beginPath(); for (const p of P) if (p.o >= a && p.o < b && p.x * p.x + p.y * p.y > rond * rond) { const px = x + p.x * k, py = y + p.y * k; ctx.moveTo(px + r, py); ctx.arc(px, py, r, 0, 6.2832); } ctx.fill(); } ctx.globalAlpha = 1;
+      if (rond > 0) { const c = 20 * k; ctx.beginPath(); ctx.arc(x, y, rond * k, 0, 6.2832); ctx.clip(); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(logos[net], x - c / 2, y - c / 2, c, c); }
+      ctx.restore();
     }
   }
   function boucle(m) { image = requestAnimationFrame(boucle); let dt = Math.min(64, m - avant || 16); avant = m; if (document.hidden || !visible) return; for (; dt > 0; dt -= 16.7) pas(Math.min(16.7, dt)); dessiner(); }
