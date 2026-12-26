@@ -1,0 +1,10 @@
+[
+  {"id": "openbots", "paquet": "fr.openbots.appli", "nom": "OpenBots", "site": "app.openbots.fr", "depart": "/openbots/appli", "liens": "/openbots/appli", "fond": "#f0f7fe", "fondNuit": "#0f1821", "icone": "#d5e9fe", "logo": "openbots", "taille": 0.62},
+  {"id": "komeon", "paquet": "fr.komeon.appli", "nom": "Komeon", "site": "app.komeon.fr", "depart": "/", "liens": "/", "fond": "#fdf9dc", "fondNuit": "#19180c", "icone": "#f8f0b5", "logo": "komeon", "taille": 0.62},
+  {"id": "tourangeaux", "paquet": "fr.lestourangeaux.appli", "nom": "Les Tourangeaux", "site": "lestourangeaux.fr", "depart": "/", "liens": "/", "fond": "#fff7e3", "fondNuit": "#17140c", "icone": "#ffebb6", "logo": "tourangeaux", "taille": 0.58},
+  {"id": "multimotors", "paquet": "fr.multimotors.appli", "nom": "Multi-Motors", "site": "multi-motors.fr", "depart": "/", "liens": "/", "fond": "#ffffff", "fondNuit": "#0e0e10", "icone": "#ffffff", "logo": "multi-motors", "taille": 0.64},
+  {"id": "fixmydrone", "paquet": "fr.fixmydrone.appli", "nom": "FixMyDrone", "site": "fixmydrone.fr", "depart": "/", "liens": "/", "fond": "#ffffff", "fondNuit": "#0e0e10", "icone": "#ffffff", "logo": "fix-my-drone", "taille": 0.6},
+  {"id": "cursorhunter", "paquet": "fr.cursorhunter.appli", "nom": "CursorHunter", "site": "cursorhunter.seeworld.fr", "depart": "/", "liens": "/", "fond": "#f6f4ff", "fondNuit": "#171520", "icone": "#e6e2fe", "logo": "cursorhunter", "taille": 0.58},
+  {"id": "nocturnes", "paquet": "fr.penseesnocturnes.appli", "nom": "Pensées Nocturnes", "site": "xn--penses-nocturnes-eqb.fr", "depart": "/", "liens": "/", "fond": "#fcf2ff", "fondNuit": "#1b141e", "icone": "#f5dcfd", "logo": "nocturne", "taille": 0.54},
+  {"id": "radio", "paquet": "fr.radiodjo.appli", "nom": "Radio De D’JO", "site": "radiodjo.fr", "depart": "/", "liens": "/", "fond": "#fef3ed", "fondNuit": "#1f140e", "icone": "#fedfcd", "logo": "radio", "taille": 0.64}
+]

@@ -1,0 +1,53 @@
+name: Applis Android
+
+# Construit une appli par ligne d'applis/android/applis.json, sans signature : la clé n'est jamais
+# sur GitHub. Les fichiers attendent sur la branche « applis-a-signer », d'où ils sont signés à la main.
+on:
+  push:
+    branches: [main, applis]
+    paths: ['applis/android/**', '.github/workflows/applis-android.yml']
+  workflow_dispatch: {}
+
+concurrency:
+  group: applis-android
+  cancel-in-progress: true
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Vérifier et construire
+        working-directory: applis/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon lintOpenbotsRelease assembleRelease
+
+      - name: Montrer ce que la vérification a trouvé
+        if: always()
+        working-directory: applis/android
+        run: cat app/build/reports/lint-results-openbotsRelease.txt app/build/intermediates/lint_intermediate_text_report/*/*/lint-results-*.txt 2>/dev/null | head -80 || true
+
+      - name: Déposer les applis à signer
+        run: |
+          mkdir depot
+          for f in applis/android/app/build/outputs/apk/*/release/*-unsigned.apk; do
+            cp "$f" "depot/$(basename "$(dirname "$(dirname "$f")")").apk"
+          done
+          git rev-parse HEAD > depot/commit.txt
+          cd depot && git init -q -b applis-a-signer
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Applis à signer ($(cut -c1-7 commit.txt))"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" applis-a-signer
+          ls -la

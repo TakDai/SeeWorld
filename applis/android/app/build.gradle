@@ -1,0 +1,65 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Une appli par ligne d'applis.json : même code, sa propre adresse, ses couleurs et son icône.
+def applis = new groovy.json.JsonSlurper().parse(rootProject.file('applis.json'), 'UTF-8')
+
+android {
+    namespace = 'fr.seeworld.applis'
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 26
+        targetSdk = 36
+        // Android refuse une mise à jour dont le code n'augmente pas.
+        versionCode = 1
+        versionName = '1.0.0'
+    }
+    flavorDimensions = ['appli']
+    productFlavors {
+        applis.each { a ->
+            create(a.id) {
+                dimension = 'appli'
+                applicationId = a.paquet
+                resValue 'string', 'nom', a.nom
+                resValue 'string', 'adresse', "https://${a.site}${a.depart}"
+                resValue 'string', 'fichiers', "${a.paquet}.fichiers"
+                // Lien de confiance entre l'appli et le site : sans lui, la barre d'adresse resterait affichée.
+                resValue 'string', 'liens_de_confiance', '[{\\"relation\\":[\\"delegate_permission/common.handle_all_urls\\"],\\"target\\":{\\"namespace\\":\\"web\\",\\"site\\":\\"https://' + a.site + '\\"}}]'
+                resValue 'color', 'clair', a.fond
+                resValue 'color', 'sombre', a.fondNuit
+                resValue 'color', 'icone_fond', a.icone
+                manifestPlaceholders = [site: a.site, liens: a.liens]
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+    buildFeatures {
+        resValues = true
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    lint {
+        warningsAsErrors = false
+        abortOnError = true
+        disable += ['Typos', 'GradleDependency', 'AndroidGradlePluginVersion', 'OldTargetApi', 'IconXmlAndPng']
+    }
+    // Le bloc des dépendances est chiffré pour Google Play : inutile ici, et il change à chaque construction.
+    dependenciesInfo {
+        includeInApk = false
+    }
+}
+
+dependencies {
+    // Ouvre le site dans Chrome, en plein écran, avec ses notifications (Trusted Web Activity).
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2'
+}
