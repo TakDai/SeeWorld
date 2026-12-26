@@ -67,7 +67,8 @@
 
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
-Options -Indexes +MultiViews
+# MultiViews coupé : il prenait /seeworld/ pour seeworld.css et /oeil/ pour oeil.js
+Options -Indexes -MultiViews
 AddDefaultCharset utf-8
 AddType font/woff2 .woff2
 AddType image/svg+xml .svg
