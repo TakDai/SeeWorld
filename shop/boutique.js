@@ -75,6 +75,11 @@ function ranger(depuis = 0) {
   const ouvert = demande();
   accrocher(pTous, PROJETS.filter((p) => p !== ouvert).map((p, i) => { const v = vitrine(p, i); return { o: piece(p, v), titre: p.nom, detail: PIECES[v[0]].nom + prix(v[0]), href: lien(p), projet: p }; }), depuis);
 }
+const photo = (p) => `${APERCU ? '' : '/'}photos/${p.adresse}.jpg`;
+$('#l-portes').innerHTML = PROJETS.filter((p) => p.photo).map((p) => `<li><a href="${lien(p)}" data-porte="${p.id}"><img src="${photo(p)}" alt="${p.portee}" width="791" height="989" loading="lazy"><b>${p.nom}</b>${PIECES[p.photo[0]].nom}${prix(p.photo[0])}</a></li>`).join('');
+// Ouvrir un projet depuis une photo montre la pièce photographiée
+let parPhoto = null;
+$('#l-portes').addEventListener('click', (e) => { parPhoto = e.target.closest('a')?.dataset.porte || null; }, true);
 const surRail = (p) => pTous.items.find((x) => x.projet === p);
 
 // ------------------------------------------------------------ une pièce
@@ -86,12 +91,22 @@ const deuxFaces = () => ['hauts', 'sweats'].includes(PIECES[choix.piece].rayon) 
 function radios(boite, nom, valeurs, actif, dedans) {
   boite.innerHTML = valeurs.map((v) => `<label><input type="radio" name="${nom}" value="${v}"${v === actif ? ' checked' : ''}><span>${dedans(v)}</span></label>`).join('');
 }
+let portee = false;
+function porter(oui) {
+  const p = choix.projet;
+  portee = Boolean(oui && p.photo);
+  if (portee) { Object.assign(choix, piece(p, p.photo)); options(); $('#photo').src = photo(p); $('#photo').alt = p.portee; }
+  $('#photo').hidden = !portee; $('#retourner').style.visibility = portee ? 'hidden' : '';
+  dessiner();
+}
 function dessiner() {
+  $('#porter').hidden = !choix.projet.photo;
+  $('#porter').textContent = portee ? 'Voir la pièce' : 'Voir porté';
   vue.innerHTML = vetement(choix, 'aria-hidden="true"');
   const dos = choix.face === 'derriere', P = PIECES[choix.piece];
   $('#vue-nom').textContent = `${P.nom} ${choix.projet.nom}, ${COLORIS[choix.coloris].nom.toLowerCase()}${deuxFaces() ? `, vu ${dos ? 'de dos' : 'de face'}. Retourner.` : '.'}`;
   $('#retourner').disabled = !deuxFaces();
-  $('#face').hidden = !deuxFaces();
+  $('#face').hidden = !deuxFaces() || portee;
   $('#face').textContent = dos ? 'Voir devant' : 'Voir le dos';
   $('#p-prix').textContent = euros(P.prix);
   $('#p-visuel').textContent = { logo: 'Le logo, et rien d’autre.', planche: 'Quatre autocollants sur une feuille.' }[choix.modele] || choix.projet[choix.modele];
@@ -118,18 +133,21 @@ function encrier() {
 }
 function prendre(p, v) {
   Object.assign(choix, piece(p, v));
-  options(); dessiner();
+  options(); porter(false);
 }
 function ouvrir(p) {
   $('#p-nom').textContent = p.nom;
   $('#t-collection').textContent = `Tout ${p.nom}`;
   prendre(p, p.vitrine);
+  if (parPhoto === p.id) porter(true);
+  parPhoto = null;
   const c = p.teinte || 'gris', t = p.teinte ? 'teinte' : 'classique';
   accrocher(pCollection, [['tee', 'logo', 'blanc', 'classique'], ['tee', 'bande', c, 'classique'], ['tee', 'dos', 'noir', 'classique'], ['longues', 'bande', 'marine', t], ['sweat', 'logo', 'sable', 'classique'], ['sweat', 'dos', 'gris', 'classique'], ['capuche', 'logo', 'noir', t], ['capuche', 'bande', 'sapin', t], ['casquette', 'logo', 'noir', t], ['tote', 'dos', 'sable', 'classique'], ['mug', 'bande', 'blanc', t], ['stickers', 'planche', 'blanc', 'classique']]
     .map((v) => ({ o: piece(p, v), titre: PIECES[v[0]].nom, detail: MODELES[v[1]] + prix(v[0]), action: () => { prendre(p, v); scrollTo({ top: 0, behavior: calme.matches ? 'auto' : 'smooth' }); pousser(pVue, 40); $('#retourner').focus({ preventScroll: true }); } })));
 }
 $('#choix').addEventListener('change', (e) => {
   const { name, value } = e.target, avant = document.activeElement;
+  if (portee && name !== 'taille') porter(false);
   choix[name] = value;
   if (name === 'piece' || name === 'modele') { options(); const x = $(`#choix input[name="${name}"][value="${value}"]`); if (avant && !avant.isConnected) x?.focus({ preventScroll: true }); }
   if (name === 'coloris') encrier();
@@ -149,6 +167,7 @@ async function retourner() {
 }
 $('#retourner').addEventListener('click', retourner);
 $('#face').addEventListener('click', retourner);
+$('#porter').addEventListener('click', () => porter(!portee));
 $('#retourner').addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') pousser(pVue, e.movementX * 0.5); });
 
 // ------------------------------------------------------------ d'une page à l'autre
@@ -163,6 +182,7 @@ function afficher() {
   const titre = $('#t-portant');
   titre.textContent = p ? 'Les autres projets' : 'La boutique';
   $('#s-portant').hidden = Boolean(p);
+  $('#portes').hidden = Boolean(p);
   document.title = p ? `${p.nom} : t-shirt, sweat et tote bag | Boutique SEEWORLD` : 'La boutique SEEWORLD : t-shirts, sweats et sacs de chaque projet';
   scrollTo(0, 0);
 }

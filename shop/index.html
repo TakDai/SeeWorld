@@ -36,6 +36,7 @@
     <section id="produit" hidden>
       <div class="scene"><div class="barre" aria-hidden="true"></div>
         <button type="button" class="piece-vue" id="retourner"><span class="pend" id="vue"></span><span class="cache" id="vue-nom" aria-live="polite"></span></button>
+        <img id="photo" alt="" width="791" height="989" hidden>
       </div>
       <form class="choix" id="choix">
         <a class="retour" href="/" data-accueil>Tous les projets</a>
@@ -46,7 +47,7 @@
         <div class="deux"><fieldset class="pastilles"><legend>Couleur : <span id="n-coloris"></span></legend><div id="c-coloris"></div></fieldset>
           <fieldset class="pastilles" id="f-encre"><legend>Encre : <span id="n-encre"></span></legend><div id="c-encre"></div></fieldset></div>
         <fieldset id="f-taille"><legend>Taille</legend><div id="c-taille"></div></fieldset>
-        <div class="achat"><strong class="si-ouverte" id="p-prix"></strong><button class="bouton si-ouverte" id="ajouter">Ajouter au panier</button><span class="bientot si-fermee">Bientôt en vente</span><button type="button" class="pilule" id="face"></button></div>
+        <div class="achat"><strong class="si-ouverte" id="p-prix"></strong><button class="bouton si-ouverte" id="ajouter">Ajouter au panier</button><span class="bientot si-fermee">Bientôt en vente</span><button type="button" class="pilule" id="face"></button><button type="button" class="pilule" id="porter" hidden></button></div>
       </form>
     </section>
 
@@ -59,6 +60,12 @@
       <div class="titre"><div><h1 id="t-portant">La boutique</h1><p id="s-portant">Un dessin par projet. <span class="si-fermee">Bientôt en vente.</span><span class="si-ouverte">Imprimé quand tu le commandes.</span></p></div>
         <div class="cote"><div class="rayons" id="rayons" role="radiogroup" aria-label="Rayon"></div><div class="fleches"><button type="button" class="pilule" data-pas="-1" aria-label="Voir avant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pilule" data-pas="1" aria-label="Voir la suite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
       <div class="rail" tabindex="-1"><div class="barre" aria-hidden="true"></div><ul class="cintres"></ul></div>
+    </section>
+
+    <section class="portes" id="portes" aria-labelledby="t-portes">
+      <h2 id="t-portes">Portés</h2>
+      <ul id="l-portes"></ul>
+      <p>Personnes et photos créées par ordinateur, à partir des dessins de la boutique.</p>
     </section>
 
     <section class="savoir" aria-label="Avant de commander">

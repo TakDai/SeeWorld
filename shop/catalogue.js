@@ -17,13 +17,14 @@ export const RAYONS = { selection: 'Sélection', hauts: 'T-shirts', sweats: 'Swe
 export const PORT = 590;
 
 // vitrine : [pièce, modèle, coloris, encre] sur le portant d'accueil. bande et dos : ce que montrent les dessins.
+// photo : la pièce exacte que porte la personne sur photos/<adresse>.jpg.
 export const PROJETS = [
-  { id: 'radio', adresse: 'radio-de-djo', nom: 'Radio De D’JO', teinte: 'peche', vitrine: ['tee', 'dos', 'noir', 'classique'], bande: 'La fréquence, l’aiguille.', dos: 'Un cadran et son aiguille.' },
-  { id: 'nocturne', adresse: 'pensees-nocturnes', nom: 'Pensées Nocturnes', teinte: 'lavande', vitrine: ['capuche', 'dos', 'marine', 'classique'], bande: 'Une nuit après l’autre.', dos: 'La lune, une maison éclairée.' },
+  { id: 'radio', adresse: 'radio-de-djo', nom: 'Radio De D’JO', teinte: 'peche', vitrine: ['tee', 'dos', 'noir', 'classique'], bande: 'La fréquence, l’aiguille.', dos: 'Un cadran et son aiguille.', photo: ['tee', 'dos', 'noir', 'classique'], portee: 'Homme de dos dans un studio de radio, t-shirt noir au cadran blanc' },
+  { id: 'nocturne', adresse: 'pensees-nocturnes', nom: 'Pensées Nocturnes', teinte: 'lavande', vitrine: ['capuche', 'dos', 'marine', 'classique'], bande: 'Une nuit après l’autre.', dos: 'La lune, une maison éclairée.', photo: ['capuche', 'dos', 'marine', 'classique'], portee: 'Femme de dos, sweat à capuche bleu marine, lune et maison blanches' },
   { id: '127il', adresse: '127il', nom: '127IL', teinte: 'rose', vitrine: ['tee', 'dos', 'blanc', 'classique'], bande: 'Le programme, l’émission en cours.', dos: 'Une télé allumée.' },
-  { id: 'openbots', adresse: 'openbots', nom: 'OpenBots', teinte: 'bleu', vitrine: ['sweat', 'dos', 'bleu', 'classique'], bande: 'Le bot, ses serveurs.', dos: 'Douze serveurs autour du bot, un qui appelle.' },
+  { id: 'openbots', adresse: 'openbots', nom: 'OpenBots', teinte: 'bleu', vitrine: ['sweat', 'dos', 'bleu', 'classique'], bande: 'Le bot, ses serveurs.', dos: 'Douze serveurs autour du bot, un qui appelle.', photo: ['sweat', 'logo', 'bleu', 'classique'], portee: 'Homme de face, sweat bleu ciel, logo OpenBots noir sur le cœur' },
   { id: 'tete-de-piaf', adresse: 'tete-de-piaf', nom: 'Tête de Piaf', teinte: 'peche', vitrine: ['tee', 'dos', 'noir', 'teinte'], bande: 'Trois oiseaux en formation.', dos: 'De face, un drone est un oiseau.' },
-  { id: 'tourangeaux', adresse: 'les-tourangeaux', nom: 'Les Tourangeaux', teinte: 'jaune', vitrine: ['tote', 'bande', 'sable', 'classique'], bande: 'Le pont Wilson, la Loire.', dos: 'Le lys, une vague.' },
+  { id: 'tourangeaux', adresse: 'les-tourangeaux', nom: 'Les Tourangeaux', teinte: 'jaune', vitrine: ['tote', 'bande', 'sable', 'classique'], bande: 'Le pont Wilson, la Loire.', dos: 'Le lys, une vague.', photo: ['tote', 'dos', 'sable', 'classique'], portee: 'Femme aux cheveux gris, tote bag écru, fleur de lys et vague noires' },
   { id: 'multi-motors', adresse: 'multi-motors', nom: 'Multi-Motors', teinte: null, vitrine: ['sweat', 'dos', 'gris', 'classique'], bande: 'Petit, moyen, gros.', dos: 'Un moteur, rien d’autre.' },
   { id: 'seeworld', adresse: 'seeworld', nom: 'SEEWORLD', teinte: null, vitrine: ['tee', 'dos', 'blanc', 'classique'], bande: 'L’œil s’ouvre.', dos: 'Un œil, ou le soleil qui se lève.' },
   { id: 'superviseur', adresse: 'superviseur', nom: 'Superviseur', teinte: 'bleu', vitrine: ['longues', 'dos', 'noir', 'teinte'], bande: 'Un serveur qui veille.', dos: 'Un battement, puis le calme.' },
