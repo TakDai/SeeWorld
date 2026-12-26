@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr" data-site="openbots" data-theme="auto" data-vente="fermee">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OpenBots : t-shirt, sweat et tote bag | Boutique SEEWORLD</title>
+  <meta name="description" content="Les vêtements OpenBots : douze serveurs autour du bot, un qui appelle. Sur t-shirt, sweat, casquette, tote bag ou mug. Bientôt en vente.">
+  <link rel="canonical" href="https://shop.seeworld.fr/openbots/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:title" content="OpenBots : t-shirt, sweat et tote bag | Boutique SEEWORLD">
+  <meta property="og:description" content="Les vêtements OpenBots : douze serveurs autour du bot, un qui appelle. Sur t-shirt, sweat, casquette, tote bag ou mug. Bientôt en vente.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Boutique SEEWORLD">
+  <meta property="og:url" content="https://shop.seeworld.fr/openbots/">
+  <meta property="og:image" content="https://shop.seeworld.fr/openbots/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem('seeworld-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="preload" href="/fonts/glacial-indifference-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/seeworld.css?v=20261227">
+  <link rel="stylesheet" href="/boutique.css?v=2">
+  <link rel="stylesheet" href="/saisons.css?v=2">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Boutique OpenBots","url":"https://shop.seeworld.fr/openbots/","inLanguage":"fr-FR","description":"Les vêtements OpenBots : douze serveurs autour du bot, un qui appelle. Sur t-shirt, sweat, casquette, tote bag ou mug. Bientôt en vente.","isPartOf":{"@type":"WebSite","name":"Boutique SEEWORLD","url":"https://shop.seeworld.fr/"}}</script>
+  <script>window.SAISONS = {"scene": ".tete", "sombre": false, "deco": 0, "densite": 0.3, "accroche": [".fleches"], "chapeau": [[".marque svg", 0.5, 0.3, 0.7]]};</script>
+  <script src="/saisons.js?v=3" defer></script>
+</head>
+<body>
+  <a class="saut" href="#page">Aller au contenu</a>
+  <header class="tete">
+    <a class="marque" href="/" data-accueil aria-label="La boutique, tous les projets"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 50C21 18 79 18 96 50C79 82 21 82 4 50ZM9.500 50C25 23 75 23 90.500 50C75 77 25 77 9.500 50Z"/><circle cx="50" cy="50" r="11" fill="currentColor"/></svg><span>Boutique</span></a>
+    <button type="button" class="pilule si-ouverte" id="b-panier">Panier <span id="panier-nb">0</span></button>
+  </header>
+
+  <main id="page">
+    <section id="produit">
+      <div class="scene"><div class="barre" aria-hidden="true"></div>
+        <button type="button" class="piece-vue" id="retourner"><span class="pend" id="vue"></span><span class="cache" id="vue-nom" aria-live="polite"></span></button>
+        <img id="photo" alt="" width="791" height="989" hidden>
+      </div>
+      <form class="choix" id="choix">
+        <a class="retour" href="/" data-accueil>Tous les projets</a>
+        <h1 id="p-nom">OpenBots</h1>
+        <p id="p-visuel">Douze serveurs autour du bot, un qui appelle.</p>
+        <fieldset class="modeles"><legend>Dessin</legend><div id="c-modele"></div></fieldset>
+        <fieldset><legend>Pièce</legend><div id="c-piece"></div></fieldset>
+        <div class="deux"><fieldset class="pastilles"><legend>Couleur : <span id="n-coloris"></span></legend><div id="c-coloris"></div></fieldset>
+          <fieldset class="pastilles" id="f-encre"><legend>Encre : <span id="n-encre"></span></legend><div id="c-encre"></div></fieldset></div>
+        <fieldset id="f-taille"><legend>Taille</legend><div id="c-taille"></div></fieldset>
+        <div class="achat"><strong class="si-ouverte" id="p-prix"></strong><button class="bouton si-ouverte" id="ajouter">Ajouter au panier</button><span class="bientot si-fermee">Bientôt en vente</span><button type="button" class="pilule" id="face"></button><button type="button" class="pilule" id="porter" hidden></button></div>
+      </form>
+    </section>
+
+    <section class="portant" id="collection" aria-labelledby="t-collection" hidden>
+      <div class="titre"><h2 id="t-collection"></h2><div class="fleches"><button type="button" class="pilule" data-pas="-1" aria-label="Voir avant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pilule" data-pas="1" aria-label="Voir la suite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+      <div class="rail" tabindex="-1"><div class="barre" aria-hidden="true"></div><ul class="cintres"></ul></div>
+    </section>
+
+    <section class="portant" id="portant" aria-labelledby="t-portant">
+      <div class="titre"><div><h2 id="t-portant">Les autres projets</h2><p id="s-portant">Un dessin par projet. <span class="si-fermee">Bientôt en vente.</span><span class="si-ouverte">Imprimé quand tu le commandes.</span></p></div>
+        <div class="cote"><div class="rayons" id="rayons" role="radiogroup" aria-label="Rayon"></div><div class="fleches"><button type="button" class="pilule" data-pas="-1" aria-label="Voir avant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pilule" data-pas="1" aria-label="Voir la suite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
+      <div class="rail" tabindex="-1"><div class="barre" aria-hidden="true"></div><ul class="cintres"></ul></div>
+    </section>
+
+    <section class="portes" id="portes" aria-labelledby="t-portes">
+      <h2 id="t-portes">Portés</h2>
+      <ul id="l-portes"></ul>
+      <p>Personnes et photos créées par ordinateur, à partir des dessins de la boutique.</p>
+    </section>
+
+    <section class="savoir" aria-label="Avant de commander">
+      <div><h2>Fabriqué à la demande</h2><p>Rien n'attend dans un carton. Chaque pièce sera imprimée après la commande, puis envoyée chez toi.</p></div>
+      <div><h2>Une seule encre</h2><p>Chaque dessin tient en une encre : noire ou blanche selon le tissu, ou la couleur du projet.</p></div>
+      <div class="si-fermee"><h2>Pas encore ouverte</h2><p>Rien ne s'achète ici pour l'instant. Tu peux déjà décrocher une pièce, la retourner et changer sa couleur.</p></div>
+      <div class="si-ouverte"><h2>14 jours pour changer d'avis</h2><p>La taille ne va pas ? Tu renvoies la pièce non portée et tu es remboursé.</p></div>
+    </section>
+  </main>
+
+  <footer class="bas">
+    <p>Un projet <a href="https://seeworld.fr">SEEWORLD</a></p>
+    <nav aria-label="Pied de page"><a class="si-ouverte" href="https://seeworld.fr/cgv.html">Conditions de vente</a><a href="https://seeworld.fr/mentions-legales.html">Mentions légales</a><a href="mailto:contact@seeworld.fr">Écrire</a></nav>
+  </footer>
+
+  <dialog id="panier" aria-labelledby="t-panier">
+    <div class="panier-tete"><h2 id="t-panier">Ton panier</h2><button type="button" class="pilule" id="fermer">Fermer</button></div>
+    <p id="panier-vide">Il est vide. Décroche quelque chose du portant.</p>
+    <ul id="lignes"></ul>
+    <div id="total" hidden>
+      <dl><div><dt>Articles</dt><dd id="t-articles"></dd></div><div><dt>Livraison en France</dt><dd id="t-port"></dd></div><div class="tout"><dt>Total</dt><dd id="t-total"></dd></div></dl>
+      <button type="button" class="bouton" id="payer">Commander et payer</button>
+      <p id="note" role="status"></p>
+    </div>
+  </dialog>
+
+  <script type="module" src="/boutique.js?v=2"></script>
+</body>
+</html>
