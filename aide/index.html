@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr" data-site="diligence" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aide</title>
+  <meta name="description" content="Une question, un bug ou une idée sur un projet Seeworld : ouvre un ticket, Tom te répond par mail.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>try{const t=localStorage.getItem('seeworld-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="preload" href="/fonts/glacial-indifference-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/seeworld.css?v=20261227">
+  <link rel="stylesheet" href="/projets.css?v=20261229">
+  <link rel="stylesheet" href="/aide/aide.css?v=1">
+  <script src="/projets.js?v=20261229" defer></script>
+  <script src="/aide/aide.js?v=1" defer></script>
+</head>
+<body class="sw">
+<header class="tete"><a class="marque" href="/"><i class="logo" id="logo"></i><span id="nom">Seeworld</span></a><nav aria-label="Navigation"><a class="lien" id="retour" href="/">Retour au site</a></nav></header>
+<main>
+  <section class="vue" id="ouvrir" hidden>
+    <form id="formulaire" novalidate>
+      <h1>On t’écoute.</h1>
+      <p class="chapo">Une question, un bug, une idée&nbsp;? Tom lit tout et te répond par mail.</p>
+      <label id="choix-app" hidden>Pour quel projet&nbsp;?<select name="app"></select></label>
+      <fieldset class="types"><legend class="cache">Ta demande</legend>
+        <label><input type="radio" name="type" value="question" checked><span>Question</span></label>
+        <label><input type="radio" name="type" value="bug"><span>Bug</span></label>
+        <label><input type="radio" name="type" value="idee"><span>Idée</span></label></fieldset>
+      <label>En quelques mots<input name="sujet" maxlength="120" required autocomplete="off"></label>
+      <label><span id="consigne">Raconte</span><textarea name="message" rows="5" maxlength="4000" required></textarea></label>
+      <div class="cote"><label>Ton mail<input name="mail" type="email" maxlength="180" required autocomplete="email"></label>
+        <label>Ton prénom, si tu veux<input name="nom" maxlength="60" autocomplete="given-name"></label></div>
+      <label class="cache" aria-hidden="true">Ne remplis pas ce champ<input name="site" tabindex="-1" autocomplete="off"></label>
+      <p class="faute" role="alert" hidden></p>
+      <div class="actions"><button class="bouton" type="submit">Envoyer</button></div>
+      <p class="note">Ton mail sert seulement à te répondre. Le ticket est effacé un an après sa fermeture. <a href="https://seeworld.fr/mentions-legales.html#aide">Mentions légales</a></p>
+    </form>
+    <div class="ticket" aria-hidden="true">
+      <div class="corps"><p class="genre" data-genre>Question</p><p class="objet" data-objet></p><p class="recit" data-recit></p></div>
+      <div class="souche"><i class="logo" data-logo></i><p><b data-numero>N° à venir</b><span data-date></span></p></div>
+    </div>
+  </section>
+
+  <section class="vue seule" id="recu" hidden>
+    <div><h1 tabindex="-1">C’est envoyé.</h1><p class="chapo">Ta demande porte le numéro <b data-numero></b>. Un mail vient de partir avec le lien pour la suivre&nbsp;: regarde aussi dans tes indésirables.</p>
+      <div class="actions"><a class="bouton" id="vers-suivi" href="#">Voir ma demande</a><a class="bouton second" href="/">Retour au site</a></div></div>
+  </section>
+
+  <section class="vue seule" id="suivi" hidden>
+    <div class="fil"><p class="genre" data-etat></p><h1 data-objet tabindex="-1"></h1><ol id="messages"></ol>
+      <form id="reponse"><label>Ajouter un message<textarea name="message" rows="4" maxlength="4000" required></textarea></label><p class="faute" role="alert" hidden></p>
+        <div class="actions"><button class="bouton" type="submit">Envoyer</button><button class="bouton second" type="button" id="clore">C’est réglé</button></div></form></div>
+  </section>
+
+  <section class="vue seule" id="accord" hidden>
+    <div><h1 tabindex="-1" data-titre>Autoriser cet appareil&nbsp;?</h1><p class="chapo" data-texte></p><p class="code" data-code></p><p class="faute" role="alert" hidden></p><div class="actions"><button class="bouton" type="button" id="autoriser">Autoriser</button></div></div>
+  </section>
+</main>
+<footer class="bas"><p>Un projet <a href="https://seeworld.fr">SEEWORLD</a>.</p><nav aria-label="Informations"><a href="https://seeworld.fr/mentions-legales.html">Mentions légales</a></nav></footer>
+</body>
+</html>

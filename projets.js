@@ -8,11 +8,11 @@
   const ecrire = (v) => { try { v ? localStorage.setItem(CLE, '1') : localStorage.removeItem(CLE); } catch { /* navigation privée */ } };
   let arret = lire() === '1';
   const scenes = [];
-  const sombre = matchMedia('(prefers-color-scheme:dark)');
+  const sombre = matchMedia('(prefers-color-scheme:dark)'), estSombre = () => root.dataset.theme === 'nuit' || (root.dataset.theme !== 'jour' && sombre.matches);
   const couleurs = () => {
     const s = getComputedStyle(root), v = (n) => s.getPropertyValue('--' + n).trim(), c = {};
     for (const n of ['fond', 'bloc', 'touche', 'encre', 'papier', 'discret', 'trait', 'filet', 'erreur', 'succes']) c[n] = v(n);
-    c.accent = v('touche-encre'); c.sombre = sombre.matches; c.police = v('font-glacial');
+    c.accent = v('touche-encre'); c.sombre = estSombre(); c.police = v('font-glacial');
     return c;
   };
   let teintes = null;
@@ -72,6 +72,20 @@
   };
   requestAnimationFrame(boucle);
   sombre.addEventListener('change', theme);
+
+  /* Bouton de thème, ajouté dans l'en-tête de chaque site : automatique, clair, sombre. Le choix est gardé ici ;
+     la petite ligne en haut de chaque page le remet avant l'affichage. */
+  const menu = document.querySelector('.tete nav');
+  if (menu) {
+    const TH = { auto: ['automatique', 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 5.500v13a6.500 6.500 0 0 1 0-13z'], jour: ['clair', 'M12 7.500a4.500 4.500 0 1 0 0 9a4.500 4.500 0 0 0 0-9zM11 2h2v3.200h-2zM11 18.800h2V22h-2zM2 11h3.200v2H2zM18.800 11H22v2h-3.200zM4.200 5.600l1.400-1.400l2.300 2.300l-1.400 1.400zM16.100 17.500l1.400-1.400l2.300 2.300l-1.400 1.400zM5.600 19.800l-1.400-1.400l2.300-2.300l1.400 1.400zM17.500 7.900l-1.400-1.400l2.300-2.300l1.400 1.400z'], nuit: ['sombre', 'M20 14.500A8.500 8.500 0 0 1 9.500 4A8.500 8.500 0 1 0 20 14.500z'] };
+    const b = document.createElement('button'), dire = () => { const [nom, d] = TH[root.dataset.theme] || TH.auto; b.setAttribute('aria-label', 'Thème : ' + nom + '. Changer'); b.title = 'Thème : ' + nom; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="' + d + '"/></svg>'; };
+    b.type = 'button'; b.className = 'theme'; menu.prepend(b); dire();
+    b.addEventListener('click', () => {
+      const n = { auto: 'jour', jour: 'nuit', nuit: 'auto' }[root.dataset.theme] || 'jour'; root.dataset.theme = n;
+      try { n === 'auto' ? localStorage.removeItem('seeworld-theme') : localStorage.setItem('seeworld-theme', n); } catch { /* navigation privée */ }
+      dire(); theme();
+    });
+  }
 
   const bouton = document.querySelector('.pause');
   const montrer = () => {
