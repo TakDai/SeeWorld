@@ -5,6 +5,8 @@ import json, re, html
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 V = '20261226'
+raise SystemExit("Ne pas relancer : les pages des projets ont été refaites à la main depuis le 26/12/2026, et projets/*.html contient\nles anciennes versions. Modifier directement <projet>/index.html.")
+
 SITES = ['diligence', 'tete-de-piaf', 'inskin', 'superviseur', 'steamplus', '127il']
 for n in SITES:
     source = R / 'projets' / f'{n}.html'
