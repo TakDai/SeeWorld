@@ -18,7 +18,7 @@ const PROJECTS = [
     id: "lestourangeaux",
     title: "Les Tourangeaux",
     tag: "Communautés & Web",
-    logo: "assets/logos/lestourangeaux.svg",
+    logo: "assets/logos/lestourangeaux.svg?v=6",
     url: "https://lestourangeaux.fr",
     directLink: true,
     summary: "Site officiel et vitrine interactive de l'association et communauté Les Tourangeaux."
