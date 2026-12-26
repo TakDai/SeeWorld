@@ -1,5 +1,6 @@
-/* L'œil de Seeworld. Sa pupille est la Terre, faite de points ; quand il regarde un projet, il fait le point : un rond
-   s'ouvre dans la Terre et montre le logo, net, à sa taille définitive. Le logo n'est jamais étiré ni recomposé.
+/* L'œil de Seeworld. Sa pupille est la Terre, faite de points ; quand il regarde un projet, la
+   Terre s'efface et le logo paraît sur place, entier, à sa taille définitive. Un logo n'est visible que l'œil ouvert et
+   immobile : dès que l'œil bouge ou cligne, c'est la Terre qu'on voit. Sinon la paupière le coupait et il semblait s'étirer.
    Il fait seul le tour des projets, qui tournent autour de lui ; il suit la souris, et s'arrête sur le projet qu'on lui montre.
    Sa taille vient de la place qui reste entre les deux rangées de projets : sur un écran court, rien ne se touche. */
 (() => {
@@ -16,7 +17,7 @@
   for (let i = 0; i < N; i++) if (parseInt(TERRE[i >> 2], 16) >> (3 - (i & 3)) & 1) { const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), a = i * TOUR; P.push({ X: Math.sin(a) * r, Y: -y, Z: Math.cos(a) * r, x: 0, y: 0, o: 0, h: ((i * 7919) % 997) / 997 }); }
 
   let W = 0, H = 0, k = 5, cx = 0, cy = 0, large = true, image = 0, avant = 0, t = 0, arret = calme, visible = true;
-  let gx = 0, gy = 0, ouvert = 0, tourne = 0.6, elan = 0, vu = -1, veut = -1, net = -1, point = 0, choisi = -1, souris = null, bouge = -1e9, prochain = 1600, cligne = -1e9, suite = null, phase = 0, derive = 1, dedans = false, filtre = '', trait = 0, table = [], A = 1, B = 1, lie = -1, defile = -1e9, titre = [0, 0, 0, 0];
+  let gx = 0, gy = 0, ouvert = 0, tourne = 0.6, elan = 0, vu = -1, veut = -1, net = -1, point = 0, choisi = -1, souris = null, bouge = -1e9, prochain = 1600, cligne = -1e9, phase = 0, derive = 1, dedans = false, filtre = '', trait = 0, table = [], A = 1, B = 1, lie = -1, defile = -1e9, titre = [0, 0, 0, 0];
   const borne = (v, a, b) => Math.min(b, Math.max(a, v));
 
   /* ---------- Logos : le dessin d'origine, en blanc ---------- */
@@ -40,8 +41,8 @@
       const coiffe = window.Saisons && Saisons.chapeau() ? 0.14 : 0, h = main.clientHeight; B = h / 2 - demi - 13;
       const taille = Math.max(150, Math.min(620, innerWidth * 0.38, innerHeight * 0.6, (2 * (B - demi - 14) - h1.offsetHeight - parseFloat(getComputedStyle(h1).marginTop)) / (0.488 + coiffe)));
       cadre.style.width = `${taille.toFixed(1)}px`; main.style.paddingTop = `${(taille * coiffe).toFixed(1)}px`; } else cadre.style.width = main.style.paddingTop = '';
-    const m = (large ? main : cadre).getBoundingClientRect(), c = cadre.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
     if (large !== (toile.parentElement === main)) (large ? main : cadre).prepend(toile);
+    const m = toile.getBoundingClientRect(), c = cadre.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
     W = m.width; H = m.height; toile.width = Math.round(W * dpr); toile.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); k = large ? c.width / 100 : Math.min(c.width / 110, c.height / 72); cx = c.left - m.left + c.width / 2; cy = c.top - m.top + c.height * (large ? 0.5 : 0.6);
     const h = h1.getBoundingClientRect(); titre = [h.left - m.left - cx - 14, h.top - m.top - cy, h.right - m.left - cx + 14, h.bottom - m.top - cy + 8];
     // Le tour des projets : une ellipse aux coins larges, parcourue à pas égaux.
@@ -53,8 +54,7 @@
 
   /* ---------- Regard ---------- */
   function regarder(i, montre) { // montre : le visiteur le désigne, son nom prend une ligne de couleur
-    if (i !== vu) { // Seul, il change de projet derrière la paupière fermée ; sinon il referme le rond et en ouvre un autre.
-      suite = null; if (i >= 0 && vu >= 0 && !montre && !calme && !arret) { cligne = t; suite = () => { veut = net = i; point = 1; }; } else veut = i; if (i >= 0) toile.seul = Math.max(toile.seul || 0, t + 2600); trait = 0; }
+    if (i !== vu) { veut = i; if (i >= 0) toile.seul = Math.max(toile.seul || 0, t + 2600); trait = 0; }
     vu = i; projets.forEach((li, j) => li.classList.toggle('vu', j === i)); scene.classList.toggle('regarde', i >= 0); const li = projets[i]; phrase.textContent = li ? li.querySelector('.dit').textContent : repos;
     scene.classList.toggle('montre', !!(montre && li));
   }
@@ -65,14 +65,17 @@
     if (large && choisi < 0) { if (souris && !oisif) { if (vu >= 0 && !filtre) regarder(-1); prochain = t + 500; } else if (t > prochain) { suivant(); prochain = t + 3300; } }
     if (!large) { if (t - defile < 2600) { // en faisant défiler, l'œil lit la ligne du milieu
       const b = cadre.getBoundingClientRect().bottom, y = b + (innerHeight - b) * 0.36; let m = -1, d = 1e9; projets.forEach((li, i) => { const r = li.getBoundingClientRect(), e = Math.abs(r.top + r.height / 2 - y); if (e < d) { d = e; m = i; } }); if (m !== vu && t - lie > 90) { lie = t; regarder(m, false); } prochain = t + 1200; } else if (t > prochain) { suivant(); prochain = t + 2800; } }
-    // Paupière : elle s'ouvre à l'arrivée, et cligne en changeant de projet.
-    const u = (t - cligne) / 260; if (suite && u > 0.45) { suite(); suite = null; } const bat = u >= 0 && u < 1 ? 1 - Math.sin(u * Math.PI) : 1; ouvert += ((choisi >= 0 ? 1.05 : 1) - ouvert) * (1 - 0.92 ** (dt / 16.7)); toile.lid = ouvert * bat; if (t > (toile.seul || 5200)) { toile.seul = t + 3800 + Math.random() * 4200; if (u > 1) cligne = t; }
-    let bx = 0, by = 0; const li = projets[vu];
+    // Le logo d'abord effacé, puis l'œil va voir ailleurs, puis le nouveau logo paraît.
+    if (net !== veut) { point = net < 0 ? 0 : Math.max(0, point - dt / 150); if (!point) net = veut; }
+    // Paupière : elle s'ouvre à l'arrivée, et cligne quand elle ne montre que la Terre.
+    if (point && t - cligne < 260) cligne = -1e9;
+    const u = (t - cligne) / 260, bat = u >= 0 && u < 1 ? 1 - Math.sin(u * Math.PI) : 1; ouvert += ((choisi >= 0 ? 1.05 : 1) - ouvert) * (1 - 0.92 ** (dt / 16.7)); toile.lid = ouvert * bat; if (t > (toile.seul || 5200)) { toile.seul = t + 3800 + Math.random() * 4200; if (u > 1 && !point) cligne = t; }
+    let bx = 0, by = 0; const li = projets[net >= 0 ? net : veut];
     if (li && large) { bx = li.px + W / 2 - cx; by = li.py + H / 2 - cy; } else if (li) { const r = li.getBoundingClientRect(), c = cadre.getBoundingClientRect(); bx = -60; by = r.top + r.height / 2 - c.top - c.height / 2; } else if (souris && large) { bx = souris[0] - cx; by = souris[1] - cy; } else { bx = Math.sin(t / 1700) * 120; by = Math.cos(t / 2300) * 40; }
     const d = Math.hypot(bx, by) || 1, f = Math.min(1, d / 260), e = 1 - 0.86 ** (dt / 16.7); gx += (bx / d * 20 * f - gx) * e; gy += (by / d * 7 * f - gy) * e;
     elan *= 0.97 ** (dt / 16.7); tourne += dt * (0.00042 + elan); derive += ((dedans || filtre ? 0 : 1) - derive) * 0.04; phase += dt * 0.0000042 * derive; trait += (1 - trait) * (1 - 0.93 ** (dt / 16.7));
     const R = 13.4, co = Math.cos(tourne), si = Math.sin(tourne), ci = Math.cos(0.36), sn = Math.sin(0.36), q = 1 - 0.84 ** (dt / 16.7);
-    if (net !== veut) { point = net < 0 ? 0 : Math.max(0, point - dt / 130); if (!point) net = veut; } else if (net >= 0 && Math.hypot(bx / d * 20 * f - gx, by / d * 7 * f - gy) < 5) point = Math.min(1, point + dt / 380);
+    if (net >= 0 && net === veut && ouvert * bat > 0.97 && Math.hypot(bx / d * 20 * f - gx, by / d * 7 * f - gy) < 0.6) point = Math.min(1, point + dt / 240);
     for (const p of P) { const X = p.X * co + p.Z * si, Z = p.Z * co - p.X * si, z = Z * ci - p.Y * sn; p.x = X * R; p.y = (p.Y * ci + Z * sn) * R; const o = z > 0 ? 0.35 + z * 0.65 : 0; p.o += (o - p.o) * q; }
     ranger();
   }
@@ -88,10 +91,10 @@
     ctx.fillStyle = '#000'; ctx.beginPath(); paupiere(46, 32, 0.1 + 0.9 * o); paupiere(40.5, 27, Math.max(0, o * 1.02 - 0.02)); ctx.fill('evenodd');
     if (o > 0.04) {
       ctx.save(); ctx.beginPath(); paupiere(40.5, 27, o); ctx.clip(); ctx.fillStyle = '#fff'; ctx.fillRect(cx - 41 * k, cy - 28 * k, 82 * k, 56 * k); ctx.fillStyle = '#000'; const x = cx + gx * k, y = cy + gy * k; ctx.beginPath(); ctx.arc(x, y, 15.2 * k, 0, 6.2832); ctx.fill();
-      const rond = net >= 0 && logos[net] ? 15.4 * (1 - (1 - point) ** 3) : 0; // la Terre reste visible autour du rond tant qu'il s'ouvre
+      const vif = net >= 0 && logos[net] ? point : 0, terre = Math.max(0, 1 - vif * 1.8), paru = Math.max(0, vif * 1.8 - 0.8); // la Terre s'efface, puis le logo paraît
       ctx.fillStyle = '#fff'; const r = Math.max(0.75, k * 0.21);
-      for (const [a, b, al] of [[0.05, 0.62, 0.5], [0.62, 2, 1]]) { ctx.globalAlpha = al; ctx.beginPath(); for (const p of P) if (p.o >= a && p.o < b && p.x * p.x + p.y * p.y > rond * rond) { const px = x + p.x * k, py = y + p.y * k; ctx.moveTo(px + r, py); ctx.arc(px, py, r, 0, 6.2832); } ctx.fill(); } ctx.globalAlpha = 1;
-      if (rond > 0) { const c = 20 * k; ctx.beginPath(); ctx.arc(x, y, rond * k, 0, 6.2832); ctx.clip(); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(logos[net], x - c / 2, y - c / 2, c, c); }
+      for (const [a, b, al] of [[0.05, 0.62, 0.5], [0.62, 2, 1]]) { if (!terre) break; ctx.globalAlpha = al * terre; ctx.beginPath(); for (const p of P) if (p.o >= a && p.o < b) { const px = x + p.x * k, py = y + p.y * k; ctx.moveTo(px + r, py); ctx.arc(px, py, r, 0, 6.2832); } ctx.fill(); } ctx.globalAlpha = 1;
+      if (paru > 0) { const c = 20 * k; ctx.globalAlpha = paru; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(logos[net], x - c / 2, y - c / 2, c, c); ctx.globalAlpha = 1; }
       ctx.restore();
     }
   }
