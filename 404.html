@@ -3,51 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Page introuvable — SEEWORLD</title>
+  <title>Page introuvable : SEEWORLD</title>
+  <meta name="description" content="Cette adresse ne mène nulle part. Les projets sont sur seeworld.fr.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <meta name="theme-color" content="#ffffff">
-  <link rel="stylesheet" href="/seeworld.css?v=20261226">
-  <link rel="stylesheet" href="/styles.css?v=20261225">
+  <link rel="preload" href="/fonts/glacial-indifference-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/pages.css?v=20261226c">
 </head>
-<body>
-
-  <!-- ================= EN-TÊTE ================= -->
-  <nav class="topnav" aria-label="Navigation">
-    <a class="site-logo" href="/" aria-label="SEEWORLD — Retour à l'accueil">
-      <img src="/assets/logo-seeworld.svg?v=4" alt="" width="32" height="32">
-      <span class="site-name">SEEWORLD</span>
-    </a>
-    <div class="nav-group">
-      <a class="nav-pill" href="/charte-graphique.html">Charte</a>
-      <a class="nav-pill" href="/mentions-legales.html">Mentions</a>
-    </div>
-  </nav>
-
-  <!-- ================= CONTENU ================= -->
-  <main class="prose-screen">
-    <header class="page-head">
-      <h1 class="page-title">Page introuvable</h1>
-      <p class="page-subtitle">Cette adresse ne mène nulle part. Tous les projets sont sur l'accueil.</p>
-    </header>
-    <p style="text-align:center"><a class="nav-pill" href="/">Voir les projets</a></p>
-  </main>
-
-  <!-- ================= PIED DE PAGE ================= -->
-  <footer class="foot">
-    <div class="foot-brand">
-      <span>SEEWORLD</span>
-      <span class="foot-sep">&bull;</span>
-      <span>&copy; 2026</span>
-    </div>
-    <div class="foot-links">
-      <a href="/charte-graphique.html">Charte graphique</a>
-      <span class="foot-sep">&bull;</span>
-      <a href="/mentions-legales.html">Mentions légales</a>
-    </div>
-  </footer>
-
+<body class="pg">
+<header class="haut"><a href="https://seeworld.fr/" aria-label="Seeworld, accueil"><img src="/assets/logo-seeworld.svg?v=4" alt="" width="46" height="46"><span>Seeworld</span></a><nav aria-label="Navigation"><a href="https://seeworld.fr/charte-graphique.html">Charte</a><a href="https://seeworld.fr/mentions-legales.html">Mentions</a></nav></header>
+<main class="perdu">
+<svg id="oeil" viewBox="0 0 400 196" aria-hidden="true"><defs><clipPath id="blanc"><path d="M16 98C92-6 308-6 384 98 308 202 92 202 16 98Z"/></clipPath></defs><g id="paupiere"><path d="M16 98C92-6 308-6 384 98 308 202 92 202 16 98Z" fill="#fff"/><g clip-path="url(#blanc)"><circle id="pupille" cx="200" cy="98" r="60"/></g><path d="M16 98C92-6 308-6 384 98 308 202 92 202 16 98Z" fill="none" stroke="#000" stroke-width="20" stroke-linejoin="miter"/></g></svg>
+<h1>Rien à voir ici.</h1>
+<p class="chapo">Cette adresse ne mène nulle part.</p>
+<a class="pilule" href="https://seeworld.fr/">Voir les projets</a>
+</main>
+<footer class="pied"><p>Faits à Tours par <a href="https://tom-bigot.fr">Tom Bigot</a>.</p><nav aria-label="Informations"><a href="https://seeworld.fr/">Tous les projets</a></nav></footer>
+<script>
+/* L'œil cherche la page : il regarde ailleurs tout seul, puis suit la souris.
+   L'arrêt choisi sur l'accueil vaut aussi ici. */
+(() => {
+  try { if (localStorage.getItem('sw.anime') === 'non') return; } catch { /* stockage indisponible */ }
+  const p = document.getElementById('pupille'), o = document.getElementById('oeil'), g = document.getElementById('paupiere');
+  let x = 0, y = 0, vx = 0, vy = 0, suivi = 0, prochain = 0, cligne = 2600;
+  addEventListener('pointermove', (e) => { const r = o.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, n = Math.hypot(dx, dy) || 1, k = Math.min(1, n / 260); vx = dx / n * 96 * k; vy = dy / n * 30 * k; suivi = performance.now() + 2500; });
+  const ailleurs = [[-96, 0], [70, -22], [96, 6], [-50, 24], [0, 0], [-84, -14], [40, 26]]; let i = 0;
+  const tour = (t) => {
+    if (t > suivi && t > prochain) { [vx, vy] = ailleurs[i++ % ailleurs.length]; prochain = t + 900 + (i * 733) % 900; }
+    x += (vx - x) * .11; y += (vy - y) * .11;
+    p.setAttribute('cx', 200 + x); p.setAttribute('cy', 98 + y);
+    const c = t - cligne; if (c > 190) cligne = t + 2400 + (i * 517) % 2600;
+    const f = c > 0 && c < 190 ? Math.max(.06, Math.abs(c - 95) / 95) : 1;
+    g.setAttribute('transform', `translate(0 ${98 * (1 - f)}) scale(1 ${f})`);
+    requestAnimationFrame(tour);
+  };
+  requestAnimationFrame(tour);
+})();
+</script>
 </body>
 </html>
