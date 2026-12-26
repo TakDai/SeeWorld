@@ -57,6 +57,13 @@
     addEventListener('scroll', lire, { passive: true }); addEventListener('resize', lire); lire();
     return d;
   };
+  /* crayon(ctx, couleurs) : le trait commun des scènes. Toutes les cartes ont le même contour, tous les mots la même police. */
+  window.crayon = (c, T) => ({
+    carte(x, y, w, h, fond = T.papier, r = 12, tirets) { c.beginPath(); c.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)); if (fond) { c.fillStyle = fond; c.fill(); } c.strokeStyle = T.encre; c.lineWidth = 2.5; if (tirets) c.setLineDash([7, 6]); c.stroke(); c.setLineDash([]); },
+    mot(m, x, y, taille = 20, gras = true, cote = 'left', encre = T.encre, large) { c.fillStyle = encre; c.font = `${gras ? 700 : 400} ${taille}px ${T.police}`; c.textAlign = cote; c.textBaseline = 'middle'; large ? c.fillText(m, x, y, large) : c.fillText(m, x, y); },
+    fil(pts, tirets, epais = 2.5, encre = T.encre) { c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); c.strokeStyle = encre; c.lineWidth = epais; c.lineJoin = c.lineCap = 'round'; if (tirets) c.setLineDash([7, 8]); c.stroke(); c.setLineDash([]); },
+    ondes(x, y, angle, t, R = 90, n = 3) { for (let i = 0; i < n; i++) { const u = (t * .7 + i / n) % 1; c.globalAlpha = Math.sin(u * Math.PI); c.beginPath(); c.arc(x, y, 14 + u * R, angle - .55, angle + .55); c.strokeStyle = T.encre; c.lineWidth = 3; c.lineCap = 'round'; c.stroke(); } c.globalAlpha = 1; },
+  });
   let avant = 0;
   const boucle = (n) => {
     const dt = Math.min(0.05, avant ? (n - avant) / 1000 : 0.016); avant = n;

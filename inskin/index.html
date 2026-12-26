@@ -22,12 +22,12 @@
   <meta name="color-scheme" content="light dark">
   <link rel="preload" href="/fonts/glacial-indifference-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/seeworld.css?v=20261227">
-  <link rel="stylesheet" href="/projets.css?v=20261226">
+  <link rel="stylesheet" href="/projets.css?v=20261228">
   <link rel="stylesheet" href="/saisons.css?v=2">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "name": "Inskin", "url": "https://inskin.seeworld.fr/", "description": "Inskin est une application Android libre pour lire, écrire et suivre les implants NFC : xNT, NExT, xM1 et les autres.", "inLanguage": "fr-FR"}</script>
   <script>window.SAISONS = {"scene": ".une", "sombre": false, "deco": 0, "densite": 0.35, "accroche": [".une .actions .bouton"], "chapeau": [[".marque svg", 0.5, 0.04, 0.8]]};</script>
-  <script src="/saisons.js?v=2" defer></script>
-  <script src="/projets.js?v=20261226" defer></script>
+  <script src="/saisons.js?v=3" defer></script>
+  <script src="/projets.js?v=20261228" defer></script>
 </head>
 <body class="sw">
 <header class="tete"><a class="marque" href="./"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="3.89 3.95 56.22 56.22" fill="none"><path d="M12 40V27a20 20 0 0 1 40 0v10a20 20 0 0 1-9 16.700" stroke="currentColor" stroke-width="3.800" stroke-linecap="round"/><path d="M12.800 48.500A20 20 0 0 0 32 57" stroke="currentColor" stroke-width="3.800" stroke-linecap="round"/><path d="M44.500 40V27a12.500 12.500 0 0 0-25 0v10a12.500 12.500 0 0 0 12.500 12.500" stroke="currentColor" stroke-width="3.800" stroke-linecap="round"/><rect x="27.300" y="21.500" width="9.400" height="21" rx="4.700" fill="currentColor"/></svg><span>Inskin</span></a><nav aria-label="Navigation"><a class="bouton second" href="https://github.com/TakDai/Inskin">Code source</a></nav></header>
@@ -47,20 +47,21 @@
   <p class="aide">Approche le téléphone de la capsule, puis clique pour écrire.</p>
   <button class="pause" type="button"></button>
 </section>
+<section class="duo inverse" id="appli" aria-label="Dans l’appli">
+  <div class="colle"><canvas id="ecran" aria-hidden="true"></canvas></div>
+  <div class="recit">
+    <section class="etape" data-v="0"><h2>Lire</h2><p>Le modèle de l’implant est reconnu, avec sa mémoire et son contenu.</p></section>
+    <section class="etape" data-v="1"><h2>Écrire</h2><p>Un lien, un texte, une carte de visite : tu choisis ce que ta main transmet.</p></section>
+    <section class="etape" data-v="2"><h2>Compter les écritures</h2><p>Une puce s’use quand on écrit dessus. Inskin garde le compte pour toi.</p></section>
+    <section class="etape" data-v="3"><h2>Garder une copie</h2><p>Le contenu s’enregistre et se retrouve dans l’historique.</p></section>
+    <section class="etape" data-v="4"><h2>Émuler</h2><p>Le téléphone se fait passer pour une puce déjà lue.</p></section>
+    <section class="etape" data-v="5"><h2>Enchaîner</h2><p>«&nbsp;Si cet implant est lu, alors ouvre cette appli&nbsp;»&nbsp;: tu relies les actions entre elles.</p></section>
+  </div>
+</section>
 <div class="suite">
   <section class="deux">
     <div class="texte"><h2>La main ouvre l’ordinateur</h2><p>L’implant passe devant un lecteur, l’ordinateur le reconnaît, la session s’ouvre.</p><p>Pas de badge à sortir, pas de mot de passe à taper. La capsule n’a pas de pile : c’est le lecteur qui l’alimente.</p></div>
     <video class="cadre" src="main.webm" poster="main.jpg" width="640" height="360" muted loop playsinline preload="none" aria-label="Une main passe près d’un lecteur et l’ordinateur portable se déverrouille"></video>
-  </section>
-  <section><h2>Dans l’appli</h2>
-    <ul class="liste">
-      <li><h3>Lire</h3><p>Le modèle de l’implant est reconnu, avec sa mémoire et son contenu.</p></li>
-      <li><h3>Écrire</h3><p>Un lien, un texte, une carte de visite : tu choisis ce que ta main transmet.</p></li>
-      <li><h3>Compter les écritures</h3><p>Une puce s’use quand on écrit dessus. Inskin garde le compte pour toi.</p></li>
-      <li><h3>Garder une copie</h3><p>Le contenu s’enregistre et se retrouve dans l’historique.</p></li>
-      <li><h3>Émuler</h3><p>Le téléphone se fait passer pour une puce déjà lue.</p></li>
-      <li><h3>Enchaîner</h3><p>« Si cet implant est lu, alors ouvre cette appli » : tu relies les actions entre elles.</p></li>
-    </ul>
   </section>
   <section class="fin"><h2>Pour quels implants ?</h2><p>Les implants NFC de Dangerous Things : xNT, NExT, xM1, xAC, FlexNT et FlexM1. Les puces 125 kHz, comme le xEM, ne se lisent pas avec un téléphone. Leur prise en charge avec un lecteur Proxmark3 est prévue.</p><p>L’appli est gratuite et son code est ouvert. Elle s’installe hors du Play Store. <span data-version="TakDai/Inskin"></span></p><a class="bouton" href="https://github.com/TakDai/Inskin/releases/latest" data-depot="TakDai/Inskin" data-fichier="\.apk$">Télécharger l’appli</a></section>
 </div>
@@ -141,6 +142,35 @@ const s = scene(toile, (c, l, h, t, dt, T) => {
   c.restore();
 });
 const v = document.querySelector('video'); new IntersectionObserver(([e]) => { e.isIntersecting && !enPause() ? v.play().catch(() => {}) : v.pause(); }, { threshold: .3 }).observe(v);
+
+{ /* Le téléphone reste, son écran et ce qui l'entoure changent avec la fonction */
+const TAU = Math.PI * 2, Si = Math.sin, lisse = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, place = [0, 0, 0], VUES = [[-60, -26, -.05], [-96, 0, 0], [0, 0, 0], [-116, 0, -.03], [-128, 0, .06], [-150, 0, 0]];
+let ici = 0, debut = 0, vue; deroule(document.getElementById('appli'), (d) => { if (d.i !== ici) { ici = d.i; debut = vue?.t || 0; } vue?.repeindre(); });
+vue = scene(document.getElementById('ecran'), (c, l, h, t, dt, T) => {
+  const P = crayon(c, T), k = Math.min(l / 640, h / 580), a = t - debut + (dt ? 0 : 4), on = lisse(a * 2.2);
+  c.translate(l / 2, h / 2); c.scale(k, k); VUES[ici].forEach((v, i) => { place[i] += (v - place[i]) * (dt ? Math.min(1, dt * 5) : 1); });
+  // La capsule : un tube de verre, une bobine, une puce
+  const capsule = (x, y, r = 0, e = 1) => { c.save(); c.translate(x, y); c.rotate(r); c.scale(e, e); P.carte(-92, -21, 184, 42, T.papier, 21); for (let i = 0; i < 13; i++) P.fil([[-58 + i * 7.4, -13], [-62 + i * 7.4, 13]], false, 3); P.carte(48, -9, 24, 18, T.touche, 3); c.restore(); };
+  c.globalAlpha = on;
+  if (ici === 0) { P.fil(Array.from({ length: 41 }, (_, i) => [-300 + i * 15, 196 - 26 * Si(i / 40 * Math.PI)]), true, 3, T.trait); capsule(128, 226, -.04); }
+  if (ici === 1) { const n = Math.floor(lisse((a - .8) / 2.6) * 40); capsule(168, 158); for (let i = 0; i < 40; i++) P.carte(80 + (i % 8) * 23, -76 + Math.floor(i / 8) * 34, 17, 26, i < n ? T.touche : T.papier, 4); P.mot('Mémoire', 80, -106, 21); P.fil([[34, 158], [66, 158]], true, 3); }
+  if (ici === 3) for (let i = 0; i < 3; i++) { const u = (a * .4 + i / 3) % 1, x = 160 - lisse(u) * 200; c.globalAlpha = on * Si(u * Math.PI); P.carte(x, -150 + i * 100, 150, 74, T.touche, 10); P.fil([[x + 20, -124 + i * 100], [x + 112, -124 + i * 100]], false, 4, '#000'); P.fil([[x + 20, -104 + i * 100], [x + 78, -104 + i * 100]], false, 4, '#000'); c.globalAlpha = on; }
+  if (ici === 4) { const vu = a % 4 > 1.7; P.carte(126, -112, 180, 224, T.papier, 22); c.beginPath(); c.arc(216, -26, 52, 0, TAU); c.fillStyle = vu ? T.touche : T.fond; c.fill(); c.strokeStyle = T.encre; c.lineWidth = 3; c.setLineDash(vu ? [] : [8, 7]); c.stroke(); c.setLineDash([]); P.carte(194, -30, 44, 34, vu ? '#000' : T.encre, 6); c.beginPath(); c.arc(vu ? 202 : 216, -32, 14, Math.PI, 0); c.strokeStyle = vu ? '#000' : T.encre; c.lineWidth = 6; c.stroke(); P.mot(vu ? 'Ouvert' : 'Lecteur', 216, 68, 22, true, 'center'); P.ondes(18, -30, 0, t, 88); }
+  if (ici === 5) { P.carte(6, -170, 290, 118, T.papier, 14); P.mot('Si', 28, -140, 19, false, 'left', T.discret); P.mot('cet implant est lu', 28, -106, 24); capsule(238, -140, 0, .42); const f = lisse((a % 4 - .6) / .8); P.fil([[150, -48], [150, -48 + 94 * f]], false, 4); if (f > .9) { c.beginPath(); c.moveTo(139, 38); c.lineTo(161, 38); c.lineTo(150, 54); c.closePath(); c.fillStyle = T.encre; c.fill(); } c.globalAlpha = on * (.3 + .7 * f); P.carte(6, 58, 290, 118, T.touche, 14); P.mot('Alors', 28, 88, 19, false, 'left', '#000'); P.mot('ouvre cette appli', 28, 122, 24, true, 'left', '#000'); }
+  c.globalAlpha = 1;
+  // Le téléphone
+  c.save(); c.translate(place[0], place[1] + Si(t * 1.2) * 4); c.rotate(place[2]); P.carte(-128, -248, 256, 496, T.encre, 38); P.carte(-116, -236, 232, 472, T.fond, 28); P.carte(-28, -224, 56, 14, T.encre, 7); c.beginPath(); c.roundRect(-114, -234, 228, 468, 27); c.clip(); c.globalAlpha = on;
+  const ligne = (m, v, y) => { P.mot(m, -94, y, 17, false, 'left', T.discret); P.mot(v, -94, y + 25, 22); P.fil([[-94, y + 48], [94, y + 48]], true, 2, T.trait); };
+  if (ici === 0) { P.mot('NExT', -94, -162, 34); ligne('Puce', 'NTAG216', -108); ligne('Mémoire', '888 octets', -24); ligne('Contenu', 'tom-bigot.fr', 60); P.carte(-94, 146, 188, 50, T.touche, 14); P.mot('Relire', 0, 172, 21, true, 'center', '#000'); }
+  if (ici === 1) { const m = 'https://tom-bigot.fr', n = Math.min(m.length, Math.floor(a * 14)), fait = a > 3.6; P.mot('Écrire', -94, -162, 34); P.mot('Lien', -94, -108, 17, false, 'left', T.discret); P.carte(-100, -88, 200, 54, T.papier, 8); P.mot(m.slice(0, n) + (t % 1 < .5 && !fait ? '|' : ''), -88, -60, 18, false, 'left', T.encre, 178); ['Lien', 'Texte', 'Contact'].forEach((q, i) => { P.carte(-100, -8 + i * 46, 200, 38, i ? null : T.touche, 10, !!i); P.mot(q, -84, 12 + i * 46, 18, !i, 'left', i ? T.encre : '#000'); }); P.carte(-94, 146, 188, 50, fait ? T.encre : T.touche, 14); P.mot(fait ? 'Écrit' : 'Écrire', 0, 172, 21, true, 'center', fait ? T.fond : '#000'); }
+  if (ici === 2) { const q = a / 1.5, n = 41 + Math.floor(q), f = q % 1; P.mot('Écritures', 0, -152, 24, true, 'center'); c.save(); c.translate(0, -34 - 12 * Si(Math.min(1, f * 3) * Math.PI)); P.mot(n, 0, 0, 108, true, 'center'); c.restore(); for (let i = 0; i < 40; i++) { c.beginPath(); c.arc(-90 + (i % 10) * 20, 74 + Math.floor(i / 10) * 24, 6.5, 0, TAU); c.fillStyle = i < n % 40 ? T.touche : T.papier; c.fill(); c.strokeStyle = T.encre; c.lineWidth = 2; c.stroke(); } }
+  if (ici === 3) { P.mot('Historique', -94, -162, 30); [['Aujourd’hui', 'tom-bigot.fr'], ['12 décembre', 'Carte de visite'], ['3 novembre', 'Un texte'], ['20 octobre', 'Un lien']].forEach(([j, m], i) => { const y = -112 + i * 78; P.carte(-100, y, 200, 66, i ? T.papier : T.touche, 10); P.mot(j, -84, y + 20, 15, false, 'left', i ? T.discret : '#000'); P.mot(m, -84, y + 44, 20, true, 'left', i ? T.encre : '#000'); }); }
+  if (ici === 4) { P.mot('Émuler', 0, -152, 30, true, 'center'); capsule(0, -44, 0, .92); for (let i = 0; i < 2; i++) { const u = (t * .6 + i / 2) % 1; c.globalAlpha = on * (1 - u); c.beginPath(); c.arc(0, -44, 60 + u * 60, 0, TAU); c.strokeStyle = T.encre; c.lineWidth = 3; c.stroke(); } c.globalAlpha = on; P.mot('Le téléphone', 0, 86, 21, false, 'center'); P.mot('répond à sa place', 0, 114, 21, false, 'center'); }
+  if (ici === 5) { const f = lisse((a % 4 - 1.5) / .5); P.mot('Enchaîner', -94, -162, 28); for (let i = 0; i < 9; i++) P.carte(-92 + (i % 3) * 66, -118 + Math.floor(i / 3) * 66, 52, 52, i === 4 ? T.touche : T.papier, 14); if (f > 0) { const w = 52 + f * 180, H = 52 + f * 420; c.globalAlpha = on; P.carte(-w / 2, -26 * (1 - f) - H / 2 + (1 - f) * 0, w, H, T.touche, 14 + 14 * f); if (f > .6) P.mot('Ouverte', 0, 0, 30, true, 'center', '#000'); } }
+  c.restore(); c.globalAlpha = 1;
+  if (ici === 0) P.ondes(place[0] + 96, 146, .95, t, 62);
+});
+}
 </script>
 <footer class="bas"><p>Un projet <a href="https://seeworld.fr">SEEWORLD</a>, fait à Tours par <a href="https://tom-bigot.fr">Tom Bigot</a>.</p><nav aria-label="Informations"><a href="https://seeworld.fr/mentions-legales.html">Mentions légales</a><a href="mailto:contact@tom-bigot.fr">Contact</a></nav></footer>
 </body>

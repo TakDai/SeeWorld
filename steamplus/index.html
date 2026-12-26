@@ -22,12 +22,12 @@
   <meta name="color-scheme" content="light dark">
   <link rel="preload" href="/fonts/glacial-indifference-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/seeworld.css?v=20261227">
-  <link rel="stylesheet" href="/projets.css?v=20261226">
+  <link rel="stylesheet" href="/projets.css?v=20261228">
   <link rel="stylesheet" href="/saisons.css?v=2">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, Linux", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "name": "SteamPlus", "url": "https://steamplus.seeworld.fr/", "description": "SteamPlus trie ta bibliothèque Steam de A à Z, repère les jeux offerts, suit les prix de ta liste de souhaits et tire au sort le jeu de ce soir. Gratuit, pour Windows et Linux.", "inLanguage": "fr-FR"}</script>
   <script>window.SAISONS = {"scene": ".une", "sombre": false, "deco": 0, "densite": 0.4, "accroche": [".une .actions .bouton"], "chapeau": [[".marque svg", 0.5, 0.06, 0.8]]};</script>
-  <script src="/saisons.js?v=2" defer></script>
-  <script src="/projets.js?v=20261226" defer></script>
+  <script src="/saisons.js?v=3" defer></script>
+  <script src="/projets.js?v=20261228" defer></script>
 </head>
 <body class="sw">
 <header class="tete"><a class="marque" href="./"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="6.21 6.21 51.70 51.70" fill="none"><path d="M 11 40 A 21 21 0 1 1 51 31" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" /><circle cx="36" cy="24" r="6.5" stroke="currentColor" stroke-width="3.2" /><circle cx="36" cy="24" r="2.2" fill="currentColor" /><circle cx="22" cy="39" r="4.8" stroke="currentColor" stroke-width="3" /><line x1="31.5" y1="29" x2="25.5" y2="35.5" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" /><line x1="48" y1="40" x2="48" y2="54" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" /><line x1="41" y1="47" x2="55" y2="47" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" /></svg><span>SteamPlus</span></a><nav aria-label="Navigation"><a class="bouton" href="#telecharger">Télécharger</a></nav></header>
@@ -48,17 +48,18 @@
   <div class="titre"><h1>À quoi on joue ce soir ?</h1><p class="chapo" id="reponse" aria-live="polite">SteamPlus range ta bibliothèque Steam et t’aide à choisir.</p><div class="actions"><button class="bouton" type="button" id="tirer">Tirer au sort</button><button class="bouton second" type="button" id="trier">Trier de A à Z</button></div></div>
   <button class="pause" type="button"></button>
 </section>
+<section class="duo" id="fonctions">
+  <div class="colle"><canvas id="boites" aria-hidden="true"></canvas></div>
+  <div class="recit">
+    <section class="etape" data-v="0"><h2>Ta bibliothèque, enfin rangée</h2><p>Tes jeux sont classés de A à Z dans Steam même. Les démos ont leur catégorie, ou disparaissent.</p></section>
+    <section class="etape" data-v="1"><h2>Tout remettre comme avant</h2><p>Une sauvegarde est faite avant chaque changement. Un clic suffit pour revenir en arrière.</p></section>
+    <section class="etape" data-v="2"><h2>Les jeux offerts</h2><p>Les promotions à –100&nbsp;% et les distributions du moment sont réunies sur une page.</p></section>
+    <section class="etape" data-v="3"><h2>Acheter au bon moment</h2><p>Chaque jeu de ta liste de souhaits est comparé à son prix le plus bas.</p></section>
+    <section class="etape" data-v="4"><h2>Où passe ton temps</h2><p>Heures jouées, jeux jamais lancés, prix à l’heure : tu tries et tu exportes.</p></section>
+    <section class="etape" data-v="5"><h2>Te connecter simplement</h2><p>Tu scannes un QR code avec l’appli Steam. Aucune clé à chercher.</p></section>
+  </div>
+</section>
 <div class="suite">
-  <section><h2>Ta bibliothèque, enfin rangée</h2>
-    <ul class="liste">
-      <li><h3>Trier</h3><p>Tes jeux sont classés de A à Z dans Steam même. Les démos ont leur catégorie, ou disparaissent.</p></li>
-      <li><h3>Revenir en arrière</h3><p>Une sauvegarde est faite avant chaque changement. Un clic remet tout comme avant.</p></li>
-      <li><h3>Profiter des jeux offerts</h3><p>Les promotions à –100 % et les distributions du moment sont réunies sur une page.</p></li>
-      <li><h3>Acheter au bon moment</h3><p>Chaque jeu de ta liste de souhaits est comparé à son prix le plus bas.</p></li>
-      <li><h3>Voir où passe ton temps</h3><p>Heures jouées, jeux jamais lancés, prix à l’heure : tu tries et tu exportes.</p></li>
-      <li><h3>Te connecter simplement</h3><p>Tu scannes un QR code avec l’appli Steam. Aucune clé à chercher.</p></li>
-    </ul>
-  </section>
   <section class="deux">
     <div class="texte"><h2>Un bon jeu coûte combien ?</h2><p>SteamPlus divise le prix de chaque jeu par le temps que tu y as passé. Le plus cher n’est pas toujours celui qu’on croit.</p></div>
     <div class="calcul"><label>Prix payé <b id="vp"></b><input type="range" id="prix" min="1" max="80" value="30"></label><label>Temps de jeu <b id="vh"></b><input type="range" id="heures" min="1" max="200" value="24"></label><output id="cout" for="prix heures"></output></div>
@@ -121,6 +122,42 @@ const s = scene(toile, (c, l, h, t, dt, T) => {
     if (e > .45) { c.globalAlpha = (e - .45) / .55; c.translate(-lw / 2, -lh / 2); motif(c, j.motif, lw, lh, T, k, f); c.fillStyle = f; c.fillRect(0, lh * .76, lw, lh * .3); c.fillStyle = k; c.textAlign = 'left'; c.font = `700 ${CW * .125}px ${T.police}`; c.fillText(j.nom, CW * .09, lh * .87, lw * .84); c.font = `400 ${CW * .072}px ${T.police}`; c.fillText('Jamais lancé', CW * .09, lh * .945); }
     c.restore();
   }
+});
+/* Les mêmes boîtes racontent la suite : rangées, remises en vrac, offertes, posées sur une courbe de prix, dressées en
+   barres, puis assemblées en QR code (décoratif : il ne contient rien). Chaque vue donne une place à chaque boîte. */
+const VRAC = melange().map((j) => j.i), LARG = jeux.map((j) => j.l * 260), HEURES = [212, 148, 120, 97, 74, 61, 52, 43, 36, 30, 25, 21, 17, 14, 11, 8, 6, 4, 2.5, 1, 0, 0, 0, 0, 0, 0], rangHeures = [...VRAC].reverse();
+const etagere2 = (ordre) => { const r = []; let x = -300, y = -40; ordre.forEach((i, n) => { if (n === 13) { x = -300; y = 210; } r[i] = [x + LARG[i] / 2, y - jeux[i].h * 96, LARG[i] - 3, jeux[i].h * 192, 0, 1]; x += LARG[i] + (600 - ordre.slice(n < 13 ? 0 : 13, n < 13 ? 13 : 26).reduce((a, k) => a + LARG[k], 0)) / 12.99; }); return r; };
+const prix = (n) => 30 - 5 * Math.sin(n * .55) - (n > 14 && n < 18 ? 14 : 0) - (n % 7 === 6 ? 6 : 0), OFFERTS = [3, 11, 16, 21, 7], VUES = [
+  etagere2(jeux.map((j) => j.i)), etagere2(VRAC),
+  jeux.map((j) => { const k = OFFERTS.indexOf(j.i); return k < 0 ? [-300 + j.i * 24, 232, 20, 34, 0, .28] : [(k - 2) * 118, -30 + Math.abs(k - 2) * 26, 108, 150, (k - 2) * .07, 1]; }),
+  jeux.map((j) => [-290 + j.i * 23.2, 190 - prix(j.i) * 11, 17, 17, 0, 1]),
+  jeux.map((j) => { const n = rangHeures.indexOf(j.i), H = Math.max(6, HEURES[n] * 1.75); return [-300 + n * 24, 200 - H / 2, 19, H, 0, 1]; }),
+  jeux.map((j) => { const k = j.i % 25; return [(k % 5 - 2) * 84, (Math.floor(k / 5) - 2) * 84, 84.5, 84.5, 0, 1]; }),
+];
+const places = jeux.map((j) => [...VUES[1][j.i]]); let vue = 0, arrivee = 0, module = [];
+{ const R = alea(913); for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { const f = (a, b) => { const u = x - a, v = y - b; return u >= 0 && u < 7 && v >= 0 && v < 7 ? (u === 0 || u === 6 || v === 0 || v === 6 || (u > 1 && u < 5 && v > 1 && v < 5)) : null; }, z = f(0, 0) ?? f(14, 0) ?? f(0, 14), bord = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12); if (z ?? (!bord && R() > .52)) module.push([x, y]); } }
+const recit = deroule($('fonctions'), (d) => { if (d.i !== vue) { vue = d.i; arrivee = b?.t || 0; } b?.repeindre(); });
+var b = scene($('boites'), (c, l, h, t, dt, T) => {
+  const k = Math.min(l / 660, h / 560), P = crayon(c, T), age = t - arrivee, V = VUES[vue === 0 && age < .7 && dt ? 1 : vue], tons = [[T.touche, '#000'], [T.papier, T.encre], [T.encre, T.papier], [T.bloc, T.encre]];
+  c.translate(l / 2, h / 2); c.scale(k, k);
+  jeux.forEach((j) => { const p = places[j.i], v = dt ? 1 - Math.exp(-dt * (4.6 + (j.i * 7 % 11) * .45)) : 1; for (let q = 0; q < 6; q++) p[q] += (V[j.i][q] - p[q]) * v; });
+  const pret = Math.min(1, Math.max(0, (age - .7) * 1.6)) || (dt ? 0 : 1), qr = vue === 5 ? pret : 0;
+  if (vue < 2) for (const y of [-40, 210]) { c.fillStyle = T.encre; c.fillRect(-316, y + 1, 632, 3); }
+  if (vue === 3) { c.globalAlpha = pret; P.fil([[-306, 200], [306, 200]], true, 2, T.trait); P.fil(jeux.map((j) => [places[j.i][0], places[j.i][1]]), false, 2.5); c.globalAlpha = 1; }
+  if (vue === 4) { c.fillStyle = T.encre; c.fillRect(-316, 201, 632, 3); }
+  for (const j of [...jeux].sort((a, q) => (vue === 2 ? OFFERTS.includes(a.i) - OFFERTS.includes(q.i) : 0))) {
+    const [x, y, w, H, r, a] = places[j.i], bas = vue === 3 && j.i === 15, [f, e] = vue === 3 ? [bas ? T.touche : T.papier, T.encre] : vue === 4 ? [HEURES[rangHeures.indexOf(j.i)] ? tons[j.ton][0] : T.fond, T.encre] : tons[j.ton];
+    c.save(); c.globalAlpha = a * (1 - qr); c.translate(x, y + (vue === 2 && a > .8 ? S(t * 1.6 + x) * 4 : 0)); c.rotate(r); c.beginPath(); c.roundRect(-w / 2, -H / 2, w, H, Math.min(5, w / 3)); c.fillStyle = f; c.fill(); c.strokeStyle = T.encre; c.lineWidth = 2; c.stroke();
+    if (vue < 2 && H > 90 && w > 12) { c.fillStyle = e; c.fillRect(-w / 2 + 5, -H / 2 + 10, w - 10, 3); c.fillRect(-w / 2 + 5, H / 2 - 14, w - 10, 3); c.rotate(-PI / 2); P.mot(j.nom, -H / 2 + 22, 1, Math.min(18, w * .52), true, 'left', e, H - 42); }
+    if (vue === 2 && w > 80) { c.save(); c.beginPath(); c.roundRect(-w / 2, -H / 2, w, H, 5); c.clip(); c.translate(-w / 2, -H / 2); motif(c, j.motif, w, H, T, e, f); c.fillStyle = f; c.fillRect(0, H * .76, w, H); P.mot(j.nom, w * .09, H * .88, 17, true, 'left', e, w * .82); c.restore(); c.globalAlpha = pret; P.carte(-46, H / 2 + 12, 92, 32, T.touche, 8); P.mot('–100 %', 0, H / 2 + 29, 18, true, 'center', '#000'); }
+    c.restore();
+  }
+  c.globalAlpha = pret;
+  if (vue === 3) { const p = places[15]; P.fil([[p[0], p[1] + 12], [p[0], 200]], true, 2.5); P.carte(p[0] - 92, 214, 184, 42, T.touche, 10); P.mot('Le plus bas : 7,49 €', p[0], 236, 18, true, 'center', '#000'); P.mot('29,99 €', -306, places[0][1] - 34, 20); P.mot('Un an de prix', 306, 226, 18, false, 'right', T.discret); }
+  if (vue === 4) { P.mot('212 h', places[rangHeures[0]][0] - 10, places[rangHeures[0]][1] - places[rangHeures[0]][3] / 2 - 20, 22); P.mot('Jamais lancés', 306, 228, 18, true, 'right'); P.fil([[172, 214], [306, 214]], false, 2.5); }
+  if (vue === 1) P.mot('Remis comme le 12 décembre', 0, 250, 20, false, 'center', T.discret);
+  if (qr) { c.globalAlpha = qr; P.carte(-226, -226, 452, 452, '#fff', 14); c.fillStyle = '#000'; for (const [x, y] of module) c.fillRect(-210 + x * 20, -210 + y * 20, 20.4, 20.4); const y = S(t * 1.5) * 200; c.fillStyle = T.touche; c.globalAlpha = .75 * qr; c.fillRect(-240, y - 4, 480, 8); }
+  c.globalAlpha = 1;
 });
 const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
 const calculer = () => { const p = +$('prix').value, h = +$('heures').value; $('vp').textContent = p + ' €'; $('vh').textContent = h + ' h'; $('cout').textContent = euro.format(p / h) + ' de l’heure'; };
