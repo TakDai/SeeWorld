@@ -1,0 +1,49 @@
+/* Aide : le ticket se remplit pendant qu'on écrit, puis se détache le long du pointillé. */
+/* seeworld.fr n'a pas de teinte : gris clair, pour que le texte noir se lise sur les boutons */
+html[data-site=""]{--touche:#dcdce0;--touche-encre:var(--encre)}
+.vue{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center;max-width:1240px;min-height:calc(100svh - 74px);margin:0 auto;padding:96px clamp(16px,3.2vw,44px) 48px}
+.vue.seule{grid-template-columns:minmax(0,720px)}
+.sw h1{font-size:clamp(36px,4.6vw,62px)}
+form{display:grid;gap:16px}
+form .chapo{margin:-6px 0 4px}
+form label{display:grid;gap:6px;font-weight:700}
+input:not([type=radio]),textarea,select{width:100%;min-height:48px;padding:11px 14px;border:2px solid var(--trait);border-radius:8px;background:var(--papier);color:var(--encre);font:400 17px/1.4 var(--font-glacial)}
+textarea{resize:vertical;min-height:120px}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--encre);outline-offset:1px;border-color:var(--encre)}
+[aria-invalid=true]{border-color:var(--erreur)!important}
+.cote{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0}
+.types label{position:relative;display:inline-flex}
+.types input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.types span{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px dashed var(--trait);border-radius:15px}
+.types label:hover span{border-style:solid}
+.types input:checked+span{border:2px solid var(--encre)}
+.types input:focus-visible+span{outline:3px solid var(--encre);outline-offset:3px}
+.faute{color:var(--erreur);font-weight:700}
+.genre{font-weight:700;color:var(--touche-encre)}
+.ticket{position:relative;rotate:-1.6deg;width:min(420px,100%);justify-self:center;color:var(--encre)}
+.ticket>div{position:relative;background:var(--papier);border:2.500px solid var(--encre)}
+.corps{display:flex;flex-direction:column;min-height:300px;padding:28px 28px 34px;border-bottom:0!important;border-radius:14px 14px 0 0}
+.corps .genre{align-self:flex-start;padding:4px 14px;border-radius:8px;background:var(--touche);color:#000}
+.objet{margin:16px 0 10px!important;font:700 28px/1.12 var(--font-glacial);overflow-wrap:anywhere}
+.objet:empty::before{content:"Ton titre";opacity:.35}
+.recit{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden;font-size:17px;line-height:1.5;color:var(--discret);white-space:pre-line;overflow-wrap:anywhere}
+.recit:empty::before{content:"Ton message";opacity:.6}
+.souche{display:flex;align-items:center;gap:16px;padding:22px 28px;border-top:2.500px dashed var(--encre)!important;border-radius:0 0 14px 14px;transition:translate .7s cubic-bezier(.3,0,.2,1),rotate .7s cubic-bezier(.3,0,.2,1)}
+/* Le logo prend l'encre du thème : il sert de pochoir */
+.logo{display:block;flex:none;width:32px;height:32px;background:currentColor;-webkit-mask:var(--dessin) center/contain no-repeat;mask:var(--dessin) center/contain no-repeat}
+.souche .logo{width:44px;height:44px}
+.souche p{display:grid;font-size:16px;color:var(--discret)}
+.souche b{font-size:21px;color:var(--encre);font-variant-numeric:tabular-nums}
+.detache .souche{translate:26px 34px;rotate:7deg}
+#messages{list-style:none;margin:28px 0;padding:0;display:grid;gap:12px}
+#messages li{max-width:88%;padding:14px 18px;border-radius:12px;background:var(--papier);white-space:pre-line;overflow-wrap:anywhere;line-height:1.5}
+#messages li.equipe{justify-self:end;background:var(--bloc)}
+#messages small{display:block;margin-bottom:4px;font-size:15px;color:var(--discret)}
+.fil h1{margin-top:6px}
+.code{margin:20px 0 24px!important;font:700 clamp(44px,7vw,76px)/1 var(--font-glacial);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.sw .note a{color:inherit}
+@media (max-width:860px){.vue{grid-template-columns:minmax(0,1fr);align-items:start;min-height:0}.ticket{display:none}.cote{grid-template-columns:1fr}.tete #retour{display:none}}
+@media (prefers-reduced-motion:reduce){.souche{transition:none}}
+.seule .actions{margin-top:26px}
+.fil .actions{margin-top:0}

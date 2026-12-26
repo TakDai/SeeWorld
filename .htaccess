@@ -21,6 +21,13 @@
   RewriteCond %{DOCUMENT_ROOT}/%1/index.html !-f
   RewriteRule ^(?!\.well-known/) https://tom-bigot.fr/projets/%1/ [R=302,L]
 
+  # Aide : la même page partout, elle prend les couleurs du site d'où l'on vient
+  RewriteCond %{HTTP_HOST} ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il)\.seeworld\.fr$ [NC]
+  RewriteRule ^aide$ /aide/ [R=301,L]
+  RewriteRule ^aide/$ /aide/index.html [END]
+  RewriteRule ^aide/(?:api\.php|aide\.css|aide\.js|favicon\.svg|index\.html)$ - [END]
+  RewriteRule ^aide/ - [R=404,L]
+
   # Accueil du projet
   RewriteCond %{HTTP_HOST} ^(diligence|tete-de-piaf|inskin|superviseur|steamplus|127il)\.seeworld\.fr$ [NC]
   RewriteRule ^(?:index\.html)?$ /%1/index.html [END]

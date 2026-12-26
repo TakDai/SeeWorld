@@ -7,7 +7,11 @@ body.sw{margin:0;min-height:100vh;min-height:100svh;overflow-x:clip}
 .tete{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,3.2vw,44px)}
 .marque{display:flex;align-items:center;gap:12px;min-height:40px;font:700 15px/1 var(--font-glacial);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
 .marque svg,.marque img{width:32px;height:32px;flex:none}
-.tete nav{display:flex;gap:8px}
+.tete nav{display:flex;align-items:center;gap:8px}
+.tete nav a.lien{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:2px dashed transparent;border-radius:15px;font:700 15px/1.2 var(--font-glacial);text-decoration:none}
+.tete nav a.lien:hover,.theme:hover{border-color:var(--trait)}
+.theme{display:grid;place-items:center;width:42px;height:40px;padding:0;border:2px dashed transparent;border-radius:15px;background:transparent;color:inherit;cursor:pointer}
+.theme svg{width:21px;height:21px;fill:currentColor}
 .sw a.bouton,.sw button.bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 22px;border:2px solid var(--touche);border-radius:15px;background:var(--touche);color:#000;font:700 16px/1.2 var(--font-glacial);text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s}
 .sw .bouton:hover{border-color:var(--encre)}
 .sw .bouton:active{transform:translateY(1px)}
