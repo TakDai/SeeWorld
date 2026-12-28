@@ -172,8 +172,8 @@
 
   const SETS = {
     // light : couleurs plus profondes, sinon les gerbes disparaissent sur le fond clair
-    '14-juillet': { kind: 'fireworks', colors: ['#4f6fd0', '#f4f1ea', '#e05a5a', '#89a6e6', '#f0a0a0'], light: ['#2f4fb0', '#c23b3b', '#4566c8', '#d9534f', '#9aa3b5'] },
-    'nouvel-an': { kind: 'fireworks', colors: ['#e8c56a', '#f4e3b0', '#c4b1e6', '#ffffff'], light: ['#b8892a', '#8a6a1e', '#7f63b8', '#c49a3a'] },
+    '14-juillet': { kind: 'fireworks', colors: ['#4f6fd0', '#f4f1ea', '#e05a5a', '#89a6e6', '#f0a0a0'], light: ['#2f4fb0', '#a82e36', '#4566c8', '#b63e3b', '#586984'] },
+    'nouvel-an': { kind: 'fireworks', colors: ['#e8c56a', '#f4e3b0', '#c4b1e6', '#ffffff'], light: ['#896117', '#785712', '#694a9b', '#94701e'] },
     noel: { kind: 'snow' },
     hiver: { kind: 'snow', density: 0.5 },
     'solstice-hiver': { kind: 'snow', density: 0.7 },
@@ -278,19 +278,21 @@
         }
         ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
       } else if (cfg.kind === 'snow') {
-        ctx.fillStyle = dark() ? 'rgba(230, 236, 245, .75)' : 'rgba(150, 170, 200, .55)';
+        ctx.fillStyle = dark() ? 'rgba(230, 236, 245, .75)' : '#e5edf8';
         for (const f of pool) {
           f.y += f.s * dt; f.w += 0.02 * dt; f.x += Math.sin(f.w) * 0.3 * dt;
           if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
           ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.28); ctx.fill();
+          if (!dark()) { ctx.strokeStyle = '#667f9f'; ctx.lineWidth = .8; ctx.stroke(); }
         }
       } else if (cfg.kind === 'fireflies') {
         for (const f of pool) {
           f.y -= f.s * dt; f.w += 0.03 * dt; f.x += Math.sin(f.w) * 0.4 * dt;
           if (f.y < -5) { f.y = H + 5; f.x = sideX(); }
-          const a = 0.35 + 0.35 * Math.sin(f.w * 2);
+          const a = (dark() ? .35 : .65) + .3 * Math.sin(f.w * 2);
           const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 4);
-          g.addColorStop(0, `rgba(255, 210, 110, ${a})`); g.addColorStop(1, 'rgba(255, 210, 110, 0)');
+          const teinte = dark() ? '255, 210, 110' : '139, 91, 16';
+          g.addColorStop(0, `rgba(${teinte}, ${a})`); g.addColorStop(1, `rgba(${teinte}, 0)`);
           ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 4, 0, 6.28); ctx.fill();
         }
       }
