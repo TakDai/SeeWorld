@@ -28,7 +28,7 @@
 .s-bob{animation:s-bob var(--d) ease-in-out var(--delay) infinite}
 @keyframes s-fall{from{transform:translateY(-40px) rotate(var(--r))}to{transform:translateY(60px) rotate(calc(var(--r) + 40deg))}}
 @keyframes s-fly{0%,100%{transform:translate(0,0) rotate(var(--r)) scaleX(1)}50%{transform:translate(18px,-10px) rotate(var(--r)) scaleX(.82)}}
-@keyframes s-twinkle{0%,100%{opacity:.95}50%{opacity:.35}}
+@keyframes s-twinkle{0%,100%{opacity:.95}50%{opacity:.65}}
 @keyframes s-burst{0%,100%{transform:scale(.85) rotate(var(--r))}50%{transform:scale(1.08) rotate(var(--r));opacity:.5}}
 @keyframes s-bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-8px) rotate(calc(var(--r) + 6deg))}}
 .s-cadre{position:absolute;display:block;pointer-events:none;z-index:3}
@@ -43,6 +43,6 @@
 .s-chapeau{transform:translate(-50%,-88%) rotate(var(--a));transform-origin:50% 88%}
 .s-neige{left:0;right:0}
 .s-neige svg{width:auto!important;height:22px!important}
-.s-neige path{fill:#fff!important;stroke:#b9c6d8;stroke-width:1.5}
+.s-neige path{fill:#fff!important;stroke:#7186a4;stroke-width:1.5}
 .s-sombre .s-neige path{stroke:none}
 @media (prefers-reduced-motion:reduce){html:not([data-anime]) :is(.s-i,.s-orn){animation:none!important}}
