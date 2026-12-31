@@ -18,8 +18,8 @@
   <script>try{const t=localStorage.getItem('seeworld-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
   <link rel="preload" href="/fonts/glacial-indifference-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/seeworld.css?v=20261227">
-  <link rel="stylesheet" href="./steamplus.css?v=20261231b">
-  <script src="./steamplus.js?v=20261231b" defer></script>
+  <link rel="stylesheet" href="./steamplus.css?v=20261231c">
+  <script src="./steamplus.js?v=20261231c" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, Linux","name":"SteamPlus","url":"https://steamplus.seeworld.fr/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":"fr-FR"}</script>
 </head>
 <body class="sw">
@@ -42,7 +42,7 @@
         <h1 id="titre">Ta bibliothèque Steam, mieux organisée.</h1>
         <p class="intro">Trie tes jeux, retrouve tes statistiques et suis les promotions de ta liste de souhaits avec SteamPlus.</p>
         <div class="actions"><a class="bouton-principal" href="#telecharger">Télécharger SteamPlus</a><button class="bouton-secondaire" id="tirer" type="button" hidden>Un jeu au hasard</button></div>
-        <p class="note">Le tirage utilise les jeux d’exemple présentés sur cette page.</p>
+        <div class="reglages-mouvement"><p class="note">Le tirage utilise les jeux d’exemple présentés sur cette page.</p><button id="mouvement" class="mouvement-bouton" type="button" aria-label="Animations" aria-pressed="true" hidden>Animations activées</button></div>
       </div>
       <figure class="selection" aria-label="Jeu d’exemple sélectionné">
         <img id="image-selection" src="./covers/1145360.webp" width="300" height="450" alt="" fetchpriority="high">
@@ -50,6 +50,38 @@
       </figure>
       <p class="visuellement-cache" id="annonce" role="status" aria-live="polite"></p>
     </section>
+    <div class="ruban largeur" aria-hidden="true">
+      <div class="ruban-piste">
+        <div class="ruban-groupe">
+          <img src="./covers/1145360.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/1086940.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/620.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/413150.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/1245620.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/730.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/427520.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/753640.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/1055540.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/570.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/780290.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/1092790.webp" width="300" height="450" alt="" decoding="async">
+        </div>
+        <div class="ruban-groupe">
+          <img src="./covers/1145360.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/1086940.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/620.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/413150.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/1245620.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/730.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/427520.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/753640.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/1055540.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/570.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/780290.webp" width="300" height="450" alt="" decoding="async">
+          <img src="./covers/1092790.webp" width="300" height="450" alt="" decoding="async">
+        </div>
+      </div>
+    </div>
     <section class="section galerie-section" id="jeux" aria-labelledby="titre-jeux">
       <div class="largeur">
         <div class="section-titre"><div><p class="sur-titre">Catalogue d’exemple</p><h2 id="titre-jeux">Découvrir les jeux</h2></div><p>26 jeux réels, avec leurs fiches Steam.</p></div>
