@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SteamPlus — Organise et explore ta bibliothèque Steam</title>
+  <title>SteamPlus — À quoi on joue ce soir ?</title>
   <meta name="description" content="SteamPlus est une application de bureau pour organiser ta bibliothèque Steam, suivre tes souhaits et consulter tes statistiques. Sur Windows et Linux.">
   <link rel="canonical" href="https://steamplus.seeworld.fr/">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta property="og:title" content="SteamPlus — Organise et explore ta bibliothèque Steam">
+  <meta property="og:title" content="SteamPlus — À quoi on joue ce soir ?">
   <meta property="og:description" content="Une application de bureau pour trier ta bibliothèque Steam, suivre tes souhaits et consulter tes statistiques.">
   <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="SteamPlus"><meta property="og:url" content="https://steamplus.seeworld.fr/">
@@ -18,8 +18,11 @@
   <script>try{const t=localStorage.getItem('seeworld-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
   <link rel="preload" href="/fonts/glacial-indifference-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/seeworld.css?v=20261227">
-  <link rel="stylesheet" href="./steamplus.css?v=20261231c">
-  <script src="./steamplus.js?v=20261231c" defer></script>
+  <link rel="stylesheet" href="./steamplus.css?v=20261231d">
+  <link rel="stylesheet" href="/saisons.css?v=2">
+  <script>window.SAISONS = {scene: '.decors', chapeau: [['.marque > svg', .5, .08, .72]], deco: 0, densite: .3}</script>
+  <script src="/saisons.js?v=3" defer></script>
+  <script src="./steamplus.js?v=20261231d" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, Linux","name":"SteamPlus","url":"https://steamplus.seeworld.fr/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":"fr-FR"}</script>
 </head>
 <body class="sw">
@@ -28,108 +31,167 @@
     <div class="largeur barre">
       <a class="marque" href="./"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="6.21 6.21 51.70 51.70" fill="none"><path d="M 11 40 A 21 21 0 1 1 51 31" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" /><circle cx="36" cy="24" r="6.5" stroke="currentColor" stroke-width="3.2" /><circle cx="36" cy="24" r="2.2" fill="currentColor" /><circle cx="22" cy="39" r="4.8" stroke="currentColor" stroke-width="3" /><line x1="31.5" y1="29" x2="25.5" y2="35.5" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" /><line x1="48" y1="40" x2="48" y2="54" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" /><line x1="41" y1="47" x2="55" y2="47" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" /></svg><span>SteamPlus</span></a>
       <nav aria-label="Navigation principale">
-        <a class="nav-lien" href="#fonctionnalites">Fonctionnalités</a>
+        <button id="mouvement" class="icone" type="button" aria-label="Mettre les animations en pause" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path class="pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="lecture" d="M6 4v16l14-8z"/></svg>
+        </button>
+        <button class="icone" id="theme" type="button" aria-label="Changer le thème" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 2v14a7 7 0 0 1 0-14Z"/></svg></button>
         <a class="nav-lien aide" href="/aide/">Aide</a>
-        <button class="theme-bouton" id="theme" type="button" aria-label="Changer le thème" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 2v14a7 7 0 0 1 0-14Z"/></svg></button>
         <a class="bouton-principal compact" href="#telecharger">Télécharger</a>
       </nav>
     </div>
   </header>
   <main id="contenu">
-    <section class="hero largeur" aria-labelledby="titre">
-      <div class="hero-texte">
-        <p class="sur-titre">Application de bureau · Windows et Linux</p>
-        <h1 id="titre">Ta bibliothèque Steam, mieux organisée.</h1>
-        <p class="intro">Trie tes jeux, retrouve tes statistiques et suis les promotions de ta liste de souhaits avec SteamPlus.</p>
-        <div class="actions"><a class="bouton-principal" href="#telecharger">Télécharger SteamPlus</a><button class="bouton-secondaire" id="tirer" type="button" hidden>Un jeu au hasard</button></div>
-        <div class="reglages-mouvement"><p class="note">Le tirage utilise les jeux d’exemple présentés sur cette page.</p><button id="mouvement" class="mouvement-bouton" type="button" aria-label="Animations" aria-pressed="true" hidden>Animations activées</button></div>
+    <section class="une" aria-labelledby="titre">
+      <div class="decors" aria-hidden="true"></div>
+      <div class="hero largeur">
+        <div class="hero-texte">
+          <h1 id="titre">À quoi on<br>joue <span>ce soir<svg aria-hidden="true" viewBox="0 0 240 22" preserveAspectRatio="none"><path d="M3 16Q83 -1 236 6Q124 6 59 19" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> ?</h1>
+          <p class="intro">SteamPlus range ta bibliothèque Steam et t’aide à choisir ton prochain jeu.</p>
+          <div class="actions">
+            <button type="button" class="bouton-principal" id="tirer" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-14 12 12)"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="7.5" cy="7.5" r="1.45"/><circle cx="16.5" cy="7.5" r="1.45"/><circle cx="12" cy="12" r="1.45"/><circle cx="7.5" cy="16.5" r="1.45"/><circle cx="16.5" cy="16.5" r="1.45"/></g></g></svg>
+              Tirer au sort
+            </button>
+            <button type="button" class="bouton-secondaire" id="trier" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11M3 11h8M3 17h4M17 7v13m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Trier de A à Z</span>
+            </button>
+          </div>
+          <p id="statut" hidden></p>
+          <p class="visuellement-cache" id="annonce" role="status"></p>
+        </div>
+        <div class="selection" aria-label="Jeu du soir" role="group">
+          <svg class="eclats" viewBox="0 0 540 410" aria-hidden="true">
+            <defs><path id="etoile" d="M0 -18Q2 -2 14 0Q2 2 0 18Q-2 2 -14 0Q-2 -2 0 -18Z"/></defs>
+            <g fill="none" stroke-linecap="round">
+              <path class="orbite" d="M55 226C-72 250 65 430 279 375S573 180 487 134M111 104C118 39 42 39 61 85S146 102 172 76" stroke="currentColor" stroke-width="1.7" stroke-dasharray="4 8"/>
+              <path d="M416 41l9 -21m4 31 22 -17m-12 30 18 -4" stroke="var(--or)" stroke-width="4.3"/>
+            </g>
+            <g fill="var(--or)"><use href="#etoile" x="30" y="160"/><use href="#etoile" x="482" y="323"/><use href="#etoile" transform="translate(134 32) scale(.66)"/><use href="#etoile" transform="translate(501 307) scale(.5)"/></g>
+            <g fill="currentColor"><use href="#etoile" transform="translate(492 117) scale(.55)"/><use href="#etoile" transform="translate(103 360) scale(.63)"/><circle cx="487" cy="85" r="3"/><circle cx="28" cy="306" r="3"/><circle cx="152" cy="379" r="2"/><circle cx="18" cy="184" r="2"/></g>
+          </svg>
+          <div class="paquet">
+            <button type="button" class="dos gauche" id="gauche" aria-label="Choisir Stardew Valley" hidden><img src="./covers/413150.webp" width="300" height="450" alt=""></button>
+            <button type="button" class="dos droite" id="droite" aria-label="Choisir ELDEN RING" hidden><img src="./covers/1245620.webp" width="300" height="450" alt=""></button>
+            <a class="choix" id="fiche-jeu" href="https://store.steampowered.com/app/1145360/" target="_blank" rel="noopener" aria-label="Voir Hades sur Steam, nouvel onglet">
+              <img id="image-selection" src="./covers/1145360.webp" width="300" height="450" alt="" fetchpriority="high">
+              <span class="legende"><strong id="nom-selection">Hades</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+            </a>
+          </div>
+        </div>
       </div>
-      <figure class="selection" aria-label="Jeu d’exemple sélectionné">
-        <img id="image-selection" src="./covers/1145360.webp" width="300" height="450" alt="" fetchpriority="high">
-        <figcaption><span class="sur-titre">Jeu d’exemple</span><strong id="nom-selection">Hades</strong><a id="fiche-jeu" href="https://store.steampowered.com/app/1145360/" target="_blank" rel="noopener">Fiche Steam ↗</a></figcaption>
-      </figure>
-      <p class="visuellement-cache" id="annonce" role="status" aria-live="polite"></p>
+      <div class="bibliotheque" hidden>
+        <div class="rayon"><div id="etagere" role="group" aria-label="Choisir un jeu sur l’étagère"></div></div>
+        <div class="planche">
+          <a href="#jeux">Explorer le catalogue <span aria-hidden="true">↘</span></a>
+          <div class="navigation-rayon">
+            <button type="button" class="icone" id="avant" aria-label="Lot précédent">←</button>
+            <span id="position">Sélection</span>
+            <button type="button" class="icone" id="apres" aria-label="Lot suivant">→</button>
+          </div>
+          <a href="#fonctionnalites">Découvrir SteamPlus <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
     </section>
-    <div class="ruban largeur" aria-hidden="true">
-      <div class="ruban-piste">
-        <div class="ruban-groupe">
-          <img src="./covers/1145360.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/1086940.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/620.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/413150.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/1245620.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/730.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/427520.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/753640.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/1055540.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/570.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/780290.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/1092790.webp" width="300" height="450" alt="" decoding="async">
-        </div>
-        <div class="ruban-groupe">
-          <img src="./covers/1145360.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/1086940.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/620.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/413150.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/1245620.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/730.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/427520.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/753640.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/1055540.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/570.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/780290.webp" width="300" height="450" alt="" decoding="async">
-          <img src="./covers/1092790.webp" width="300" height="450" alt="" decoding="async">
-        </div>
+    <section class="section largeur fonctions" id="fonctionnalites" aria-labelledby="titre-fonctions">
+      <div class="recit">
+        <h2 id="titre-fonctions">Dans ta bibliothèque</h2>
+        <details name="demo" open>
+          <summary>Combien te coûte une heure de jeu ?</summary>
+          <p>SteamPlus fait le calcul avec le prix payé et ton temps de jeu. Essaie avec un de tes jeux.</p>
+          <div class="illustration">
+            <div class="calcul">
+              <label>Prix payé <b id="vp">30 €</b><input type="range" id="prix" min="0" max="100" value="30"></label>
+              <label>Temps de jeu <b id="vh">24 h</b><input type="range" id="heures" min="1" max="300" value="24"></label>
+              <output id="cout" for="prix heures">1,25 € / h</output>
+            </div>
+          </div>
+        </details>
+        <details name="demo">
+          <summary>Un peu d’ordre dans tes jeux</summary>
+          <p>Classe tes jeux de A à Z dans Steam et range les démos à part. SteamPlus sauvegarde ton classement avant de le modifier.</p>
+          <div class="illustration"><div class="exemple-tri"><div class="mini-rayon" aria-hidden="true"></div><button type="button" class="bouton-secondaire" id="ranger">Trier ces jeux</button></div></div>
+        </details>
+        <details name="demo">
+          <summary>Les jeux de ta liste en promo</summary>
+          <p>Retrouve les prix et les réductions des jeux de ta liste de souhaits au même endroit.</p>
+          <div class="illustration"><div class="souhait">
+            <img src="./covers/753640.webp" width="300" height="450" alt="Outer Wilds">
+            <div><b>Outer Wilds</b><div class="promo"><s>24,99 €</s> 14,99 €</div><small>Exemple de prix fictif</small></div>
+          </div></div>
+        </details>
+        <details name="demo">
+          <summary>Envie de jouer gratuitement ?</summary>
+          <p>Repère les jeux gratuits et les distributions du moment. Voici trois jeux gratuits à découvrir sur Steam.</p>
+          <div class="illustration"><div class="offerts">
+            <a href="https://store.steampowered.com/app/440/"><img src="./covers/440.webp" width="300" height="450" alt="Team Fortress 2"></a>
+            <a href="https://store.steampowered.com/app/570/"><img src="./covers/570.webp" width="300" height="450" alt="Dota 2"></a>
+            <a href="https://store.steampowered.com/app/230410/"><img src="./covers/230410.webp" width="300" height="450" alt="Warframe"></a>
+          </div></div>
+        </details>
+        <details name="demo">
+          <summary>Et les derniers succès ?</summary>
+          <p>Consulte tes succès et repère les cartes qu’il te manque pour compléter tes badges Steam.</p>
+          <div class="illustration"><div class="trophee">
+            <svg viewBox="0 0 200 160" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M60 38H27Q30 90 76 90M140 38H173Q170 90 124 90M100 98V135M70 135H130" />
+              <path d="M52 22H148C148 135 52 135 52 22Z" fill="var(--touche)"/>
+              <path d="M100 34 107 49 124 51 111 63 114 80 100 72 86 80 89 63 76 51 93 49Z" fill="var(--or)" stroke="#242434" stroke-width="3"/>
+              <g stroke="var(--or)"><path d="M26 8 34 18M166 18 174 8M12 108l12-5m150 0 12 5"/></g>
+            </svg>
+            <b>18 succès sur 20</b><progress value="18" max="20" aria-label="Exemple de progression"></progress><small>Exemple de progression</small>
+          </div></div>
+        </details>
       </div>
-    </div>
+    </section>
     <section class="section galerie-section" id="jeux" aria-labelledby="titre-jeux">
       <div class="largeur">
-        <div class="section-titre"><div><p class="sur-titre">Catalogue d’exemple</p><h2 id="titre-jeux">Découvrir les jeux</h2></div><p>26 jeux réels, avec leurs fiches Steam.</p></div>
+        <div class="section-titre"><div><h2 id="titre-jeux">Le catalogue Steam</h2></div><p>Chaque jaquette ouvre la fiche Steam du jeu.</p></div>
         <div class="outils-galerie" id="outils-galerie" hidden>
-          <label>Rechercher un jeu <input id="recherche" type="search" placeholder="Ex. Hades" autocomplete="off"></label>
-          <label>Ordre <select id="ordre"><option value="selection">Sélection</option><option value="az">A à Z</option><option value="za">Z à A</option></select></label>
+          <label>Rechercher un jeu <input id="recherche" type="search" maxlength="64" placeholder="Ex. Hades" autocomplete="off"></label>
+          <label>Ordre <select id="ordre"><option value="selection">Pertinence</option><option value="az">A à Z</option><option value="za">Z à A</option></select></label>
+        </div>
+        <div class="galerie-pied" id="pied-galerie" hidden>
+          <p id="compte-jeux" role="status"></p>
+          <form id="pagination">
+            <button class="icone" type="button" id="precedent" aria-label="Page précédente">←</button>
+            <label>Page <input type="number" min="1" value="1" id="page" inputmode="numeric" required></label>
+            <span id="pages"></span>
+            <button type="submit" class="bouton-secondaire">Aller</button>
+            <button class="icone" type="button" id="suivant" aria-label="Page suivante">→</button>
+          </form>
         </div>
         <ul class="galerie" id="galerie">
-      <li class="jeu" data-title="Hades" data-id="1145360"><a href="https://store.steampowered.com/app/1145360/" target="_blank" rel="noopener" aria-label="Hades sur Steam, nouvel onglet"><img src="./covers/1145360.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Hades</span></a></li>
-      <li class="jeu" data-title="Baldur&#x27;s Gate 3" data-id="1086940"><a href="https://store.steampowered.com/app/1086940/" target="_blank" rel="noopener" aria-label="Baldur&#x27;s Gate 3 sur Steam, nouvel onglet"><img src="./covers/1086940.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Baldur&#x27;s Gate 3</span></a></li>
-      <li class="jeu" data-title="Portal 2" data-id="620"><a href="https://store.steampowered.com/app/620/" target="_blank" rel="noopener" aria-label="Portal 2 sur Steam, nouvel onglet"><img src="./covers/620.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Portal 2</span></a></li>
-      <li class="jeu" data-title="Stardew Valley" data-id="413150"><a href="https://store.steampowered.com/app/413150/" target="_blank" rel="noopener" aria-label="Stardew Valley sur Steam, nouvel onglet"><img src="./covers/413150.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Stardew Valley</span></a></li>
-      <li class="jeu" data-title="ELDEN RING" data-id="1245620"><a href="https://store.steampowered.com/app/1245620/" target="_blank" rel="noopener" aria-label="ELDEN RING sur Steam, nouvel onglet"><img src="./covers/1245620.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>ELDEN RING</span></a></li>
-      <li class="jeu" data-title="Counter-Strike 2" data-id="730"><a href="https://store.steampowered.com/app/730/" target="_blank" rel="noopener" aria-label="Counter-Strike 2 sur Steam, nouvel onglet"><img src="./covers/730.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Counter-Strike 2</span></a></li>
-      <li class="jeu" data-title="Factorio" data-id="427520"><a href="https://store.steampowered.com/app/427520/" target="_blank" rel="noopener" aria-label="Factorio sur Steam, nouvel onglet"><img src="./covers/427520.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Factorio</span></a></li>
-      <li class="jeu" data-title="Outer Wilds" data-id="753640"><a href="https://store.steampowered.com/app/753640/" target="_blank" rel="noopener" aria-label="Outer Wilds sur Steam, nouvel onglet"><img src="./covers/753640.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Outer Wilds</span></a></li>
-      <li class="jeu" data-title="A Short Hike" data-id="1055540"><a href="https://store.steampowered.com/app/1055540/" target="_blank" rel="noopener" aria-label="A Short Hike sur Steam, nouvel onglet"><img src="./covers/1055540.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>A Short Hike</span></a></li>
-      <li class="jeu" data-title="Dota 2" data-id="570"><a href="https://store.steampowered.com/app/570/" target="_blank" rel="noopener" aria-label="Dota 2 sur Steam, nouvel onglet"><img src="./covers/570.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Dota 2</span></a></li>
-      <li class="jeu" data-title="Gloomhaven" data-id="780290"><a href="https://store.steampowered.com/app/780290/" target="_blank" rel="noopener" aria-label="Gloomhaven sur Steam, nouvel onglet"><img src="./covers/780290.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Gloomhaven</span></a></li>
-      <li class="jeu" data-title="Inscryption" data-id="1092790"><a href="https://store.steampowered.com/app/1092790/" target="_blank" rel="noopener" aria-label="Inscryption sur Steam, nouvel onglet"><img src="./covers/1092790.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Inscryption</span></a></li>
-      <li class="jeu" data-title="Journey" data-id="638230"><a href="https://store.steampowered.com/app/638230/" target="_blank" rel="noopener" aria-label="Journey sur Steam, nouvel onglet"><img src="./covers/638230.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Journey</span></a></li>
-      <li class="jeu" data-title="Kerbal Space Program" data-id="220200"><a href="https://store.steampowered.com/app/220200/" target="_blank" rel="noopener" aria-label="Kerbal Space Program sur Steam, nouvel onglet"><img src="./covers/220200.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Kerbal Space Program</span></a></li>
-      <li class="jeu" data-title="Left 4 Dead 2" data-id="550"><a href="https://store.steampowered.com/app/550/" target="_blank" rel="noopener" aria-label="Left 4 Dead 2 sur Steam, nouvel onglet"><img src="./covers/550.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Left 4 Dead 2</span></a></li>
-      <li class="jeu" data-title="Metro Exodus" data-id="412020"><a href="https://store.steampowered.com/app/412020/" target="_blank" rel="noopener" aria-label="Metro Exodus sur Steam, nouvel onglet"><img src="./covers/412020.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Metro Exodus</span></a></li>
-      <li class="jeu" data-title="No Man&#x27;s Sky" data-id="275850"><a href="https://store.steampowered.com/app/275850/" target="_blank" rel="noopener" aria-label="No Man&#x27;s Sky sur Steam, nouvel onglet"><img src="./covers/275850.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>No Man&#x27;s Sky</span></a></li>
-      <li class="jeu" data-title="Quake" data-id="2310"><a href="https://store.steampowered.com/app/2310/" target="_blank" rel="noopener" aria-label="Quake sur Steam, nouvel onglet"><img src="./covers/2310.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Quake</span></a></li>
-      <li class="jeu" data-title="RimWorld" data-id="294100"><a href="https://store.steampowered.com/app/294100/" target="_blank" rel="noopener" aria-label="RimWorld sur Steam, nouvel onglet"><img src="./covers/294100.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>RimWorld</span></a></li>
-      <li class="jeu" data-title="Team Fortress 2" data-id="440"><a href="https://store.steampowered.com/app/440/" target="_blank" rel="noopener" aria-label="Team Fortress 2 sur Steam, nouvel onglet"><img src="./covers/440.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Team Fortress 2</span></a></li>
-      <li class="jeu" data-title="UNCHARTED™: Legacy of Thieves Collection" data-id="1659420"><a href="https://store.steampowered.com/app/1659420/" target="_blank" rel="noopener" aria-label="UNCHARTED™: Legacy of Thieves Collection sur Steam, nouvel onglet"><img src="./covers/1659420.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>UNCHARTED™: Legacy of Thieves Collection</span></a></li>
-      <li class="jeu" data-title="Valheim" data-id="892970"><a href="https://store.steampowered.com/app/892970/" target="_blank" rel="noopener" aria-label="Valheim sur Steam, nouvel onglet"><img src="./covers/892970.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Valheim</span></a></li>
-      <li class="jeu" data-title="Warframe" data-id="230410"><a href="https://store.steampowered.com/app/230410/" target="_blank" rel="noopener" aria-label="Warframe sur Steam, nouvel onglet"><img src="./covers/230410.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Warframe</span></a></li>
-      <li class="jeu" data-title="XCOM® 2" data-id="268500"><a href="https://store.steampowered.com/app/268500/" target="_blank" rel="noopener" aria-label="XCOM® 2 sur Steam, nouvel onglet"><img src="./covers/268500.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>XCOM® 2</span></a></li>
-      <li class="jeu" data-title="Yakuza 0" data-id="638970"><a href="https://store.steampowered.com/app/638970/" target="_blank" rel="noopener" aria-label="Yakuza 0 sur Steam, nouvel onglet"><img src="./covers/638970.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Yakuza 0</span></a></li>
-      <li class="jeu" data-title="ZERO Sievert" data-id="1782120"><a href="https://store.steampowered.com/app/1782120/" target="_blank" rel="noopener" aria-label="ZERO Sievert sur Steam, nouvel onglet"><img src="./covers/1782120.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>ZERO Sievert</span></a></li>
+          <li class="jeu" data-title="Hades" data-id="1145360"><a href="https://store.steampowered.com/app/1145360/" target="_blank" rel="noopener" aria-label="Hades sur Steam, nouvel onglet"><img src="./covers/1145360.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Hades</span></a></li>
+          <li class="jeu" data-title="Baldur&#x27;s Gate 3" data-id="1086940"><a href="https://store.steampowered.com/app/1086940/" target="_blank" rel="noopener" aria-label="Baldur&#x27;s Gate 3 sur Steam, nouvel onglet"><img src="./covers/1086940.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Baldur&#x27;s Gate 3</span></a></li>
+          <li class="jeu" data-title="Portal 2" data-id="620"><a href="https://store.steampowered.com/app/620/" target="_blank" rel="noopener" aria-label="Portal 2 sur Steam, nouvel onglet"><img src="./covers/620.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Portal 2</span></a></li>
+          <li class="jeu" data-title="Stardew Valley" data-id="413150"><a href="https://store.steampowered.com/app/413150/" target="_blank" rel="noopener" aria-label="Stardew Valley sur Steam, nouvel onglet"><img src="./covers/413150.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Stardew Valley</span></a></li>
+          <li class="jeu" data-title="ELDEN RING" data-id="1245620"><a href="https://store.steampowered.com/app/1245620/" target="_blank" rel="noopener" aria-label="ELDEN RING sur Steam, nouvel onglet"><img src="./covers/1245620.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>ELDEN RING</span></a></li>
+          <li class="jeu" data-title="Counter-Strike 2" data-id="730"><a href="https://store.steampowered.com/app/730/" target="_blank" rel="noopener" aria-label="Counter-Strike 2 sur Steam, nouvel onglet"><img src="./covers/730.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Counter-Strike 2</span></a></li>
+          <li class="jeu" data-title="Factorio" data-id="427520"><a href="https://store.steampowered.com/app/427520/" target="_blank" rel="noopener" aria-label="Factorio sur Steam, nouvel onglet"><img src="./covers/427520.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Factorio</span></a></li>
+          <li class="jeu" data-title="Outer Wilds" data-id="753640"><a href="https://store.steampowered.com/app/753640/" target="_blank" rel="noopener" aria-label="Outer Wilds sur Steam, nouvel onglet"><img src="./covers/753640.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Outer Wilds</span></a></li>
+          <li class="jeu" data-title="A Short Hike" data-id="1055540"><a href="https://store.steampowered.com/app/1055540/" target="_blank" rel="noopener" aria-label="A Short Hike sur Steam, nouvel onglet"><img src="./covers/1055540.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>A Short Hike</span></a></li>
+          <li class="jeu" data-title="Dota 2" data-id="570"><a href="https://store.steampowered.com/app/570/" target="_blank" rel="noopener" aria-label="Dota 2 sur Steam, nouvel onglet"><img src="./covers/570.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Dota 2</span></a></li>
+          <li class="jeu" data-title="Gloomhaven" data-id="780290"><a href="https://store.steampowered.com/app/780290/" target="_blank" rel="noopener" aria-label="Gloomhaven sur Steam, nouvel onglet"><img src="./covers/780290.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Gloomhaven</span></a></li>
+          <li class="jeu" data-title="Inscryption" data-id="1092790"><a href="https://store.steampowered.com/app/1092790/" target="_blank" rel="noopener" aria-label="Inscryption sur Steam, nouvel onglet"><img src="./covers/1092790.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Inscryption</span></a></li>
+          <li class="jeu" data-title="Journey" data-id="638230"><a href="https://store.steampowered.com/app/638230/" target="_blank" rel="noopener" aria-label="Journey sur Steam, nouvel onglet"><img src="./covers/638230.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Journey</span></a></li>
+          <li class="jeu" data-title="Kerbal Space Program" data-id="220200"><a href="https://store.steampowered.com/app/220200/" target="_blank" rel="noopener" aria-label="Kerbal Space Program sur Steam, nouvel onglet"><img src="./covers/220200.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Kerbal Space Program</span></a></li>
+          <li class="jeu" data-title="Left 4 Dead 2" data-id="550"><a href="https://store.steampowered.com/app/550/" target="_blank" rel="noopener" aria-label="Left 4 Dead 2 sur Steam, nouvel onglet"><img src="./covers/550.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Left 4 Dead 2</span></a></li>
+          <li class="jeu" data-title="Metro Exodus" data-id="412020"><a href="https://store.steampowered.com/app/412020/" target="_blank" rel="noopener" aria-label="Metro Exodus sur Steam, nouvel onglet"><img src="./covers/412020.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Metro Exodus</span></a></li>
+          <li class="jeu" data-title="No Man&#x27;s Sky" data-id="275850"><a href="https://store.steampowered.com/app/275850/" target="_blank" rel="noopener" aria-label="No Man&#x27;s Sky sur Steam, nouvel onglet"><img src="./covers/275850.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>No Man&#x27;s Sky</span></a></li>
+          <li class="jeu" data-title="Quake" data-id="2310"><a href="https://store.steampowered.com/app/2310/" target="_blank" rel="noopener" aria-label="Quake sur Steam, nouvel onglet"><img src="./covers/2310.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Quake</span></a></li>
+          <li class="jeu" data-title="RimWorld" data-id="294100"><a href="https://store.steampowered.com/app/294100/" target="_blank" rel="noopener" aria-label="RimWorld sur Steam, nouvel onglet"><img src="./covers/294100.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>RimWorld</span></a></li>
+          <li class="jeu" data-title="Team Fortress 2" data-id="440"><a href="https://store.steampowered.com/app/440/" target="_blank" rel="noopener" aria-label="Team Fortress 2 sur Steam, nouvel onglet"><img src="./covers/440.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Team Fortress 2</span></a></li>
+          <li class="jeu" data-title="UNCHARTED™: Legacy of Thieves Collection" data-id="1659420"><a href="https://store.steampowered.com/app/1659420/" target="_blank" rel="noopener" aria-label="UNCHARTED™: Legacy of Thieves Collection sur Steam, nouvel onglet"><img src="./covers/1659420.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>UNCHARTED™: Legacy of Thieves Collection</span></a></li>
+          <li class="jeu" data-title="Valheim" data-id="892970"><a href="https://store.steampowered.com/app/892970/" target="_blank" rel="noopener" aria-label="Valheim sur Steam, nouvel onglet"><img src="./covers/892970.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Valheim</span></a></li>
+          <li class="jeu" data-title="Warframe" data-id="230410"><a href="https://store.steampowered.com/app/230410/" target="_blank" rel="noopener" aria-label="Warframe sur Steam, nouvel onglet"><img src="./covers/230410.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Warframe</span></a></li>
+          <li class="jeu" data-title="XCOM® 2" data-id="268500"><a href="https://store.steampowered.com/app/268500/" target="_blank" rel="noopener" aria-label="XCOM® 2 sur Steam, nouvel onglet"><img src="./covers/268500.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>XCOM® 2</span></a></li>
+          <li class="jeu" data-title="Yakuza 0" data-id="638970"><a href="https://store.steampowered.com/app/638970/" target="_blank" rel="noopener" aria-label="Yakuza 0 sur Steam, nouvel onglet"><img src="./covers/638970.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Yakuza 0</span></a></li>
+          <li class="jeu" data-title="ZERO Sievert" data-id="1782120"><a href="https://store.steampowered.com/app/1782120/" target="_blank" rel="noopener" aria-label="ZERO Sievert sur Steam, nouvel onglet"><img src="./covers/1782120.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>ZERO Sievert</span></a></li>
         </ul>
         <p class="vide" id="vide" hidden>Aucun jeu ne correspond à cette recherche.</p>
-        <div class="galerie-pied" id="pied-galerie" hidden><p id="compte-jeux" role="status" aria-live="polite"></p><button class="bouton-secondaire" id="plus" type="button" aria-expanded="false" aria-controls="galerie" hidden>Voir tous les jeux</button></div>
-        <noscript><p>Le catalogue complet est affiché. Active JavaScript pour rechercher ou tirer un jeu au hasard.</p></noscript>
-      </div>
-    </section>
-    <section class="section largeur" id="fonctionnalites" aria-labelledby="titre-fonctions">
-      <div class="section-titre"><div><p class="sur-titre">Dans l’application</p><h2 id="titre-fonctions">Les fonctions utiles</h2></div></div>
-      <div class="fonctions">
-      <article class="fonction"><span class="numero" aria-hidden="true">01</span><h3>Tri de la bibliothèque</h3><p>Classe tes jeux par catégories dans Steam. Choisis comment traiter les démos et conserve une sauvegarde avant modification.</p></article>
-      <article class="fonction"><span class="numero" aria-hidden="true">02</span><h3>Statistiques et roulette</h3><p>Explore le temps de jeu, les jeux jamais lancés et le coût par heure. La roulette aide à choisir dans ton backlog.</p></article>
-      <article class="fonction"><span class="numero" aria-hidden="true">03</span><h3>Liste de souhaits</h3><p>Retrouve les jeux de ta wishlist et suis les promotions et les prix disponibles.</p></article>
-      <article class="fonction"><span class="numero" aria-hidden="true">04</span><h3>Jeux gratuits et clés</h3><p>Repère les jeux gratuits et les distributions. L’application permet aussi de gérer des listes de clés.</p></article>
-      <article class="fonction"><span class="numero" aria-hidden="true">05</span><h3>Cartes et succès</h3><p>Consulte les cartes de badges restantes et les succès de tes jeux depuis l’application.</p></article>
+        <div class="suite" hidden><button type="button" class="bouton-secondaire" id="plus">Jeux suivants ↓</button></div>
+        <noscript><p>Cette sélection est disponible sans JavaScript. <a href="https://store.steampowered.com/search/?category1=998">Explorer la boutique Steam</a></p></noscript>
       </div>
     </section>
     <section class="section largeur" id="telecharger" aria-labelledby="titre-download">
