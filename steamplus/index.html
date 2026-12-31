@@ -3,220 +3,113 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SteamPlus : range ta bibliothèque Steam et choisis à quoi jouer</title>
-  <meta name="description" content="SteamPlus trie ta bibliothèque Steam de A à Z, repère les jeux offerts, suit les prix de ta liste de souhaits et tire au sort le jeu de ce soir. Gratuit, pour Windows et Linux.">
+  <title>SteamPlus — Organise et explore ta bibliothèque Steam</title>
+  <meta name="description" content="SteamPlus est une application de bureau pour organiser ta bibliothèque Steam, suivre tes souhaits et consulter tes statistiques. Sur Windows et Linux.">
   <link rel="canonical" href="https://steamplus.seeworld.fr/">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta property="og:title" content="SteamPlus : range ta bibliothèque Steam et choisis à quoi jouer">
-  <meta property="og:description" content="SteamPlus trie ta bibliothèque Steam de A à Z, repère les jeux offerts, suit les prix de ta liste de souhaits et tire au sort le jeu de ce soir. Gratuit, pour Windows et Linux.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:site_name" content="SteamPlus">
-  <meta property="og:url" content="https://steamplus.seeworld.fr/">
+  <meta property="og:title" content="SteamPlus — Organise et explore ta bibliothèque Steam">
+  <meta property="og:description" content="Une application de bureau pour trier ta bibliothèque Steam, suivre tes souhaits et consulter tes statistiques.">
+  <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="SteamPlus"><meta property="og:url" content="https://steamplus.seeworld.fr/">
   <meta property="og:image" content="https://steamplus.seeworld.fr/partage.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="color-scheme" content="light dark">
+  <meta name="twitter:card" content="summary_large_image"><meta name="color-scheme" content="light dark">
   <script>try{const t=localStorage.getItem('seeworld-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
   <link rel="preload" href="/fonts/glacial-indifference-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/seeworld.css?v=20261227">
-  <link rel="stylesheet" href="/projets.css?v=20261229">
-  <link rel="stylesheet" href="/saisons.css?v=2">
-  <link rel="stylesheet" href="./steamplus.css?v=20261231">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, Linux", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "name": "SteamPlus", "url": "https://steamplus.seeworld.fr/", "description": "SteamPlus trie ta bibliothèque Steam de A à Z, repère les jeux offerts, suit les prix de ta liste de souhaits et tire au sort le jeu de ce soir. Gratuit, pour Windows et Linux.", "inLanguage": "fr-FR"}</script>
-  <script>window.SAISONS = {"scene": ".une", "sombre": false, "deco": 0, "densite": 0.4};</script>
-  <script src="/saisons.js?v=3" defer></script>
-  <script src="/projets.js?v=20261231" defer></script>
+  <link rel="stylesheet" href="./steamplus.css?v=20261231b">
+  <script src="./steamplus.js?v=20261231b" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, Linux","name":"SteamPlus","url":"https://steamplus.seeworld.fr/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":"fr-FR"}</script>
 </head>
 <body class="sw">
-<header class="tete"><a class="marque" href="./"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="6.21 6.21 51.70 51.70" fill="none"><path d="M 11 40 A 21 21 0 1 1 51 31" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" /><circle cx="36" cy="24" r="6.5" stroke="currentColor" stroke-width="3.2" /><circle cx="36" cy="24" r="2.2" fill="currentColor" /><circle cx="22" cy="39" r="4.8" stroke="currentColor" stroke-width="3" /><line x1="31.5" y1="29" x2="25.5" y2="35.5" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" /><line x1="48" y1="40" x2="48" y2="54" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" /><line x1="41" y1="47" x2="55" y2="47" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" /></svg><span>SteamPlus</span></a><nav aria-label="Navigation"><a class="lien" href="/aide/">Aide</a><a class="bouton" href="#telecharger">Télécharger</a></nav></header>
-<main>
-<section class="une">
-  <canvas id="etagere" aria-hidden="true"></canvas>
-  <div class="titre">
-    <p class="sur-titre">SteamPlus · Bibliothèque Steam</p>
-    <h1>À quoi on joue ce soir ?</h1>
-    <p class="chapo" id="reponse" aria-live="polite">SteamPlus range ta bibliothèque Steam et t’aide à choisir.</p>
-    <div class="actions"><button class="bouton" type="button" id="tirer">Tirer au sort</button><button class="bouton second" type="button" id="trier">Trier de A à Z</button></div>
-    <p class="catalogue-note">26 jeux Steam réels · données de démonstration</p>
-  </div>
-  <figure class="selection-jeu" aria-label="Sélection Steam">
-    <img id="image-selection" src="./covers/1145360.webp" width="300" height="450" alt="" fetchpriority="high">
-    <figcaption><span>Sélection Steam</span><strong id="nom-selection">Hades</strong><a id="fiche-jeu" href="https://store.steampowered.com/app/1145360/" target="_blank" rel="noopener" aria-label="Voir la fiche Steam de Hades">Voir la fiche Steam ↗</a></figcaption>
-  </figure>
-  <button class="pause" type="button"></button>
-</section>
-<section class="demo" id="fonctions" aria-labelledby="titre-fonctions">
-  <div class="demo-entete"><p class="sur-titre">Fonctionnalités</p><h2 id="titre-fonctions">Explore SteamPlus</h2><p>Choisis une fonction pour voir comment elle t’aide à gérer ta bibliothèque.</p></div>
-  <div class="demo-grille">
-    <div class="demo-visuel"><canvas id="boites" aria-hidden="true"></canvas><span>Illustration de démonstration</span></div>
-    <div class="demo-contenu">
-      <div class="demo-onglets" role="tablist" aria-label="Fonctionnalités SteamPlus">
-        <button type="button" role="tab" id="onglet-0" aria-controls="panneau-0" aria-selected="true">Bibliothèque</button>
-        <button type="button" role="tab" id="onglet-1" aria-controls="panneau-1" aria-selected="false" tabindex="-1">Sauvegarde</button>
-        <button type="button" role="tab" id="onglet-2" aria-controls="panneau-2" aria-selected="false" tabindex="-1">Jeux gratuits</button>
-        <button type="button" role="tab" id="onglet-3" aria-controls="panneau-3" aria-selected="false" tabindex="-1">Prix</button>
-        <button type="button" role="tab" id="onglet-4" aria-controls="panneau-4" aria-selected="false" tabindex="-1">Statistiques</button>
-        <button type="button" role="tab" id="onglet-5" aria-controls="panneau-5" aria-selected="false" tabindex="-1">Connexion</button>
-      </div>
-      <section role="tabpanel" id="panneau-0" aria-labelledby="onglet-0" tabindex="0"><h3>Ta bibliothèque, enfin rangée</h3><p>Tes jeux sont classés de A à Z dans Steam même. Les démos ont leur catégorie, ou disparaissent.</p></section>
-      <section role="tabpanel" id="panneau-1" aria-labelledby="onglet-1" tabindex="0" hidden><h3>Tout remettre comme avant</h3><p>Une sauvegarde est faite avant chaque changement. Un clic suffit pour revenir en arrière.</p></section>
-      <section role="tabpanel" id="panneau-2" aria-labelledby="onglet-2" tabindex="0" hidden><h3>Les jeux gratuits</h3><p>Les jeux gratuits, promotions à –100 % et distributions du moment sont réunis sur une page.</p></section>
-      <section role="tabpanel" id="panneau-3" aria-labelledby="onglet-3" tabindex="0" hidden><h3>Acheter au bon moment</h3><p>Chaque jeu de ta liste de souhaits est comparé à son prix le plus bas.</p></section>
-      <section role="tabpanel" id="panneau-4" aria-labelledby="onglet-4" tabindex="0" hidden><h3>Où passe ton temps</h3><p>Heures jouées, jeux jamais lancés, prix à l’heure : tu tries et tu exportes.</p></section>
-      <section role="tabpanel" id="panneau-5" aria-labelledby="onglet-5" tabindex="0" hidden><h3>Te connecter simplement</h3><p>Tu scannes un QR code avec l’appli Steam. Aucune clé à chercher.</p></section>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <header class="site-entete">
+    <div class="largeur barre">
+      <a class="marque" href="./"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="6.21 6.21 51.70 51.70" fill="none"><path d="M 11 40 A 21 21 0 1 1 51 31" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" /><circle cx="36" cy="24" r="6.5" stroke="currentColor" stroke-width="3.2" /><circle cx="36" cy="24" r="2.2" fill="currentColor" /><circle cx="22" cy="39" r="4.8" stroke="currentColor" stroke-width="3" /><line x1="31.5" y1="29" x2="25.5" y2="35.5" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" /><line x1="48" y1="40" x2="48" y2="54" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" /><line x1="41" y1="47" x2="55" y2="47" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" /></svg><span>SteamPlus</span></a>
+      <nav aria-label="Navigation principale">
+        <a class="nav-lien" href="#fonctionnalites">Fonctionnalités</a>
+        <a class="nav-lien aide" href="/aide/">Aide</a>
+        <button class="theme-bouton" id="theme" type="button" aria-label="Changer le thème" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 2v14a7 7 0 0 1 0-14Z"/></svg></button>
+        <a class="bouton-principal compact" href="#telecharger">Télécharger</a>
+      </nav>
     </div>
-  </div>
-</section>
-<div class="suite">
-  <section class="deux">
-    <div class="texte"><h2>Un bon jeu coûte combien ?</h2><p>SteamPlus divise le prix de chaque jeu par le temps que tu y as passé. Le plus cher n’est pas toujours celui qu’on croit.</p></div>
-    <div class="calcul"><label>Prix payé <b id="vp"></b><input type="range" id="prix" min="1" max="80" value="30"></label><label>Temps de jeu <b id="vh"></b><input type="range" id="heures" min="1" max="200" value="24"></label><output id="cout" for="prix heures"></output></div>
-  </section>
-  <section class="fin" id="telecharger"><h2>Gratuit, sur Windows et Linux</h2><p>Le code est public. SteamPlus est un projet indépendant, sans lien avec Valve. <span data-version="TakDai/SteamPlus"></span></p><div class="actions"><a class="bouton" href="https://github.com/TakDai/SteamPlus/releases/latest" data-depot="TakDai/SteamPlus" data-fichier="setup.*\.exe$">Windows</a><a class="bouton second" href="https://github.com/TakDai/SteamPlus/releases/latest" data-depot="TakDai/SteamPlus" data-fichier="portable.*\.zip$">Windows, sans installation</a><a class="bouton second" href="https://github.com/TakDai/SteamPlus/releases/latest" data-depot="TakDai/SteamPlus" data-fichier="linux.*\.tar\.gz$">Linux</a></div></section>
-</div>
-</main>
-<script type="module">
-/* Une étagère sans fin de jeux Steam réels. Trier : chaque boîte rejoint sa place. Tirer au sort : l'étagère file, ralentit, une boîte sort. */
-const JEUX_STEAM = [{"nom":"A Short Hike","id":1055540},{"nom":"Baldur's Gate 3","id":1086940},{"nom":"Counter-Strike 2","id":730},{"nom":"Dota 2","id":570},{"nom":"ELDEN RING","id":1245620},{"nom":"Factorio","id":427520},{"nom":"Gloomhaven","id":780290},{"nom":"Hades","id":1145360},{"nom":"Inscryption","id":1092790},{"nom":"Journey","id":638230},{"nom":"Kerbal Space Program","id":220200},{"nom":"Left 4 Dead 2","id":550},{"nom":"Metro Exodus","id":412020},{"nom":"No Man's Sky","id":275850},{"nom":"Outer Wilds","id":753640},{"nom":"Portal 2","id":620},{"nom":"Quake","id":2310},{"nom":"RimWorld","id":294100},{"nom":"Stardew Valley","id":413150},{"nom":"Team Fortress 2","id":440},{"nom":"UNCHARTED™: Legacy of Thieves Collection","id":1659420},{"nom":"Valheim","id":892970},{"nom":"Warframe","id":230410},{"nom":"XCOM® 2","id":268500},{"nom":"Yakuza 0","id":638970},{"nom":"ZERO Sievert","id":1782120}];
-const NOMS = JEUX_STEAM.map(j => j.nom);
-const alea = (g) => { let s = g; return () => (s = (s * 16807) % 2147483647) / 2147483647; }, A = alea(77);
-const jeux = NOMS.map((nom, i) => ({ nom, id: JEUX_STEAM[i].id, i, l: .1 + A() * .075, h: .78 + A() * .22, ton: i % 4, motif: i % 6, x: 0, de: 0, vers: 0, p: 1, retard: 0, g: 0 }));
-let rafCouvertures = 0;
-const couvertures = JEUX_STEAM.map(j => {
-  const image = new Image(); image.decoding = 'async';
-  image.onload = () => { if (!rafCouvertures) rafCouvertures = requestAnimationFrame(() => { rafCouvertures = 0; s.repeindre(); b.repeindre(); }); };
-  image.src = `./covers/${j.id}.webp`; return image;
-});
-const couverture = (c, j, x, y, w, h) => {
-  const image = couvertures[j.i]; if (!image.complete || !image.naturalWidth) return false;
-  const iw = image.naturalWidth, ih = image.naturalHeight, ratio = w / h;
-  const sw = Math.min(iw, ih * ratio), sh = Math.min(ih, iw / ratio);
-  c.drawImage(image, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, w, h); return true;
-};
-const $ = (i) => document.getElementById(i), toile = $('etagere'), VIDE = $('reponse').textContent, S = Math.sin, PI = Math.PI;
-let H = 0, W = 1, defile = 0, tirage = null, choisi = null, range = false, T0 = 0, dernier = -1;
-const total = () => jeux.reduce((n, j) => n + j.l, 0);
-const placer = (ordre, anime) => { let x = 0; for (const j of ordre) { j.de = j.x; j.vers = x; j.p = anime ? 0 : 1; j.retard = anime ? A() * .5 : 0; if (!anime) j.x = x; x += j.l; } };
-const melange = () => jeux.map((j) => [A(), j]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-placer(melange(), false);
-const ranger = (oui) => { tirage = null; lacher(); range = oui; defile = 0; placer(oui ? jeux : melange(), true); $('trier').textContent = oui ? 'Mélanger' : 'Trier de A à Z'; };
-const lacher = () => { if (choisi) { choisi = null; $('reponse').textContent = VIDE; } };
-const terminerTirage = () => { if (!tirage) return; choisi = tirage.j; defile = choisi.vers + choisi.l / 2 - centre(); tirage = null; annoncer(choisi); };
-const lancer = () => {
-  if (tirage) return; lacher(); $('reponse').textContent = 'Tirage en cours…';
-  let k; do k = Math.floor(Math.random() * jeux.length); while (k === dernier); dernier = k;
-  const j = jeux[k], t = total(), but = j.vers + j.l / 2 - centre(), d = ((but - defile) % t + t) % t;
-  const courant = tirage = { j, de: defile, d: d + t * 2, t: T0 };
-  setTimeout(() => { if (tirage === courant) terminerTirage(); }, 3700);
-};
-let centre = () => 0;
-$('tirer').addEventListener('click', () => { if (enPause() || !s.vu) { tirage = null; lacher(); let k; do k = Math.floor(Math.random() * jeux.length); while (k === dernier); dernier = k; const j = jeux[k]; defile = j.x + j.l / 2 - centre(); choisi = j; annoncer(j); s.repeindre(); } else lancer(); });
-$('trier').addEventListener('click', () => { if (enPause()) tirage = null; ranger(!range); if (enPause()) { for (const j of jeux) { j.p = 1; j.x = j.vers; } s.repeindre(); } });
-const annoncer = (j) => {
-  $('reponse').textContent = `Ce soir, c’est « ${j.nom} ».`;
-  $('image-selection').src = `./covers/${j.id}.webp`;
-  $('nom-selection').textContent = j.nom;
-  const lien = $('fiche-jeu'); lien.href = `https://store.steampowered.com/app/${j.id}/`;
-  lien.setAttribute('aria-label', `Voir la fiche Steam de ${j.nom}`);
-};
-const motif = (c, m, w, h, T, a, b) => { // couvertures dessinées, une par famille
-  c.strokeStyle = a; c.fillStyle = a; c.lineWidth = w * .028;
-  if (m === 0) for (let i = 1; i < 6; i++) { c.beginPath(); c.arc(w / 2, h * .62, i * w * .085, PI, 2 * PI); c.stroke(); }
-  if (m === 1) for (let i = 0; i < 5; i++) { c.beginPath(); for (let x = 0; x <= w; x += 6) c.lineTo(x, h * (.36 + i * .085) + S(x / w * 7 + i) * h * .025); c.stroke(); }
-  if (m === 2) { c.beginPath(); c.arc(w * .62, h * .36, w * .17, 0, 7); c.fill(); c.beginPath(); c.moveTo(0, h * .74); c.lineTo(w * .38, h * .42); c.lineTo(w * .62, h * .62); c.lineTo(w * .78, h * .52); c.lineTo(w, h * .74); c.closePath(); c.fillStyle = b; c.fill(); c.stroke(); }
-  if (m === 3) for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { c.beginPath(); c.arc(w * (.2 + i * .2), h * (.3 + j * .13), w * .02 + w * .055 * Math.abs(S(i * 2 + j)), 0, 7); c.fill(); }
-  if (m === 4) { c.save(); c.translate(w / 2, h * .5); for (let i = 0; i < 7; i++) { c.rotate(PI / 7); c.strokeRect(-w * .24, -w * .24, w * .48, w * .48); } c.restore(); }
-  if (m === 5) for (let i = 0; i < 9; i++) c.fillRect(w * (.14 + i * .083), h * (.7 - .1 - .28 * Math.abs(S(i * 1.7 + 1))), w * .045, h * (.1 + .28 * Math.abs(S(i * 1.7 + 1))));
-};
-const petitEcran = matchMedia('(max-width: 760px)');
-const s = scene(toile, (c, l, h, t, dt, T) => {
-  T0 = t; const etroit = petitEcran.matches, haut = Math.min(h * (etroit ? .9 : .38), 400), sol = h - (etroit ? 30 : 38), U = haut * 1.55; W = total() * U; centre = () => (etroit ? l * .5 : l * .76) / U;
-  const tons = [[T.touche, '#000'], [T.papier, T.encre], [T.encre, T.papier], [T.bloc, T.encre]];
-  if (tirage) { const p = Math.max(0, Math.min(1, (t - tirage.t) / 3.4)), e = 1 - Math.pow(1 - p, 3.4); defile = tirage.de + tirage.d * e; if (p === 1) terminerTirage(); }
-  else if (!choisi && !range) defile += dt * .035;
-  c.fillStyle = T.encre; c.fillRect(0, sol, l, 3);
-  let lettre = '';
-  for (const j of [...jeux].sort((a, b) => a.p < 1 ? 1 : b.p < 1 ? -1 : 0)) {
-    if (j.p < 1) { j.retard -= dt; if (j.retard <= 0) { j.p = Math.min(1, j.p + dt * 1.25); const e = j.p * j.p * (3 - 2 * j.p); j.x = j.de + (j.vers - j.de) * e; } }
-    const w = j.l * U, H = j.h * haut * .86; let x = ((j.x - defile) * U % W + W) % W; if (x > W - w - 2 && x > l) x -= W;
-    if (x > l) continue;
-    const saut = S(PI * j.p) * haut * .34 * (j.p < 1 ? 1 : 0);
-    if (range && j.p === 1) { c.globalAlpha = .9; c.fillStyle = T.encre; c.font = `700 15px ${T.police}`; c.textAlign = 'center'; c.fillText(NOMS[j.i][0].normalize('NFD')[0], x + w / 2, sol + 22); c.globalAlpha = 1; }
-    const [f, e] = tons[j.ton];
-    c.save(); c.translate(x + w / 2, sol - saut); c.rotate(range ? 0 : (j.i % 7 === 3 ? .035 : 0)); c.beginPath(); c.roundRect(-w / 2 + 1.5, -H, w - 3, H, 5); c.fillStyle = f; c.fill();
-    const imageVisible = couverture(c, j, -w / 2 + 2, -H, w - 4, H);
-    if (imageVisible) { c.fillStyle = 'rgba(0,0,0,.62)'; c.fillRect(-w / 2 + 2, -H, w - 4, H); }
-    c.strokeStyle = T.encre; c.lineWidth = 2; c.stroke();
-    c.fillStyle = imageVisible ? '#fff' : e; c.fillRect(-w / 2 + 8, -H + 14, w - 16, 3); c.fillRect(-w / 2 + 8, -20, w - 16, 3);
-    c.rotate(-PI / 2); c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = `700 ${Math.min(21, w * .46)}px ${T.police}`; c.fillText(j.nom, 32, 1, H - 60); c.restore();
-  }
-
-});
-/* Les mêmes boîtes racontent la suite : rangées, remises en vrac, offertes, posées sur une courbe de prix, dressées en
-   barres, puis assemblées en QR code (décoratif : il ne contient rien). Chaque vue donne une place à chaque boîte. */
-const VRAC = melange().map((j) => j.i), LARG = jeux.map((j) => j.l * 260), HEURES = [212, 148, 120, 97, 74, 61, 52, 43, 36, 30, 25, 21, 17, 14, 11, 8, 6, 4, 2.5, 1, 0, 0, 0, 0, 0, 0], rangHeures = [...VRAC].reverse();
-const etagere2 = (ordre) => { const r = []; let x = -300, y = -40; ordre.forEach((i, n) => { if (n === 13) { x = -300; y = 210; } r[i] = [x + LARG[i] / 2, y - jeux[i].h * 96, LARG[i] - 3, jeux[i].h * 192, 0, 1]; x += LARG[i] + (600 - ordre.slice(n < 13 ? 0 : 13, n < 13 ? 13 : 26).reduce((a, k) => a + LARG[k], 0)) / 12.99; }); return r; };
-const prix = (n) => 30 - 5 * Math.sin(n * .55) - (n > 14 && n < 18 ? 14 : 0) - (n % 7 === 6 ? 6 : 0), OFFERTS = [2, 3, 19, 22], VUES = [
-  etagere2(jeux.map((j) => j.i)), etagere2(VRAC),
-  jeux.map((j) => { const k = OFFERTS.indexOf(j.i); return k < 0 ? [-300 + j.i * 24, 232, 20, 34, 0, .28] : [(k - 2) * 118, -30 + Math.abs(k - 2) * 26, 108, 150, (k - 2) * .07, 1]; }),
-  jeux.map((j) => [-290 + j.i * 23.2, 190 - prix(j.i) * 11, 17, 17, 0, 1]),
-  jeux.map((j) => { const n = rangHeures.indexOf(j.i), H = Math.max(6, HEURES[n] * 1.75); return [-300 + n * 24, 200 - H / 2, 19, H, 0, 1]; }),
-  jeux.map((j) => { const k = j.i % 25; return [(k % 5 - 2) * 84, (Math.floor(k / 5) - 2) * 84, 84.5, 84.5, 0, 1]; }),
-];
-const places = jeux.map((j) => [...VUES[1][j.i]]); let vue = 0, arrivee = 0, module = [];
-{ const R = alea(913); for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { const f = (a, b) => { const u = x - a, v = y - b; return u >= 0 && u < 7 && v >= 0 && v < 7 ? (u === 0 || u === 6 || v === 0 || v === 6 || (u > 1 && u < 5 && v > 1 && v < 5)) : null; }, z = f(0, 0) ?? f(14, 0) ?? f(0, 14), bord = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12); if (z ?? (!bord && R() > .52)) module.push([x, y]); } }
-var b = scene($('boites'), (c, l, h, t, dt, T) => {
-  const k = Math.min(l / 660, h / 560), P = crayon(c, T), age = t - arrivee, V = VUES[vue === 0 && age < .7 && dt ? 1 : vue], tons = [[T.touche, '#000'], [T.papier, T.encre], [T.encre, T.papier], [T.bloc, T.encre]];
-  c.translate(l / 2, h / 2); c.scale(k, k);
-  jeux.forEach((j) => { const p = places[j.i], v = dt ? 1 - Math.exp(-dt * (4.6 + (j.i * 7 % 11) * .45)) : 1; for (let q = 0; q < 6; q++) p[q] += (V[j.i][q] - p[q]) * v; });
-  const pret = Math.min(1, Math.max(0, (age - .7) * 1.6)) || (dt ? 0 : 1), qr = vue === 5 ? pret : 0;
-  if (vue < 2) for (const y of [-40, 210]) { c.fillStyle = T.encre; c.fillRect(-316, y + 1, 632, 3); }
-  if (vue === 3) { c.globalAlpha = pret; P.fil([[-306, 200], [306, 200]], true, 2, T.trait); P.fil(jeux.map((j) => [places[j.i][0], places[j.i][1]]), false, 2.5); c.globalAlpha = 1; }
-  if (vue === 4) { c.fillStyle = T.encre; c.fillRect(-316, 201, 632, 3); }
-  for (const j of [...jeux].sort((a, q) => (vue === 2 ? OFFERTS.includes(a.i) - OFFERTS.includes(q.i) : 0))) {
-    const [x, y, w, H, r, a] = places[j.i], bas = vue === 3 && j.i === 15, [f, e] = vue === 3 ? [bas ? T.touche : T.papier, T.encre] : vue === 4 ? [HEURES[rangHeures.indexOf(j.i)] ? tons[j.ton][0] : T.fond, T.encre] : tons[j.ton];
-    c.save(); c.globalAlpha = a * (1 - qr); c.translate(x, y + (vue === 2 && a > .8 ? S(t * 1.6 + x) * 4 : 0)); c.rotate(r); c.beginPath(); c.roundRect(-w / 2, -H / 2, w, H, Math.min(5, w / 3)); c.fillStyle = f; c.fill(); c.strokeStyle = T.encre; c.lineWidth = 2; c.stroke();
-    if (vue < 2 && H > 90 && w > 12) { c.fillStyle = e; c.fillRect(-w / 2 + 5, -H / 2 + 10, w - 10, 3); c.fillRect(-w / 2 + 5, H / 2 - 14, w - 10, 3); c.rotate(-PI / 2); P.mot(j.nom, -H / 2 + 22, 1, Math.min(18, w * .52), true, 'left', e, H - 42); }
-    if (vue === 2 && w > 80) { c.save(); c.beginPath(); c.roundRect(-w / 2, -H / 2, w, H, 5); c.clip(); c.translate(-w / 2, -H / 2); if (!couverture(c, j, 0, 0, w, H * .76)) motif(c, j.motif, w, H, T, e, f); c.fillStyle = f; c.fillRect(0, H * .76, w, H); P.mot(j.nom, w * .09, H * .88, 17, true, 'left', e, w * .82); c.restore(); c.globalAlpha = pret; P.carte(-46, H / 2 + 12, 92, 32, T.touche, 8); P.mot('Gratuit', 0, H / 2 + 29, 18, true, 'center', '#000'); }
-    c.restore();
-  }
-  c.globalAlpha = pret;
-  if (vue === 3) { const p = places[15]; P.fil([[p[0], p[1] + 12], [p[0], 200]], true, 2.5); P.carte(p[0] - 92, 214, 184, 42, T.touche, 10); P.mot('Exemple : 7,49 €', p[0], 236, 18, true, 'center', '#000'); P.mot('29,99 €', -306, places[0][1] - 34, 20); P.mot('Prix illustratifs', 306, 226, 18, false, 'right', T.discret); }
-  if (vue === 4) { P.mot('Exemple : 212 h', places[rangHeures[0]][0] - 10, places[rangHeures[0]][1] - places[rangHeures[0]][3] / 2 - 20, 22); P.mot('Jamais lancés', 306, 228, 18, true, 'right'); P.fil([[172, 214], [306, 214]], false, 2.5); }
-  if (vue === 1) P.mot('Remis comme le 12 décembre', 0, 250, 20, false, 'center', T.discret);
-  if (qr) { c.globalAlpha = qr; P.carte(-226, -226, 452, 452, '#fff', 14); c.fillStyle = '#000'; for (const [x, y] of module) c.fillRect(-210 + x * 20, -210 + y * 20, 20.4, 20.4); const y = S(t * 1.5) * 200; c.fillStyle = T.touche; c.globalAlpha = .75 * qr; c.fillRect(-240, y - 4, 480, 8); }
-  c.globalAlpha = 1;
-});
-const onglets = [...document.querySelectorAll('.demo-onglets [role="tab"]')];
-const activer = (i, focus = false) => {
-  if (i !== vue) { vue = i; arrivee = b.t; }
-  onglets.forEach((tab, k) => {
-    const actif = i === k; tab.setAttribute('aria-selected', String(actif)); tab.tabIndex = actif ? 0 : -1;
-    $(tab.getAttribute('aria-controls')).hidden = !actif;
-  });
-  if (focus) onglets[i].focus();
-  b.repeindre();
-};
-onglets.forEach((tab, i) => {
-  tab.addEventListener('click', () => activer(i));
-  tab.addEventListener('keydown', (e) => {
-    const n = e.key === 'ArrowRight' ? (i + 1) % onglets.length : e.key === 'ArrowLeft' ? (i + onglets.length - 1) % onglets.length : e.key === 'Home' ? 0 : e.key === 'End' ? onglets.length - 1 : -1;
-    if (n >= 0) { e.preventDefault(); activer(n, true); }
-  });
-});
-document.querySelector('.pause').addEventListener('click', () => queueMicrotask(() => {
-  if (enPause() && tirage) {
-    terminerTirage(); s.repeindre();
-  }
-}));
-const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
-const calculer = () => { const p = +$('prix').value, h = +$('heures').value; $('vp').textContent = p + ' €'; $('vh').textContent = h + ' h'; $('cout').textContent = euro.format(p / h) + ' de l’heure'; };
-$('prix').addEventListener('input', calculer); $('heures').addEventListener('input', calculer); calculer();
-</script>
-<footer class="bas"><p>Un projet <a href="https://seeworld.fr">SEEWORLD</a>, fait à Tours par <a href="https://tom-bigot.fr">Tom Bigot</a>.</p><nav aria-label="Informations"><a href="https://seeworld.fr/mentions-legales.html">Mentions légales</a><a href="./credits-jeux.html">Crédits des jeux</a><a href="mailto:contact@tom-bigot.fr">Contact</a></nav></footer>
+  </header>
+  <main id="contenu">
+    <section class="hero largeur" aria-labelledby="titre">
+      <div class="hero-texte">
+        <p class="sur-titre">Application de bureau · Windows et Linux</p>
+        <h1 id="titre">Ta bibliothèque Steam, mieux organisée.</h1>
+        <p class="intro">Trie tes jeux, retrouve tes statistiques et suis les promotions de ta liste de souhaits avec SteamPlus.</p>
+        <div class="actions"><a class="bouton-principal" href="#telecharger">Télécharger SteamPlus</a><button class="bouton-secondaire" id="tirer" type="button" hidden>Un jeu au hasard</button></div>
+        <p class="note">Le tirage utilise les jeux d’exemple présentés sur cette page.</p>
+      </div>
+      <figure class="selection" aria-label="Jeu d’exemple sélectionné">
+        <img id="image-selection" src="./covers/1145360.webp" width="300" height="450" alt="" fetchpriority="high">
+        <figcaption><span class="sur-titre">Jeu d’exemple</span><strong id="nom-selection">Hades</strong><a id="fiche-jeu" href="https://store.steampowered.com/app/1145360/" target="_blank" rel="noopener">Fiche Steam ↗</a></figcaption>
+      </figure>
+      <p class="visuellement-cache" id="annonce" role="status" aria-live="polite"></p>
+    </section>
+    <section class="section galerie-section" id="jeux" aria-labelledby="titre-jeux">
+      <div class="largeur">
+        <div class="section-titre"><div><p class="sur-titre">Catalogue d’exemple</p><h2 id="titre-jeux">Découvrir les jeux</h2></div><p>26 jeux réels, avec leurs fiches Steam.</p></div>
+        <div class="outils-galerie" id="outils-galerie" hidden>
+          <label>Rechercher un jeu <input id="recherche" type="search" placeholder="Ex. Hades" autocomplete="off"></label>
+          <label>Ordre <select id="ordre"><option value="selection">Sélection</option><option value="az">A à Z</option><option value="za">Z à A</option></select></label>
+        </div>
+        <ul class="galerie" id="galerie">
+      <li class="jeu" data-title="Hades" data-id="1145360"><a href="https://store.steampowered.com/app/1145360/" target="_blank" rel="noopener" aria-label="Hades sur Steam, nouvel onglet"><img src="./covers/1145360.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Hades</span></a></li>
+      <li class="jeu" data-title="Baldur&#x27;s Gate 3" data-id="1086940"><a href="https://store.steampowered.com/app/1086940/" target="_blank" rel="noopener" aria-label="Baldur&#x27;s Gate 3 sur Steam, nouvel onglet"><img src="./covers/1086940.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Baldur&#x27;s Gate 3</span></a></li>
+      <li class="jeu" data-title="Portal 2" data-id="620"><a href="https://store.steampowered.com/app/620/" target="_blank" rel="noopener" aria-label="Portal 2 sur Steam, nouvel onglet"><img src="./covers/620.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Portal 2</span></a></li>
+      <li class="jeu" data-title="Stardew Valley" data-id="413150"><a href="https://store.steampowered.com/app/413150/" target="_blank" rel="noopener" aria-label="Stardew Valley sur Steam, nouvel onglet"><img src="./covers/413150.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Stardew Valley</span></a></li>
+      <li class="jeu" data-title="ELDEN RING" data-id="1245620"><a href="https://store.steampowered.com/app/1245620/" target="_blank" rel="noopener" aria-label="ELDEN RING sur Steam, nouvel onglet"><img src="./covers/1245620.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>ELDEN RING</span></a></li>
+      <li class="jeu" data-title="Counter-Strike 2" data-id="730"><a href="https://store.steampowered.com/app/730/" target="_blank" rel="noopener" aria-label="Counter-Strike 2 sur Steam, nouvel onglet"><img src="./covers/730.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Counter-Strike 2</span></a></li>
+      <li class="jeu" data-title="Factorio" data-id="427520"><a href="https://store.steampowered.com/app/427520/" target="_blank" rel="noopener" aria-label="Factorio sur Steam, nouvel onglet"><img src="./covers/427520.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Factorio</span></a></li>
+      <li class="jeu" data-title="Outer Wilds" data-id="753640"><a href="https://store.steampowered.com/app/753640/" target="_blank" rel="noopener" aria-label="Outer Wilds sur Steam, nouvel onglet"><img src="./covers/753640.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Outer Wilds</span></a></li>
+      <li class="jeu" data-title="A Short Hike" data-id="1055540"><a href="https://store.steampowered.com/app/1055540/" target="_blank" rel="noopener" aria-label="A Short Hike sur Steam, nouvel onglet"><img src="./covers/1055540.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>A Short Hike</span></a></li>
+      <li class="jeu" data-title="Dota 2" data-id="570"><a href="https://store.steampowered.com/app/570/" target="_blank" rel="noopener" aria-label="Dota 2 sur Steam, nouvel onglet"><img src="./covers/570.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Dota 2</span></a></li>
+      <li class="jeu" data-title="Gloomhaven" data-id="780290"><a href="https://store.steampowered.com/app/780290/" target="_blank" rel="noopener" aria-label="Gloomhaven sur Steam, nouvel onglet"><img src="./covers/780290.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Gloomhaven</span></a></li>
+      <li class="jeu" data-title="Inscryption" data-id="1092790"><a href="https://store.steampowered.com/app/1092790/" target="_blank" rel="noopener" aria-label="Inscryption sur Steam, nouvel onglet"><img src="./covers/1092790.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Inscryption</span></a></li>
+      <li class="jeu" data-title="Journey" data-id="638230"><a href="https://store.steampowered.com/app/638230/" target="_blank" rel="noopener" aria-label="Journey sur Steam, nouvel onglet"><img src="./covers/638230.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Journey</span></a></li>
+      <li class="jeu" data-title="Kerbal Space Program" data-id="220200"><a href="https://store.steampowered.com/app/220200/" target="_blank" rel="noopener" aria-label="Kerbal Space Program sur Steam, nouvel onglet"><img src="./covers/220200.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Kerbal Space Program</span></a></li>
+      <li class="jeu" data-title="Left 4 Dead 2" data-id="550"><a href="https://store.steampowered.com/app/550/" target="_blank" rel="noopener" aria-label="Left 4 Dead 2 sur Steam, nouvel onglet"><img src="./covers/550.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Left 4 Dead 2</span></a></li>
+      <li class="jeu" data-title="Metro Exodus" data-id="412020"><a href="https://store.steampowered.com/app/412020/" target="_blank" rel="noopener" aria-label="Metro Exodus sur Steam, nouvel onglet"><img src="./covers/412020.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Metro Exodus</span></a></li>
+      <li class="jeu" data-title="No Man&#x27;s Sky" data-id="275850"><a href="https://store.steampowered.com/app/275850/" target="_blank" rel="noopener" aria-label="No Man&#x27;s Sky sur Steam, nouvel onglet"><img src="./covers/275850.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>No Man&#x27;s Sky</span></a></li>
+      <li class="jeu" data-title="Quake" data-id="2310"><a href="https://store.steampowered.com/app/2310/" target="_blank" rel="noopener" aria-label="Quake sur Steam, nouvel onglet"><img src="./covers/2310.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Quake</span></a></li>
+      <li class="jeu" data-title="RimWorld" data-id="294100"><a href="https://store.steampowered.com/app/294100/" target="_blank" rel="noopener" aria-label="RimWorld sur Steam, nouvel onglet"><img src="./covers/294100.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>RimWorld</span></a></li>
+      <li class="jeu" data-title="Team Fortress 2" data-id="440"><a href="https://store.steampowered.com/app/440/" target="_blank" rel="noopener" aria-label="Team Fortress 2 sur Steam, nouvel onglet"><img src="./covers/440.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Team Fortress 2</span></a></li>
+      <li class="jeu" data-title="UNCHARTED™: Legacy of Thieves Collection" data-id="1659420"><a href="https://store.steampowered.com/app/1659420/" target="_blank" rel="noopener" aria-label="UNCHARTED™: Legacy of Thieves Collection sur Steam, nouvel onglet"><img src="./covers/1659420.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>UNCHARTED™: Legacy of Thieves Collection</span></a></li>
+      <li class="jeu" data-title="Valheim" data-id="892970"><a href="https://store.steampowered.com/app/892970/" target="_blank" rel="noopener" aria-label="Valheim sur Steam, nouvel onglet"><img src="./covers/892970.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Valheim</span></a></li>
+      <li class="jeu" data-title="Warframe" data-id="230410"><a href="https://store.steampowered.com/app/230410/" target="_blank" rel="noopener" aria-label="Warframe sur Steam, nouvel onglet"><img src="./covers/230410.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Warframe</span></a></li>
+      <li class="jeu" data-title="XCOM® 2" data-id="268500"><a href="https://store.steampowered.com/app/268500/" target="_blank" rel="noopener" aria-label="XCOM® 2 sur Steam, nouvel onglet"><img src="./covers/268500.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>XCOM® 2</span></a></li>
+      <li class="jeu" data-title="Yakuza 0" data-id="638970"><a href="https://store.steampowered.com/app/638970/" target="_blank" rel="noopener" aria-label="Yakuza 0 sur Steam, nouvel onglet"><img src="./covers/638970.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>Yakuza 0</span></a></li>
+      <li class="jeu" data-title="ZERO Sievert" data-id="1782120"><a href="https://store.steampowered.com/app/1782120/" target="_blank" rel="noopener" aria-label="ZERO Sievert sur Steam, nouvel onglet"><img src="./covers/1782120.webp" width="300" height="450" loading="lazy" decoding="async" alt=""><span>ZERO Sievert</span></a></li>
+        </ul>
+        <p class="vide" id="vide" hidden>Aucun jeu ne correspond à cette recherche.</p>
+        <div class="galerie-pied" id="pied-galerie" hidden><p id="compte-jeux" role="status" aria-live="polite"></p><button class="bouton-secondaire" id="plus" type="button" aria-expanded="false" aria-controls="galerie" hidden>Voir tous les jeux</button></div>
+        <noscript><p>Le catalogue complet est affiché. Active JavaScript pour rechercher ou tirer un jeu au hasard.</p></noscript>
+      </div>
+    </section>
+    <section class="section largeur" id="fonctionnalites" aria-labelledby="titre-fonctions">
+      <div class="section-titre"><div><p class="sur-titre">Dans l’application</p><h2 id="titre-fonctions">Les fonctions utiles</h2></div></div>
+      <div class="fonctions">
+      <article class="fonction"><span class="numero" aria-hidden="true">01</span><h3>Tri de la bibliothèque</h3><p>Classe tes jeux par catégories dans Steam. Choisis comment traiter les démos et conserve une sauvegarde avant modification.</p></article>
+      <article class="fonction"><span class="numero" aria-hidden="true">02</span><h3>Statistiques et roulette</h3><p>Explore le temps de jeu, les jeux jamais lancés et le coût par heure. La roulette aide à choisir dans ton backlog.</p></article>
+      <article class="fonction"><span class="numero" aria-hidden="true">03</span><h3>Liste de souhaits</h3><p>Retrouve les jeux de ta wishlist et suis les promotions et les prix disponibles.</p></article>
+      <article class="fonction"><span class="numero" aria-hidden="true">04</span><h3>Jeux gratuits et clés</h3><p>Repère les jeux gratuits et les distributions. L’application permet aussi de gérer des listes de clés.</p></article>
+      <article class="fonction"><span class="numero" aria-hidden="true">05</span><h3>Cartes et succès</h3><p>Consulte les cartes de badges restantes et les succès de tes jeux depuis l’application.</p></article>
+      </div>
+    </section>
+    <section class="section largeur" id="telecharger" aria-labelledby="titre-download">
+      <div class="telechargement"><div><p class="sur-titre">Application gratuite</p><h2 id="titre-download">Télécharger SteamPlus</h2><p>Disponible pour Windows et Linux. <span id="version"></span></p></div>
+        <div class="actions">
+          <a class="bouton-principal" href="https://github.com/TakDai/SteamPlus/releases/latest" data-fichier="windows">Windows</a>
+          <a class="bouton-secondaire" href="https://github.com/TakDai/SteamPlus/releases/latest" data-fichier="portable">Windows portable</a>
+          <a class="bouton-secondaire" href="https://github.com/TakDai/SteamPlus/releases/latest" data-fichier="linux">Linux</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-pied"><div class="largeur pied"><p>Un projet <a href="https://seeworld.fr">SEEWORLD</a>, fait à Tours par <a href="https://tom-bigot.fr">Tom Bigot</a>. Projet indépendant de Valve.</p><nav aria-label="Informations"><a href="./credits-jeux.html">Crédits des jeux</a><a href="/aide/">Aide</a><a href="https://seeworld.fr/mentions-legales.html">Mentions légales</a><a href="mailto:contact@tom-bigot.fr">Contact</a></nav></div></footer>
 </body>
 </html>

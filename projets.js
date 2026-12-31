@@ -3,12 +3,10 @@
    le sache, et la page y paraissait en panne. Le bouton pause, lui, est retenu. */
 (function () {
   'use strict';
-  const root = document.documentElement, steamplus = root.dataset.site === 'steamplus';
-  const CLE = steamplus ? 'steamplus-pause' : 'seeworld-pause';
+  const root = document.documentElement, CLE = 'seeworld-pause';
   const lire = () => { try { return localStorage.getItem(CLE); } catch { return null; } };
-  const ecrire = (v) => { try { steamplus ? localStorage.setItem(CLE, v ? '1' : '0') : v ? localStorage.setItem(CLE, '1') : localStorage.removeItem(CLE); } catch { /* navigation privée */ } };
-  const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)');
-  let arret = lire() === '1' || (steamplus && lire() === null && mouvementReduit.matches);
+  const ecrire = (v) => { try { v ? localStorage.setItem(CLE, '1') : localStorage.removeItem(CLE); } catch { /* navigation privée */ } };
+  let arret = lire() === '1';
   const scenes = [];
   const sombre = matchMedia('(prefers-color-scheme:dark)'), estSombre = () => root.dataset.theme === 'nuit' || (root.dataset.theme !== 'jour' && sombre.matches);
   const couleurs = () => {
@@ -98,9 +96,6 @@
     bouton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (arret ? 'M7 4l13 8-13 8z' : 'M6 4h4v16H6zM14 4h4v16h-4z') + '"/></svg>';
   };
   montrer();
-  if (steamplus) mouvementReduit.addEventListener('change', () => {
-    if (lire() === null) { arret = mouvementReduit.matches; montrer(); if (arret) for (const s of scenes) s.peindre(0); }
-  });
   bouton?.addEventListener('click', () => { arret = !arret; ecrire(arret); montrer(); });
   window.enPause = () => arret;
   document.fonts?.ready.then(theme);
