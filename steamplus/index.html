@@ -35,6 +35,8 @@
 <style>
 .titre{position:relative;z-index:1;width:fit-content;max-width:min(640px,100%);padding:clamp(80px,14svh,150px) clamp(16px,3.2vw,44px) 0}
 .titre .actions{margin-top:20px}
+.catalogue-note{font-size:.85rem;opacity:.8;margin:8px 0}.titre #fiche-jeu:not([hidden]){display:inline-block;margin-bottom:8px}
+@media(max-width:480px){.tete{gap:6px;padding-inline:12px}.tete .marque{gap:6px;letter-spacing:.04em}.tete nav{gap:4px}.tete nav a.lien{padding:0 6px}.tete nav a.bouton{padding:8px 10px}.tete .theme{width:34px}}
 .une h1{min-height:1.02em}
 .pause{bottom:auto;top:62px}
 .calcul{padding:clamp(22px,3.4vw,44px);border-radius:12px;background:var(--papier);display:grid;gap:16px}
@@ -46,7 +48,7 @@
 <main>
 <section class="une">
   <canvas id="etagere" aria-hidden="true"></canvas>
-  <div class="titre"><h1>À quoi on joue ce soir ?</h1><p class="chapo" id="reponse" aria-live="polite">SteamPlus range ta bibliothèque Steam et t’aide à choisir.</p><div class="actions"><button class="bouton" type="button" id="tirer">Tirer au sort</button><button class="bouton second" type="button" id="trier">Trier de A à Z</button></div></div>
+  <div class="titre"><h1>À quoi on joue ce soir ?</h1><p class="chapo" id="reponse" aria-live="polite">SteamPlus range ta bibliothèque Steam et t’aide à choisir.</p><p class="catalogue-note">26 jeux Steam réels · données de démonstration</p><a id="fiche-jeu" hidden target="_blank" rel="noopener">Voir la fiche Steam</a><div class="actions"><button class="bouton" type="button" id="tirer">Tirer au sort</button><button class="bouton second" type="button" id="trier">Trier de A à Z</button></div></div>
   <button class="pause" type="button"></button>
 </section>
 <section class="duo" id="fonctions">
@@ -54,7 +56,7 @@
   <div class="recit">
     <section class="etape" data-v="0"><h2>Ta bibliothèque, enfin rangée</h2><p>Tes jeux sont classés de A à Z dans Steam même. Les démos ont leur catégorie, ou disparaissent.</p></section>
     <section class="etape" data-v="1"><h2>Tout remettre comme avant</h2><p>Une sauvegarde est faite avant chaque changement. Un clic suffit pour revenir en arrière.</p></section>
-    <section class="etape" data-v="2"><h2>Les jeux offerts</h2><p>Les promotions à –100&nbsp;% et les distributions du moment sont réunies sur une page.</p></section>
+    <section class="etape" data-v="2"><h2>Les jeux gratuits</h2><p>Les jeux gratuits, promotions à –100&nbsp;% et distributions du moment sont réunis sur une page.</p></section>
     <section class="etape" data-v="3"><h2>Acheter au bon moment</h2><p>Chaque jeu de ta liste de souhaits est comparé à son prix le plus bas.</p></section>
     <section class="etape" data-v="4"><h2>Où passe ton temps</h2><p>Heures jouées, jeux jamais lancés, prix à l’heure : tu tries et tu exportes.</p></section>
     <section class="etape" data-v="5"><h2>Te connecter simplement</h2><p>Tu scannes un QR code avec l’appli Steam. Aucune clé à chercher.</p></section>
@@ -69,10 +71,23 @@
 </div>
 </main>
 <script type="module">
-/* Une étagère sans fin de jeux inventés. Trier : chaque boîte rejoint sa place. Tirer au sort : l'étagère file, ralentit, une boîte sort. */
-const NOMS = ['Atoll Zéro', 'Braises', 'Cargo Nord', 'Dune Basse', 'Écho Lune', 'Fauve', 'Garde-Nuit', 'Halte', 'Îlots', 'Jachère', 'Kermesse', 'Lanterne', 'Mécano', 'Noroît', 'Orage Sec', 'Petit Phare', 'Quai 12', 'Rempart', 'Sillage', 'Tisonnier', 'Usine Douce', 'Verglas', 'Wagon-Lit', 'Xylo', 'Yourte', 'Zinc'];
+/* Une étagère sans fin de jeux Steam réels. Trier : chaque boîte rejoint sa place. Tirer au sort : l'étagère file, ralentit, une boîte sort. */
+const JEUX_STEAM = [{"nom":"A Short Hike","id":1055540},{"nom":"Baldur's Gate 3","id":1086940},{"nom":"Counter-Strike 2","id":730},{"nom":"Dota 2","id":570},{"nom":"ELDEN RING","id":1245620},{"nom":"Factorio","id":427520},{"nom":"Gloomhaven","id":780290},{"nom":"Hades","id":1145360},{"nom":"Inscryption","id":1092790},{"nom":"Journey","id":638230},{"nom":"Kerbal Space Program","id":220200},{"nom":"Left 4 Dead 2","id":550},{"nom":"Metro Exodus","id":412020},{"nom":"No Man's Sky","id":275850},{"nom":"Outer Wilds","id":753640},{"nom":"Portal 2","id":620},{"nom":"Quake","id":2310},{"nom":"RimWorld","id":294100},{"nom":"Stardew Valley","id":413150},{"nom":"Team Fortress 2","id":440},{"nom":"UNCHARTED™: Legacy of Thieves Collection","id":1659420},{"nom":"Valheim","id":892970},{"nom":"Warframe","id":230410},{"nom":"XCOM® 2","id":268500},{"nom":"Yakuza 0","id":638970},{"nom":"ZERO Sievert","id":1782120}];
+const NOMS = JEUX_STEAM.map(j => j.nom);
 const alea = (g) => { let s = g; return () => (s = (s * 16807) % 2147483647) / 2147483647; }, A = alea(77);
-const jeux = NOMS.map((nom, i) => ({ nom, i, l: .1 + A() * .075, h: .78 + A() * .22, ton: i % 4, motif: i % 6, x: 0, de: 0, vers: 0, p: 1, retard: 0, g: 0 }));
+const jeux = NOMS.map((nom, i) => ({ nom, id: JEUX_STEAM[i].id, i, l: .1 + A() * .075, h: .78 + A() * .22, ton: i % 4, motif: i % 6, x: 0, de: 0, vers: 0, p: 1, retard: 0, g: 0 }));
+let rafCouvertures = 0;
+const couvertures = JEUX_STEAM.map(j => {
+  const image = new Image(); image.decoding = 'async';
+  image.onload = () => { if (!rafCouvertures) rafCouvertures = requestAnimationFrame(() => { rafCouvertures = 0; s.repeindre(); b.repeindre(); }); };
+  image.src = `./covers/${j.id}.webp`; return image;
+});
+const couverture = (c, j, x, y, w, h) => {
+  const image = couvertures[j.i]; if (!image.complete || !image.naturalWidth) return false;
+  const iw = image.naturalWidth, ih = image.naturalHeight, ratio = w / h;
+  const sw = Math.min(iw, ih * ratio), sh = Math.min(ih, iw / ratio);
+  c.drawImage(image, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, w, h); return true;
+};
 const $ = (i) => document.getElementById(i), toile = $('etagere'), VIDE = $('reponse').textContent, S = Math.sin, PI = Math.PI;
 let montre = null, seul = true, H = 0, W = 1, defile = 0, tirage = null, choisi = null, sorti = 0, range = false, etape = 1.4, pas = 0, T0 = 0, dernier = -1;
 const total = () => jeux.reduce((n, j) => n + j.l, 0);
@@ -80,12 +95,12 @@ const placer = (ordre, anime) => { let x = 0; for (const j of ordre) { j.de = j.
 const melange = () => jeux.map((j) => [A(), j]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 placer(melange(), false);
 const ranger = (oui) => { if (tirage) return; lacher(); range = oui; placer(oui ? jeux : melange(), true); $('trier').textContent = oui ? 'Mélanger' : 'Trier de A à Z'; };
-const lacher = () => { if (choisi) { choisi = null; $('reponse').textContent = VIDE; } };
+const lacher = () => { if (choisi) { choisi = null; $('reponse').textContent = VIDE; $('fiche-jeu').hidden = true; } };
 const lancer = () => { if (tirage) return; lacher(); let k; do k = Math.floor(Math.random() * jeux.length); while (k === dernier); dernier = k; const j = jeux[k], t = total(), but = j.vers + j.l / 2 - centre(); let d = ((but - defile) % t + t) % t; tirage = { j, de: defile, d: d + t * 2, t: T0 }; };
 let centre = () => 0;
 $('tirer').addEventListener('click', () => { seul = false; if (enPause()) { lacher(); const j = jeux[Math.floor(Math.random() * jeux.length)]; defile = j.x + j.l / 2 - centre(); choisi = j; sorti = 1; annoncer(j); s.repeindre(); } else lancer(); });
 $('trier').addEventListener('click', () => { seul = false; ranger(!range); if (enPause()) { for (const j of jeux) { j.p = 1; j.x = j.vers; } s.repeindre(); } });
-const annoncer = (j) => { $('reponse').textContent = `Ce soir, c’est « ${j.nom} ». Il attend depuis longtemps.`; };
+const annoncer = (j) => { $('reponse').textContent = `Ce soir, c’est « ${j.nom} ».`; const lien = $('fiche-jeu'); lien.href = `https://store.steampowered.com/app/${j.id}/`; lien.hidden = false; };
 const motif = (c, m, w, h, T, a, b) => { // couvertures dessinées, une par famille
   c.strokeStyle = a; c.fillStyle = a; c.lineWidth = w * .028;
   if (m === 0) for (let i = 1; i < 6; i++) { c.beginPath(); c.arc(w / 2, h * .62, i * w * .085, PI, 2 * PI); c.stroke(); }
@@ -112,15 +127,18 @@ const s = scene(toile, (c, l, h, t, dt, T) => {
     if (range && j.p === 1) { c.globalAlpha = .9 - sort; c.fillStyle = T.encre; c.font = `700 15px ${T.police}`; c.textAlign = 'center'; c.fillText(NOMS[j.i][0].normalize('NFD')[0], x + w / 2, sol + 22); c.globalAlpha = 1; }
     if (sort > .02) { j.vu = [x, w, H]; continue; }
     const [f, e] = tons[j.ton];
-    c.save(); c.translate(x + w / 2, sol - saut); c.rotate(range ? 0 : (j.i % 7 === 3 ? .035 : 0)); c.beginPath(); c.roundRect(-w / 2 + 1.5, -H, w - 3, H, 5); c.fillStyle = f; c.fill(); c.strokeStyle = T.encre; c.lineWidth = 2; c.stroke();
-    c.fillStyle = e; c.fillRect(-w / 2 + 8, -H + 14, w - 16, 3); c.fillRect(-w / 2 + 8, -20, w - 16, 3);
+    c.save(); c.translate(x + w / 2, sol - saut); c.rotate(range ? 0 : (j.i % 7 === 3 ? .035 : 0)); c.beginPath(); c.roundRect(-w / 2 + 1.5, -H, w - 3, H, 5); c.fillStyle = f; c.fill();
+    const imageVisible = couverture(c, j, -w / 2 + 2, -H, w - 4, H);
+    if (imageVisible) { c.fillStyle = 'rgba(0,0,0,.62)'; c.fillRect(-w / 2 + 2, -H, w - 4, H); }
+    c.strokeStyle = T.encre; c.lineWidth = 2; c.stroke();
+    c.fillStyle = imageVisible ? '#fff' : e; c.fillRect(-w / 2 + 8, -H + 14, w - 16, 3); c.fillRect(-w / 2 + 8, -20, w - 16, 3);
     c.rotate(-PI / 2); c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = `700 ${Math.min(21, w * .46)}px ${T.police}`; c.fillText(j.nom, 32, 1, H - 60); c.restore();
   }
   const j = montre; if (j && sorti > .02 && j.vu) { // la boîte sort et se tourne
     const [x, w, H] = j.vu, p = sorti, e = p * p * (3 - 2 * p), CW = Math.min(etroit ? 168 : 226, haut * .8), CH = CW * 1.36, y = sol - H / 2 + ((etroit ? h * .53 : h * .4) - (sol - H / 2)) * e;
     const lw = w + (CW - w) * e, lh = H + (CH - H) * e, [f, k] = tons[j.ton];
     c.save(); c.translate(x + w / 2, y); c.rotate(-.05 * e + S(t * 1.4) * .012 * e); c.beginPath(); c.roundRect(-lw / 2, -lh / 2, lw, lh, 8); c.fillStyle = f; c.fill(); c.strokeStyle = T.encre; c.lineWidth = 3; c.stroke(); c.clip();
-    if (e > .45) { c.globalAlpha = (e - .45) / .55; c.translate(-lw / 2, -lh / 2); motif(c, j.motif, lw, lh, T, k, f); c.fillStyle = f; c.fillRect(0, lh * .76, lw, lh * .3); c.fillStyle = k; c.textAlign = 'left'; c.font = `700 ${CW * .125}px ${T.police}`; c.fillText(j.nom, CW * .09, lh * .87, lw * .84); c.font = `400 ${CW * .072}px ${T.police}`; c.fillText('Jamais lancé', CW * .09, lh * .945); }
+    if (e > .45) { c.globalAlpha = (e - .45) / .55; c.translate(-lw / 2, -lh / 2); if (!couverture(c, j, 0, 0, lw, lh * .76)) motif(c, j.motif, lw, lh, T, k, f); c.fillStyle = f; c.fillRect(0, lh * .76, lw, lh * .3); c.fillStyle = k; c.textAlign = 'left'; c.font = `700 ${CW * .125}px ${T.police}`; c.fillText(j.nom, CW * .09, lh * .87, lw * .84); c.font = `400 ${CW * .072}px ${T.police}`; c.fillText('Jeu d’exemple', CW * .09, lh * .945); }
     c.restore();
   }
 });
@@ -128,7 +146,7 @@ const s = scene(toile, (c, l, h, t, dt, T) => {
    barres, puis assemblées en QR code (décoratif : il ne contient rien). Chaque vue donne une place à chaque boîte. */
 const VRAC = melange().map((j) => j.i), LARG = jeux.map((j) => j.l * 260), HEURES = [212, 148, 120, 97, 74, 61, 52, 43, 36, 30, 25, 21, 17, 14, 11, 8, 6, 4, 2.5, 1, 0, 0, 0, 0, 0, 0], rangHeures = [...VRAC].reverse();
 const etagere2 = (ordre) => { const r = []; let x = -300, y = -40; ordre.forEach((i, n) => { if (n === 13) { x = -300; y = 210; } r[i] = [x + LARG[i] / 2, y - jeux[i].h * 96, LARG[i] - 3, jeux[i].h * 192, 0, 1]; x += LARG[i] + (600 - ordre.slice(n < 13 ? 0 : 13, n < 13 ? 13 : 26).reduce((a, k) => a + LARG[k], 0)) / 12.99; }); return r; };
-const prix = (n) => 30 - 5 * Math.sin(n * .55) - (n > 14 && n < 18 ? 14 : 0) - (n % 7 === 6 ? 6 : 0), OFFERTS = [3, 11, 16, 21, 7], VUES = [
+const prix = (n) => 30 - 5 * Math.sin(n * .55) - (n > 14 && n < 18 ? 14 : 0) - (n % 7 === 6 ? 6 : 0), OFFERTS = [2, 3, 19, 22], VUES = [
   etagere2(jeux.map((j) => j.i)), etagere2(VRAC),
   jeux.map((j) => { const k = OFFERTS.indexOf(j.i); return k < 0 ? [-300 + j.i * 24, 232, 20, 34, 0, .28] : [(k - 2) * 118, -30 + Math.abs(k - 2) * 26, 108, 150, (k - 2) * .07, 1]; }),
   jeux.map((j) => [-290 + j.i * 23.2, 190 - prix(j.i) * 11, 17, 17, 0, 1]),
@@ -150,12 +168,12 @@ var b = scene($('boites'), (c, l, h, t, dt, T) => {
     const [x, y, w, H, r, a] = places[j.i], bas = vue === 3 && j.i === 15, [f, e] = vue === 3 ? [bas ? T.touche : T.papier, T.encre] : vue === 4 ? [HEURES[rangHeures.indexOf(j.i)] ? tons[j.ton][0] : T.fond, T.encre] : tons[j.ton];
     c.save(); c.globalAlpha = a * (1 - qr); c.translate(x, y + (vue === 2 && a > .8 ? S(t * 1.6 + x) * 4 : 0)); c.rotate(r); c.beginPath(); c.roundRect(-w / 2, -H / 2, w, H, Math.min(5, w / 3)); c.fillStyle = f; c.fill(); c.strokeStyle = T.encre; c.lineWidth = 2; c.stroke();
     if (vue < 2 && H > 90 && w > 12) { c.fillStyle = e; c.fillRect(-w / 2 + 5, -H / 2 + 10, w - 10, 3); c.fillRect(-w / 2 + 5, H / 2 - 14, w - 10, 3); c.rotate(-PI / 2); P.mot(j.nom, -H / 2 + 22, 1, Math.min(18, w * .52), true, 'left', e, H - 42); }
-    if (vue === 2 && w > 80) { c.save(); c.beginPath(); c.roundRect(-w / 2, -H / 2, w, H, 5); c.clip(); c.translate(-w / 2, -H / 2); motif(c, j.motif, w, H, T, e, f); c.fillStyle = f; c.fillRect(0, H * .76, w, H); P.mot(j.nom, w * .09, H * .88, 17, true, 'left', e, w * .82); c.restore(); c.globalAlpha = pret; P.carte(-46, H / 2 + 12, 92, 32, T.touche, 8); P.mot('–100 %', 0, H / 2 + 29, 18, true, 'center', '#000'); }
+    if (vue === 2 && w > 80) { c.save(); c.beginPath(); c.roundRect(-w / 2, -H / 2, w, H, 5); c.clip(); c.translate(-w / 2, -H / 2); if (!couverture(c, j, 0, 0, w, H * .76)) motif(c, j.motif, w, H, T, e, f); c.fillStyle = f; c.fillRect(0, H * .76, w, H); P.mot(j.nom, w * .09, H * .88, 17, true, 'left', e, w * .82); c.restore(); c.globalAlpha = pret; P.carte(-46, H / 2 + 12, 92, 32, T.touche, 8); P.mot('Gratuit', 0, H / 2 + 29, 18, true, 'center', '#000'); }
     c.restore();
   }
   c.globalAlpha = pret;
-  if (vue === 3) { const p = places[15]; P.fil([[p[0], p[1] + 12], [p[0], 200]], true, 2.5); P.carte(p[0] - 92, 214, 184, 42, T.touche, 10); P.mot('Le plus bas : 7,49 €', p[0], 236, 18, true, 'center', '#000'); P.mot('29,99 €', -306, places[0][1] - 34, 20); P.mot('Un an de prix', 306, 226, 18, false, 'right', T.discret); }
-  if (vue === 4) { P.mot('212 h', places[rangHeures[0]][0] - 10, places[rangHeures[0]][1] - places[rangHeures[0]][3] / 2 - 20, 22); P.mot('Jamais lancés', 306, 228, 18, true, 'right'); P.fil([[172, 214], [306, 214]], false, 2.5); }
+  if (vue === 3) { const p = places[15]; P.fil([[p[0], p[1] + 12], [p[0], 200]], true, 2.5); P.carte(p[0] - 92, 214, 184, 42, T.touche, 10); P.mot('Exemple : 7,49 €', p[0], 236, 18, true, 'center', '#000'); P.mot('29,99 €', -306, places[0][1] - 34, 20); P.mot('Prix illustratifs', 306, 226, 18, false, 'right', T.discret); }
+  if (vue === 4) { P.mot('Exemple : 212 h', places[rangHeures[0]][0] - 10, places[rangHeures[0]][1] - places[rangHeures[0]][3] / 2 - 20, 22); P.mot('Jamais lancés', 306, 228, 18, true, 'right'); P.fil([[172, 214], [306, 214]], false, 2.5); }
   if (vue === 1) P.mot('Remis comme le 12 décembre', 0, 250, 20, false, 'center', T.discret);
   if (qr) { c.globalAlpha = qr; P.carte(-226, -226, 452, 452, '#fff', 14); c.fillStyle = '#000'; for (const [x, y] of module) c.fillRect(-210 + x * 20, -210 + y * 20, 20.4, 20.4); const y = S(t * 1.5) * 200; c.fillStyle = T.touche; c.globalAlpha = .75 * qr; c.fillRect(-240, y - 4, 480, 8); }
   c.globalAlpha = 1;
@@ -164,6 +182,6 @@ const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR'
 const calculer = () => { const p = +$('prix').value, h = +$('heures').value; $('vp').textContent = p + ' €'; $('vh').textContent = h + ' h'; $('cout').textContent = euro.format(p / h) + ' de l’heure'; };
 $('prix').addEventListener('input', calculer); $('heures').addEventListener('input', calculer); calculer();
 </script>
-<footer class="bas"><p>Un projet <a href="https://seeworld.fr">SEEWORLD</a>, fait à Tours par <a href="https://tom-bigot.fr">Tom Bigot</a>.</p><nav aria-label="Informations"><a href="https://seeworld.fr/mentions-legales.html">Mentions légales</a><a href="mailto:contact@tom-bigot.fr">Contact</a></nav></footer>
+<footer class="bas"><p>Un projet <a href="https://seeworld.fr">SEEWORLD</a>, fait à Tours par <a href="https://tom-bigot.fr">Tom Bigot</a>.</p><nav aria-label="Informations"><a href="https://seeworld.fr/mentions-legales.html">Mentions légales</a><a href="./credits-jeux.html">Crédits des jeux</a><a href="mailto:contact@tom-bigot.fr">Contact</a></nav></footer>
 </body>
 </html>
