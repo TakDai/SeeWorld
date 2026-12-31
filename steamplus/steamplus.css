@@ -1,0 +1,85 @@
+.une {
+  min-height: max(580px, 100svh);
+  background: radial-gradient(ellipse at 79% 32%, color-mix(in srgb, var(--touche) 16%, transparent), transparent 38%);
+}
+.titre {
+  position: relative; z-index: 3; width: min(650px, 58%);
+  padding: clamp(110px, 16svh, 190px) clamp(20px, 4vw, 64px) 0;
+}
+.sur-titre {
+  color: var(--discret); font: 700 13px/1.4 var(--font-glacial);
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.titre h1 { margin-top: 12px; text-wrap: balance; }
+.titre .actions { margin-top: 24px; }
+.titre .catalogue-note { margin-top: 16px; color: var(--discret); font-size: 14px; line-height: 1.4; }
+.selection-jeu {
+  position: absolute; z-index: 2; right: clamp(24px, 11vw, 170px); bottom: 40%;
+  width: clamp(125px, min(16vw, 23svh), 230px); margin: 0;
+  border: 1px solid var(--trait); border-radius: 14px; overflow: hidden;
+  background: var(--papier); box-shadow: 0 16px 40px #0003;
+}
+.selection-jeu img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; background: var(--bloc); }
+.selection-jeu figcaption { display: grid; gap: 4px; padding: 12px 14px 14px; }
+.selection-jeu figcaption span { color: var(--discret); font: 700 11px/1.2 var(--font-glacial); letter-spacing: .08em; text-transform: uppercase; }
+.selection-jeu figcaption strong { font: 700 clamp(16px, 1.6vw, 24px)/1.15 var(--font-glacial); overflow-wrap: anywhere; }
+.selection-jeu figcaption a { width: fit-content; color: var(--encre); font-size: 14px; text-underline-offset: 3px; }
+.pause { top: 62px; bottom: auto; }
+.demo { max-width: 1320px; margin: auto; padding: clamp(56px, 8vw, 104px) clamp(16px, 3.2vw, 44px); }
+.demo-entete { display: grid; justify-items: start; gap: 10px; margin-bottom: clamp(24px, 4vw, 48px); }
+.demo-entete > p:last-child { max-width: 55ch; color: var(--discret); font-size: 18px; line-height: 1.5; }
+.demo-grille { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 72px); }
+.demo-visuel { position: relative; aspect-ratio: 660 / 560; background: var(--bloc); border: 1px solid var(--trait); border-radius: 20px; overflow: hidden; }
+.demo-visuel canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.demo-visuel span { position: absolute; bottom: 8px; right: 12px; color: var(--discret); font-size: 12px; }
+.demo-contenu { display: grid; gap: 24px; min-width: 0; }
+.demo-onglets { display: flex; flex-wrap: wrap; gap: 8px; }
+.demo-onglets button {
+  min-height: 42px; padding: 8px 14px; border: 1px solid var(--trait); border-radius: 100px;
+  background: transparent; color: var(--encre); cursor: pointer; font: 700 15px/1.2 var(--font-glacial);
+}
+.demo-onglets button[aria-selected="true"] { background: var(--touche); border-color: var(--touche); color: #000; }
+.demo-onglets button:hover { border-color: var(--encre); }
+.demo-contenu [role="tabpanel"] { min-height: 140px; }
+.demo-contenu [role="tabpanel"] h3 { font: 700 clamp(25px, 3vw, 40px)/1.12 var(--font-glacial); margin-bottom: 12px; }
+.demo-contenu [role="tabpanel"] p { font-size: 19px; line-height: 1.55; color: var(--discret); }
+html[data-site="steamplus"] :focus-visible { outline: 3px solid var(--touche-encre); outline-offset: 4px; }
+.calcul output { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .une { min-height: max(740px, 100svh); }
+  .une > canvas { top: auto; bottom: 0; height: 33%; }
+  .titre { width: 100%; max-width: 550px; padding: 88px 16px 0; }
+  .titre h1 { max-width: 420px; }
+  .titre .actions { margin-top: 16px; }
+  .titre .catalogue-note { margin-top: 10px; font-size: 13px; }
+  .selection-jeu { position: relative; right: auto; bottom: auto; display: flex; align-items: stretch; width: auto; max-width: 440px; margin: 18px 16px 0; border-radius: 10px; }
+  .selection-jeu img { width: 88px; height: 132px; flex: none; }
+  .selection-jeu figcaption { align-content: center; gap: 6px; padding: 10px 14px; min-width: 0; }
+  .selection-jeu figcaption span { font-size: 10px; }
+  .selection-jeu figcaption strong { font-size: 18px; }
+  .selection-jeu figcaption a { font-size: 14px; }
+  .demo-grille { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
+  .demo-contenu { display: contents; }
+  .demo-onglets { order: 0; }
+  .demo-visuel { order: 1; }
+  .demo-contenu [role="tabpanel"] { order: 2; }
+  .demo-contenu [role="tabpanel"] { min-height: 0; }
+  .tete { gap: 6px; padding-inline: 12px; }
+  .tete .marque { gap: 6px; letter-spacing: .04em; }
+  .tete nav { gap: 4px; }
+  .tete nav a.lien { padding: 0 6px; }
+  .tete nav a.bouton { padding: 8px 10px; }
+  .tete .theme { width: 34px; }
+}
+@media (max-width: 360px) {
+  .tete { padding-inline: 8px; gap: 4px; }
+  .tete .marque { gap: 4px; font-size: 12px; }
+  .tete .marque svg { width: 24px; height: 24px; }
+  .tete nav { gap: 2px; }
+  .tete .theme { width: 28px; }
+  .tete nav a.lien, .tete nav a.bouton { font-size: 13px; padding-inline: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-site="steamplus"] { scroll-behavior: auto; }
+  html[data-site="steamplus"] *, html[data-site="steamplus"] *::before, html[data-site="steamplus"] *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
