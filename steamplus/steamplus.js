@@ -21,6 +21,56 @@
     montrerTheme();
   });
 
+  const boutonMouvement = $('mouvement');
+  const mediaMouvement = matchMedia('(prefers-reduced-motion: reduce)');
+  const animationsCartes = new Set();
+  let preferenceMouvement = null;
+  try {
+    const valeur = localStorage.getItem('steamplus-mouvement');
+    if (valeur === 'on' || valeur === 'off') preferenceMouvement = valeur;
+  } catch { /* stockage indisponible */ }
+  let mouvementActif = preferenceMouvement ? preferenceMouvement === 'on' : !mediaMouvement.matches;
+  const appliquerMouvement = () => {
+    racine.dataset.mouvement = mouvementActif ? 'on' : 'off';
+    boutonMouvement.setAttribute('aria-pressed', String(mouvementActif));
+    boutonMouvement.textContent = mouvementActif ? 'Animations activées' : 'Animations en pause';
+    if (!mouvementActif) {
+      for (const animation of animationsCartes) animation.cancel();
+      animationsCartes.clear();
+      document.querySelector('.selection').classList.remove('selection-animee');
+    }
+  };
+  appliquerMouvement();
+  boutonMouvement.hidden = false;
+  boutonMouvement.addEventListener('click', () => {
+    mouvementActif = !mouvementActif;
+    preferenceMouvement = mouvementActif ? 'on' : 'off';
+    try { localStorage.setItem('steamplus-mouvement', preferenceMouvement); } catch { /* stockage indisponible */ }
+    appliquerMouvement();
+  });
+  mediaMouvement.addEventListener('change', () => {
+    if (preferenceMouvement) return;
+    mouvementActif = !mediaMouvement.matches;
+    appliquerMouvement();
+  });
+  const ruban = document.querySelector('.ruban');
+  if ('IntersectionObserver' in window) {
+    const observateurRuban = new IntersectionObserver(([entree]) => {
+      ruban.dataset.visible = String(entree.isIntersecting);
+    });
+    observateurRuban.observe(ruban);
+    const observateurFonctions = new IntersectionObserver((entrees) => {
+      for (const entree of entrees) {
+        if (!entree.isIntersecting) continue;
+        if (mouvementActif) entree.target.classList.add('apparition');
+        observateurFonctions.unobserve(entree.target);
+      }
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fonction').forEach((element) => observateurFonctions.observe(element));
+  } else {
+    ruban.dataset.visible = 'true';
+  }
+
   const galerie = $('galerie');
   const cartes = [...galerie.children];
   const recherche = $('recherche');
@@ -29,7 +79,15 @@
   const normaliser = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('fr');
   const limite = 8;
   let ouvert = false;
-  const afficher = () => {
+  const afficher = (animer = false) => {
+    const positions = new Map();
+    if (animer && mouvementActif) {
+      for (const animation of animationsCartes) animation.cancel();
+      animationsCartes.clear();
+      for (const carte of cartes) {
+        if (!carte.hidden) positions.set(carte, carte.getBoundingClientRect());
+      }
+    }
     const terme = normaliser(recherche.value.trim());
     const triees = [...cartes];
     if (ordre.value !== 'selection') {
@@ -41,6 +99,24 @@
     const fragment = document.createDocumentFragment();
     for (const carte of triees) { carte.hidden = !visibles.has(carte); fragment.append(carte); }
     galerie.append(fragment);
+    if (animer && mouvementActif && typeof Element.prototype.animate === 'function') {
+      const deplacements = [];
+      for (const carte of visibles) {
+        const avant = positions.get(carte), apres = carte.getBoundingClientRect();
+        if (apres.bottom < 0 || apres.top > innerHeight) continue;
+        const dx = avant ? avant.left - apres.left : 0;
+        const dy = avant ? avant.top - apres.top : 0;
+        if (!avant || Math.abs(dx) + Math.abs(dy) > 1) deplacements.push({ carte, dx, dy, avant });
+      }
+      for (const { carte, dx, dy, avant } of deplacements) {
+        const frames = avant && Math.abs(dx) + Math.abs(dy) < 600
+          ? [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }]
+          : [{ opacity: 0.5 }, { opacity: 1 }];
+        const animation = carte.animate(frames, { duration: 300, easing: 'ease-out' });
+        animationsCartes.add(animation);
+        animation.onfinish = animation.oncancel = () => animationsCartes.delete(animation);
+      }
+    }
     $('vide').hidden = correspondances.length !== 0;
     $('compte-jeux').textContent = `${visibles.size} jeu${visibles.size > 1 ? 'x' : ''} affiché${visibles.size > 1 ? 's' : ''} sur ${correspondances.length}`;
     plus.hidden = Boolean(terme) || correspondances.length <= limite;
@@ -48,8 +124,8 @@
     plus.textContent = ouvert ? 'Afficher moins' : `Voir les ${correspondances.length} jeux`;
   };
   recherche.addEventListener('input', () => { ouvert = false; afficher(); });
-  ordre.addEventListener('change', afficher);
-  plus.addEventListener('click', () => { ouvert = !ouvert; afficher(); plus.focus(); });
+  ordre.addEventListener('change', () => afficher(true));
+  plus.addEventListener('click', () => { ouvert = !ouvert; afficher(true); plus.focus(); });
   afficher();
 
   let dernier = '1145360', demande = 0;
@@ -62,6 +138,12 @@
     image.onload = () => {
       if (numero !== demande) return;
       dernier = id;
+      const selection = document.querySelector('.selection');
+      selection.classList.remove('selection-animee');
+      if (mouvementActif) {
+        void selection.offsetWidth;
+        selection.classList.add('selection-animee');
+      }
       $('image-selection').src = image.src;
       $('nom-selection').textContent = nom;
       $('fiche-jeu').href = `https://store.steampowered.com/app/${id}/`;
