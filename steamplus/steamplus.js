@@ -5,8 +5,6 @@
   const theme = $('theme');
   theme.hidden = false;
   $('tirer').hidden = false;
-  $('outils-galerie').hidden = false;
-  $('pied-galerie').hidden = false;
   const nomsThemes = { auto: 'automatique', jour: 'clair', nuit: 'sombre' };
   const montrerTheme = () => {
     const nom = nomsThemes[racine.dataset.theme] || nomsThemes.auto;
@@ -64,16 +62,37 @@
   });
   window.addEventListener('resize', arreter);
 
-  const galerie = $('galerie'), etagere = $('etagere'), rayon = etagere.parentElement;
-  const recherche = $('recherche'), ordre = $('ordre'), fiche = $('fiche-jeu');
-  const nombres = new Intl.NumberFormat('fr-FR');
-  const locaux = [...galerie.children].map(carte => ({
-    id: Number(carte.dataset.id), nom: carte.dataset.title, src: carte.querySelector('img').src
-  }));
-  const imagesLocales = new Map(locaux.map(jeu => [jeu.id, jeu.src]));
+  const etagere = $('etagere'), rayon = etagere.parentElement, fiche = $('fiche-jeu');
+  // Temps fictifs, sans accès au compte du visiteur.
+  const locaux = [
+    [1145360, "Hades", 18],
+    [1086940, "Baldur's Gate 3", 10450],
+    [620, "Portal 2", 1420],
+    [413150, "Stardew Valley", 6950],
+    [1245620, "ELDEN RING", 11200],
+    [730, "Counter-Strike 2", 42800],
+    [427520, "Factorio", 9600],
+    [753640, "Outer Wilds", 0],
+    [1055540, "A Short Hike", 9],
+    [570, "Dota 2", 45],
+    [780290, "Gloomhaven", 11],
+    [1092790, "Inscryption", 0],
+    [638230, "Journey", 15],
+    [220200, "Kerbal Space Program", 0],
+    [550, "Left 4 Dead 2", 430],
+    [412020, "Metro Exodus", 200],
+    [275850, "No Man's Sky", 0],
+    [2310, "Quake", 34],
+    [294100, "RimWorld", 456],
+    [440, "Team Fortress 2", 3120],
+    [1659420, "UNCHARTED™: Legacy of Thieves Collection", 0],
+    [892970, "Valheim", 43],
+    [230410, "Warframe", 201],
+    [268500, "XCOM® 2", 78],
+    [638970, "Yakuza 0", 0],
+    [1782120, "ZERO Sievert", 55]
+  ].map(([id, nom, minutes]) => ({ id, nom, minutes, src: './covers/' + id + '.webp' }));
   const versSteam = jeu => 'https://store.steampowered.com/app/' + jeu.id + '/';
-  const baseImage = jeu => 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/' + jeu.id + '/';
-  const source = jeu => imagesLocales.get(jeu.id) || baseImage(jeu) + jeu.image;
   const auSort = liste => liste[Math.floor(Math.random() * liste.length)];
   const alphabet = (a, b) => a.nom.localeCompare(b.nom, 'fr', { sensitivity: 'base' });
   function melanger(liste) {
@@ -85,25 +104,20 @@
     return copie;
   }
 
-  // Si une jaquette manque, garder le nom lisible et essayer la vignette du même jeu.
-  function illustrer(img, jeu, miniature = false) {
-    const petite = jeu.mini && baseImage(jeu) + jeu.mini;
-    let secours = miniature && petite ? source(jeu) : petite;
-    img.classList.remove('paysage');
-    img.hidden = false;
-    img.referrerPolicy = 'no-referrer';
+  function illustrer(img, jeu) {
     img.onerror = () => {
-      if (secours) {
-        img.classList.toggle('paysage', secours === petite);
-        img.src = secours;
-        secours = null;
-      } else {
-        img.onerror = null;
-        img.src = './favicon.svg';
-        img.classList.add('paysage');
-      }
+      img.onerror = null;
+      img.src = './favicon.svg';
+      img.classList.add('paysage');
     };
-    img.src = miniature && petite ? petite : source(jeu);
+    img.classList.remove('paysage');
+    img.src = jeu.src;
+  }
+  function indiquer(jeu) {
+    const duree = !jeu.minutes ? 'Jamais lancé' : jeu.minutes < 60 ? jeu.minutes + ' min de jeu' : Math.floor(jeu.minutes / 60) + ' h de jeu';
+    $('position').textContent = (rayonJeux.indexOf(jeu) + 1) + ' / ' + rayonJeux.length;
+    $('statut').textContent = 'Bibliothèque d’exemple · ' + duree;
+    $('statut').hidden = false;
   }
   const main = [locaux[0], locaux[3], locaux[4]];
   let rayonJeux = [], trie = false;
@@ -120,6 +134,7 @@
     arreter();
     const anciens = main.filter(j => j && j.id !== jeu.id);
     main[0] = jeu;
+    indiquer(jeu);
     main[1] = anciens[0];
     main[2] = anciens[1];
     placerDos();
@@ -137,6 +152,7 @@
       rayon.scrollLeft += gagnant.getBoundingClientRect().left + gagnant.offsetWidth / 2 - rayon.clientWidth / 2;
     }
     if (!actif) return;
+    if (tirage) animer($('tirer').querySelector('svg'), [{transform:'rotate(0)'},{transform:'rotate(360deg)'}], 660);
     let delai = 0;
     if (gagnant && tirage) {
       const index = rayonJeux.findIndex(j => j.id === jeu.id);
@@ -176,7 +192,7 @@
       const image = new Image();
       image.alt = '';
       image.loading = 'lazy';
-      illustrer(image, jeu, !!navigator.connection?.saveData);
+      illustrer(image, jeu);
       const nom = document.createElement('span');
       nom.textContent = jeu.nom;
       bouton.append(image, nom);
@@ -208,6 +224,7 @@
     const boutons = new Map([...etagere.children].map(b => [Number(b.dataset.id), b]));
     reordonner(etagere, rayonJeux.map(j => boutons.get(j.id)));
     triRayon();
+    indiquer(main[0]);
     $('annonce').textContent = trie ? 'Étagère rangée de A à Z.' : 'Étagère mélangée.';
   };
   $('trier').hidden = false;
@@ -216,137 +233,40 @@
   composer(locaux, false);
 
 
-  // Une seule page de jeux dans le DOM. Les deux navigations restent synchronisées.
-  const normaliser = valeur => valeur.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('fr');
-  const pages = lot => Math.max(1, Math.ceil(lot.total / lot.taille));
-  let courant = null, catalogue = null, requete, attente;
-  function local(q, tri) {
-    const jeux = locaux.filter(j => normaliser(j.nom).includes(normaliser(q)));
-    if (tri !== 'selection') jeux.sort(alphabet);
-    if (tri === 'za') jeux.reverse();
-    return { page: 1, total: jeux.length, taille: locaux.length, jeux, secours: true };
-  }
-  async function recevoir(page, q, tri, signal) {
-    // Steam n'accepte que le classement alphabétique croissant.
-    if (tri === 'za') {
-      const base = courant?.q === q && !courant.secours ? courant : await recevoir(1, q, 'az', signal);
-      const inverse = await recevoir(Math.max(1, pages(base) + 1 - page), q, 'az', signal);
-      return { ...inverse, page, jeux: inverse.jeux.reverse() };
-    }
-    const params = new URLSearchParams({ page, q, ordre: tri });
-    const reponse = await fetch('./catalogue.php?' + params, { signal });
-    if (!reponse.ok) throw new Error('Boutique indisponible');
-    const lot = await reponse.json();
-    if (!Array.isArray(lot.jeux) || !lot.taille || lot.page !== page) throw new Error('Réponse incomplète');
-    if (!q) catalogue = { total: lot.total, taille: lot.taille };
-    return lot;
-  }
-
-  function afficher(lot, q, tri, tirage) {
-    courant = { ...lot, q, tri };
-    const derniere = pages(lot);
-    const liste = document.createDocumentFragment();
-    for (const jeu of lot.jeux) {
-      const entree = document.createElement('li');
-      entree.className = 'jeu';
-      entree.dataset.id = jeu.id;
-      const lien = document.createElement('a');
-      lien.href = versSteam(jeu);
-      lien.target = '_blank';
-      lien.rel = 'noopener';
-      lien.setAttribute('aria-label', jeu.nom + ' sur Steam, nouvel onglet');
-      const img = new Image(300, 450);
-      img.alt = '';
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      illustrer(img, jeu);
-      const nom = document.createElement('span');
-      nom.textContent = jeu.nom;
-      lien.append(img, nom);
-      entree.append(lien);
-      liste.append(entree);
-    }
-    galerie.replaceChildren(liste);
-    $('vide').hidden = lot.jeux.length > 0;
-    $('vide').textContent = lot.total && !lot.jeux.length ? 'Aucun jeu individuel sur cette page. Essaie la suivante.' : 'Aucun jeu ne correspond à cette recherche.';
-    $('page').max = derniere;
-    $('page').value = lot.page;
-    $('pages').textContent = 'sur ' + nombres.format(derniere);
-    $('pagination').hidden = derniere < 2;
-    $('precedent').disabled = lot.page <= 1;
-    $('suivant').disabled = lot.page >= derniere;
-    $('plus').parentElement.hidden = lot.page >= derniere;
-    $('compte-jeux').textContent = lot.secours
-      ? 'Steam indisponible · Sélection locale (' + lot.jeux.length + ')'
-      : nombres.format(lot.total) + (lot.total === 1 ? ' résultat' : ' résultats') + ' dans la boutique française';
-    $('statut').hidden = !lot.secours;
-    $('statut').textContent = lot.secours ? 'Steam est indisponible. Tirage dans la sélection locale.' : '';
-    if (!lot.jeux.length) {
-      $('position').textContent = 'Sélection locale';
-      composer(locaux, false);
-    } else {
-      $('position').textContent = lot.secours ? 'Sélection locale' : lot.page + ' / ' + nombres.format(derniere);
-      composer(trie ? [...lot.jeux].sort(alphabet) : lot.jeux, !tirage);
-    }
-    $('avant').disabled = $('apres').disabled = derniere < 2;
-    if (tirage && lot.jeux.length) {
-      const candidats = lot.jeux.filter(j => j.id !== main[0].id);
-      choisir(auSort(candidats.length ? candidats : lot.jeux), true);
-    }
-  }
-
-  async function charger(page = 1, tirage = false) {
-    clearTimeout(attente);
-    requete?.abort();
-    const controle = new AbortController();
-    requete = controle;
-    const fin = setTimeout(() => controle.abort(), 11500);
-    const q = tirage ? '' : recherche.value.trim(), tri = tirage ? 'selection' : ordre.value;
-    $('compte-jeux').textContent = 'Recherche en cours…';
-    $('position').textContent = tirage ? 'Tirage…' : 'Chargement…';
-    $('tirer').setAttribute('aria-busy', String(tirage));
-    if (tirage) $('annonce').textContent = 'Tirage en cours…';
-    try {
-      if (tirage) {
-        // Choisir une position dans la boutique entière, même si une recherche est active.
-        if (!catalogue) await recevoir(1, '', 'selection', controle.signal);
-        page = 1 + Math.floor(Math.random() * catalogue.total / catalogue.taille);
-      }
-      let lot = await recevoir(page, q, tri, controle.signal);
-      if (tirage && !lot.jeux.length) lot = await recevoir(1, q, tri, controle.signal);
-      if (controle !== requete) return;
-      if (tirage) { recherche.value = ''; ordre.value = tri; }
-      afficher(lot, q, tri, tirage);
-    } catch {
-      if (controle !== requete) return;
-      if (tirage) { recherche.value = ''; ordre.value = tri; }
-      afficher(local(q, tri), q, tri, tirage);
-    } finally {
-      clearTimeout(fin);
-      if (controle === requete) $('tirer').removeAttribute('aria-busy');
-    }
-  }
-  $('tirer').onclick = () => charger(1, true);
-  $('tirer').title = 'Tirer un jeu dans tout le catalogue Steam';
-  $('avant').onclick = () => charger(courant?.page > 1 ? courant.page - 1 : courant ? pages(courant) : 1);
-  $('apres').onclick = () => charger(courant && courant.page < pages(courant) ? courant.page + 1 : 1);
-  $('precedent').onclick = () => charger(courant.page - 1);
-  $('suivant').onclick = () => charger(courant.page + 1);
-  $('pagination').onsubmit = evenement => { evenement.preventDefault(); charger(Number($('page').value)); };
-  $('plus').onclick = () => {
-    charger(courant.page + 1);
-    $('jeux').scrollIntoView();
-    $('page').focus({ preventScroll: true });
+  indiquer(main[0]);
+  const candidats = () => {
+    const courts = locaux.filter(jeu => jeu.minutes < 60);
+    const liste = courts.length ? courts : locaux;
+    return liste.length > 1 ? liste.filter(jeu => jeu !== main[0]) : liste;
   };
-  recherche.oninput = () => {
-    clearTimeout(attente);
-    requete?.abort();
-    requete = null;
-    attente = setTimeout(() => charger(), 400);
+  $('tirer').onclick = () => choisir(auSort(candidats()), true);
+  $('tirer').title = 'Priorité aux jeux lancés moins d’une heure';
+  function parcourir(pas) {
+    const n = rayonJeux.length;
+    choisir(rayonJeux[(rayonJeux.indexOf(main[0]) + pas + n) % n]);
+  }
+  $('avant').onclick = () => parcourir(-1);
+  $('apres').onclick = () => parcourir(1);
+
+  const apercus = {
+    accueil: ['Accueil de SteamPlus avec tirage au sort et temps de jeu', $('conseil').textContent],
+    rangement: ['Aperçu des jeux non catégorisés et de leur destination', 'Vérifie les jeux sans collection. Le tri ciblé conserve tes collections existantes et tes favoris.'],
+    statistiques: ['Temps de jeu et heures par genre dans SteamPlus', 'Filtre tes jeux par genre, par durée ou par progression. Tu peux exporter ta sélection en CSV ou en JSON.']
   };
-  ordre.onchange = () => charger();
-  $('pagination').hidden = true;
-  charger();
+  const vues = document.querySelector('.vues');
+  vues.hidden = false;
+  for (const bouton of vues.children) {
+    bouton.onclick = () => {
+      const cle = bouton.dataset.vue;
+      if (bouton.getAttribute('aria-pressed') === 'true') return;
+      for (const autre of vues.children) autre.setAttribute('aria-pressed', String(autre === bouton));
+      const [alt, texte] = apercus[cle];
+      $('capture').src = $('agrandir').href = './apercus/' + cle + '.png';
+      $('capture').alt = alt;
+      $('conseil').textContent = texte;
+      animer($('capture'), [{opacity:.4,translate:'0 6px'},{opacity:1,translate:'0 0'}],280);
+    };
+  }
 
   // Démonstration du tirage sans requête supplémentaire. La première interaction rend la main.
   let guide = true;
@@ -356,9 +276,10 @@
   setInterval(() => {
     if (!guide || !actif || document.hidden || rayon.matches(':hover') || fiche.closest('.selection').matches(':hover') || enCours.size) return;
     if (rayon.getBoundingClientRect().top > innerHeight || fiche.getBoundingClientRect().top < 0) return;
+    const eligibles = new Set(candidats().map(j => j.id));
     const visibles = [...etagere.children].filter(b => {
       const r = b.getBoundingClientRect();
-      return r.left >= 0 && r.right <= innerWidth && !main.some(j => j.id === Number(b.dataset.id));
+      return eligibles.has(Number(b.dataset.id)) && r.left >= 0 && r.right <= innerWidth && !main.some(j => j.id === Number(b.dataset.id));
     });
     if (!visibles.length) return;
     const id = Number(auSort(visibles).dataset.id);
@@ -387,7 +308,7 @@
     range = !range;
     const images = [...mini.children];
     reordonner(mini, range ? images.sort((a,b) => a.dataset.nom.localeCompare(b.dataset.nom, 'fr')) : melanger(images));
-    $('ranger').textContent = range ? 'Mélanger' : 'Trier ces jeux';
+    $('ranger').textContent = range ? 'Mélanger' : 'Trier de A à Z';
   };
   const details = [...document.querySelectorAll('.recit details')];
   for (const element of details) {
